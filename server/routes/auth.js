@@ -1,8 +1,4 @@
-// routes/auth.js
-// Two endpoints: POST /api/auth/signup and POST /api/auth/login
-// Passwords are never stored — only a bcrypt hash of them.
-// On success, both endpoints return a JWT the client stores and
-// sends back on future requests to prove who they are.
+//  login registration routes
 
 const express = require("express");
 const bcrypt = require("bcrypt");

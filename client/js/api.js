@@ -1,7 +1,6 @@
-// api.js
-// Small helper so every other file doesn't need to repeat fetch boilerplate.
+// Small helper so every other file doesn't need to repeat fetch boilerplate
 
-const API_BASE = ""; // same origin — server serves the client, so this can stay empty
+const API_BASE = ""; 
 
 async function apiPost(path, body, token) {
   const headers = { "Content-Type": "application/json" };

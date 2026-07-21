@@ -1,5 +1,4 @@
-// server.js
-// Entry point. Starts the Express server, wires up routes.
+// Entry point
 
 require("dotenv").config();
 const express = require("express");

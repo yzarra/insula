@@ -1,8 +1,4 @@
-// routes/require-auth.js
-// Middleware that checks for a valid JWT on incoming requests.
-// Use this on any route that should only work for a logged-in user,
-// e.g. router.get("/saves", requireAuth, (req, res) => { ... })
-// Inside those routes, req.user.id gives you the logged-in user's id.
+// checks for a valid JWT on incoming requests
 
 const jwt = require("jsonwebtoken");
 const JWT_SECRET = process.env.JWT_SECRET;

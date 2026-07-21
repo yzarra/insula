@@ -1,6 +1,4 @@
-// auth.js
-// Handles the login page: switching between login/signup forms,
-// submitting to the server, storing the token, and redirecting home.
+// Handles the login page
 
 const loginView = document.getElementById("login-view");
 const signupView = document.getElementById("signup-view");
