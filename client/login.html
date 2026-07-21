@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insula — Login</title>
+  <link rel="icon" type="image/png" href="images/UI/favicon.png?v=2" />
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+
+  <div id="auth-box">
+    <h1>INSULA</h1>
+
+    <!-- LOGIN FORM -->
+    <div id="login-view">
+      <input type="text" id="login-username" placeholder="Username or email" />
+      <input type="password" id="login-password" placeholder="Password" />
+      <button class="text-btn" id="login-btn">Log In</button>
+      <p class="error" id="login-error"></p>
+      <p class="switch">No account? <a id="show-signup">Create one</a></p>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div id="signup-view" class="hidden">
+      <input type="text" id="signup-username" placeholder="Username" />
+      <input type="email" id="signup-email" placeholder="Email" />
+      <input type="password" id="signup-password" placeholder="Password (8+ characters)" />
+      <button class="text-btn" id="signup-btn">Create Account</button>
+      <p class="error" id="signup-error"></p>
+      <p class="switch">Already have an account? <a id="show-login">Log in</a></p>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

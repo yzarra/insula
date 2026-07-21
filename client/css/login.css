@@ -1,0 +1,83 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #1f5742;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+#auth-box {
+  background-color: rgba(0, 0, 0, 0.25);
+  border: 2px solid #f7ad59;
+  border-radius: 12px;
+  padding: 32px 36px;
+  width: 320px;
+}
+
+#login-view,
+#signup-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+h1 {
+  text-align: center;
+  color: #f7ad59;
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+}
+
+input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+}
+
+.text-btn {
+  background-color: #f7ad59;
+  border: none;
+  color: #1f5742;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 10px 14px;
+  border-radius: 8px;
+  transition: background-color 0.15s;
+}
+
+.text-btn:hover {
+  background-color: #e09440;
+}
+
+.error {
+  color: #ff8a8a;
+  font-size: 14px;
+  min-height: 18px;
+}
+
+.switch {
+  text-align: center;
+  font-size: 14px;
+}
+
+.switch a {
+  color: #f7ad59;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.hidden {
+  display: none !important;
+}
