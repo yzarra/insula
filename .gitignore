@@ -6,3 +6,6 @@ node_modules/
 
 # SQLite database
 database.sqlite
+
+# macOS
+.DS_Store
