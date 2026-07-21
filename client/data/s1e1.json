@@ -1,0 +1,17 @@
+{
+  "episode": "s1e1",
+  "beats": [
+    {
+      "type": "dialogue",
+      "lines": [
+        ["Ten hot singles.", "One hot insula.", "Thirty hot days."],
+        ["Build connections.", "Break them.", "But be careful; every word leaves an echo."],
+        ["Welcome to Insula.", "You came here looking for love.", "Everyone else says they did too."]
+      ]
+    },
+    {
+      "type": "customizer",
+      "mode": "full"
+    }
+  ]
+}

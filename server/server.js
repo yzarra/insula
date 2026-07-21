@@ -4,6 +4,7 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
+const savesRoutes = require("./routes/saves");
 
 const authRoutes = require("./routes/auth");
 
@@ -20,6 +21,7 @@ app.use(express.json());
 
 // API routes
 app.use("/api/auth", authRoutes);
+app.use("/api/saves", savesRoutes);
 
 // Serve the client (login.html, home.html, css, js, images)
 app.use(express.static(path.join(__dirname, "..", "client")));

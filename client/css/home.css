@@ -1,0 +1,79 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #1f5742;
+  min-height: 100vh;
+  color: white;
+  padding: 20px 40px;
+}
+
+#topbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
+}
+
+#logout-btn {
+  cursor: pointer;
+  color: #f7ad59;
+  text-decoration: underline;
+}
+
+h1 {
+  text-align: center;
+  color: #f7ad59;
+  letter-spacing: 6px;
+  margin: 40px 0 50px;
+}
+
+#season-list {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.season-card {
+  background-color: rgba(0, 0, 0, 0.25);
+  border: 2px solid #f7ad59;
+  border-radius: 12px;
+  padding: 24px 30px;
+  width: 220px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.season-card.locked {
+  border-color: #666;
+  opacity: 0.5;
+}
+
+.season-card h2 {
+  font-size: 20px;
+}
+
+.text-btn {
+  background-color: #f7ad59;
+  border: none;
+  color: #1f5742;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: background-color 0.15s;
+}
+
+.text-btn:hover {
+  background-color: #e09440;
+}

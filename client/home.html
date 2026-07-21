@@ -2,34 +2,40 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Insula — Home</title>
-  <style>
-    body { font-family: Arial, sans-serif; background:#1f5742; color:white; height:100vh;
-           display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; }
-    #logout { cursor:pointer; color:#f7ad59; text-decoration:underline; }
-  </style>
-</head>
   <link rel="icon" type="image/png" href="images/UI/favicon.png?v=2" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
 <body>
-  <h1 id="welcome">Welcome</h1>
-  <p>This is a placeholder — Season One and the episode player get built next.</p>
-  <span id="logout">Log out</span>
 
-  <script>
-    const token = localStorage.getItem("insula_token");
-    const user = JSON.parse(localStorage.getItem("insula_user") || "null");
+  <div id="topbar">
+    <span id="welcome"></span>
+    <span id="logout-btn">Log out</span>
+  </div>
 
-    if (!token || !user) {
-      window.location.href = "login.html";
-    } else {
-      document.getElementById("welcome").textContent = "Welcome, " + user.username;
-    }
+  <h1>INSULA</h1>
 
-    document.getElementById("logout").addEventListener("click", () => {
-      localStorage.removeItem("insula_token");
-      localStorage.removeItem("insula_user");
-      window.location.href = "login.html";
-    });
-  </script>
+  <div id="season-list">
+    <div class="season-card" id="season1-card">
+      <h2>Season One</h2>
+      <p id="season1-status">Loading…</p>
+      <button class="text-btn" id="season1-btn">Play</button>
+    </div>
+
+    <div class="season-card locked">
+      <h2>Season Two</h2>
+      <p>Locked</p>
+    </div>
+
+    <div class="season-card locked">
+      <h2>Season Three</h2>
+      <p>Locked</p>
+    </div>
+  </div>
+
+  <script src="js/session.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

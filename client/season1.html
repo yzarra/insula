@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insula — Season One</title>
+  <link rel="icon" type="image/png" href="images/UI/favicon.png?v=2" />
+  <link rel="stylesheet" href="css/episode.css" />
+</head>
+<body>
+
+  <div id="episode-container">
+    <p>Loading…</p>
+  </div>
+
+  <script src="js/session.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dialogue.js"></script>
+  <script src="js/episode-player.js"></script>
+  <script>
+    const session = requireSession();
+    const saveId = localStorage.getItem("insula_active_save");
+    const container = document.getElementById("episode-container");
+
+    if (session && !saveId) {
+      container.innerHTML = "<p>No active save selected — <a href='home.html'>go back to Home</a>.</p>";
+    } else if (session) {
+      apiGet("/api/saves/" + saveId, session.token)
+        .then(({ save }) => startEpisodePlayer({ container, session, save }))
+        .catch(err => {
+          container.innerHTML = "<p>Error loading save: " + err.message + "</p>";
+        });
+    }
+  </script>
+</body>
+</html>
