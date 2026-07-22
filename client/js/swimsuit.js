@@ -82,7 +82,6 @@ async function saveAndFinish() {
   try {
     await apiPut(`/api/outfits/${saveId}/Swimwear`, { outfit_idx: state.outfit_idx }, session.token);
     await apiPatch(`/api/saves/${saveId}`, { current_beat: 2 }, session.token);
-    alert("Character saved! This is as far as the game goes for now.");
     window.location.href = "profile.html";
   } catch (err) {
     btn.disabled = false;
