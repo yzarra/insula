@@ -73,4 +73,23 @@ router.patch("/:id", requireAuth, (req, res) => {
   }
 });
 
+// delete save
+router.delete("/:id", requireAuth, (req, res) => {
+  try {
+    const save = db
+      .prepare("SELECT * FROM saves WHERE id = ? AND user_id = ?")
+      .get(req.params.id, req.user.id);
+
+    if (!save) {
+      return res.status(404).json({ error: "Save not found." });
+    }
+
+    db.prepare("DELETE FROM saves WHERE id = ?").run(save.id);
+    res.json({ deleted: true });
+  } catch (err) {
+    console.error("Delete save error:", err);
+    res.status(500).json({ error: "Couldn't delete that save." });
+  }
+});
+
 module.exports = router;

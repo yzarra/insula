@@ -1,0 +1,88 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background-image: url("../images/backgrounds/DressingRoom.png");  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  height: 100vh;
+  color: white;
+  text-shadow: 1px 1px 2px #000;
+}
+
+.text-btn, .cycle-btn {
+  background-color: #f7ad59;
+  border-color: #1f5742;
+  color: #1f5742;
+  text-shadow: 1px 1px 2px #000;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 6px 14px;
+  border-radius: 8px;
+  text-align: left;
+  display: block;
+  transition: background-color 0.15s;
+}
+
+.text-btn:hover, .cycle-btn:hover {
+  background-color: #e09440;
+}
+
+#customizer {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#character {
+  position: absolute;
+  top: 15vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70vw;
+  max-width: 850px;
+  height: 120vh;
+}
+
+#character.zoomed {
+  --zoom-scale: 1.8;
+  --zoom-top: 2vh;
+  top: var(--zoom-top);
+  transform: translateX(-50%) scale(var(--zoom-scale));
+  transform-origin: top center;
+}
+
+.layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top;
+}
+
+.panel {
+  position: absolute;
+  top: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#left-panel { left: 10px; }
+#right-panel { right: 10px; }
+.divider { height: 16px; }
+
+#bottom-bar {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  display: flex;
+  gap: 24px;
+  font-size: 16px;
+  text-shadow: 1px 1px 2px #000;
+}

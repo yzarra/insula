@@ -61,6 +61,42 @@ h1 {
   font-size: 20px;
 }
 
+#saves-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.save-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.save-row-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.text-btn.small {
+  font-size: 13px;
+  padding: 5px 10px;
+}
+
+.text-btn.danger {
+  background-color: #c85c5c;
+  color: white;
+}
+
+.text-btn.danger:hover {
+  background-color: #a94444;
+}
+
 .text-btn {
   background-color: #f7ad59;
   border: none;

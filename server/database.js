@@ -72,4 +72,27 @@ db.exec(`
   );
 `);
 
+// mc profile 
+db.exec(`
+  CREATE TABLE IF NOT EXISTS profiles (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    save_id INTEGER NOT NULL UNIQUE,
+    name TEXT,
+    age INTEGER,
+    zodiac TEXT,
+    job TEXT,
+    hobby TEXT,
+    type_pref TEXT,
+    looking_for TEXT,
+    points_a INTEGER DEFAULT 0,
+    points_c INTEGER DEFAULT 0,
+    points_m INTEGER DEFAULT 0,
+    points_z INTEGER DEFAULT 0,
+    points_f INTEGER DEFAULT 0,
+    points_r INTEGER DEFAULT 0,
+    final_type TEXT,
+    FOREIGN KEY (save_id) REFERENCES saves(id) ON DELETE CASCADE
+  );
+`);
+
 module.exports = db;

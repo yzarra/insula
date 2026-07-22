@@ -1,12 +1,13 @@
-// Entry point
-
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
-const savesRoutes = require("./routes/saves");
 
 const authRoutes = require("./routes/auth");
+const savesRoutes = require("./routes/saves");
+const characterRoutes = require("./routes/character");
+const outfitsRoutes = require("./routes/outfits");
+const profileRoutes = require("./routes/profile");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -19,14 +20,14 @@ if (!process.env.JWT_SECRET) {
 app.use(cors());
 app.use(express.json());
 
-// API routes
 app.use("/api/auth", authRoutes);
 app.use("/api/saves", savesRoutes);
+app.use("/api/characters", characterRoutes);
+app.use("/api/outfits", outfitsRoutes);
+app.use("/api/profile", profileRoutes);
 
-// Serve the client (login.html, home.html, css, js, images)
 app.use(express.static(path.join(__dirname, "..", "client")));
 
-// So visiting the bare root URL lands on the login page instead of "Cannot GET /"
 app.get("/", (req, res) => {
   res.redirect("/login.html");
 });

@@ -2,17 +2,50 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Insula — Customize</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insula — Character Creator</title>
   <link rel="icon" type="image/png" href="images/UI/favicon.png?v=2" />
-  <style>
-    body { font-family: Arial, sans-serif; background:#1f5742; color:white; height:100vh;
-           display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; }
-    a { color:#f7ad59; }
-  </style>
+  <link rel="stylesheet" href="css/customizer.css" />
 </head>
 <body>
-  <h1>Character Creator</h1>
-  <p>Intro finished — this is where the full customizer (everything except outfit) gets built next.</p>
-  <p><a href="home.html">&larr; Back to Home</a></p>
+
+  <div id="customizer">
+
+    <div id="character" class="zoomed">
+      <img id="layer-skin"       class="layer" src="" alt="" />
+      <img id="layer-tattoo"     class="layer" src="" alt="" />
+      <img id="layer-nose"       class="layer" src="" alt="" />
+      <img id="layer-lip"        class="layer" src="" alt="" />
+      <img id="layer-eye"        class="layer" src="" alt="" />
+      <img id="layer-brow"       class="layer" src="" alt="" />
+      <img id="layer-hair-back"  class="layer" src="" alt="" />
+      <img id="layer-outfit"     class="layer" src="" alt="" />
+      <img id="layer-hair-front" class="layer" src="" alt="" />
+    </div>
+
+    <div id="left-panel" class="panel">
+      <button class="cycle-btn" data-action="skin_idx">Skin Tone</button>
+      <button class="cycle-btn" data-action="hair_color">Hair Color</button>
+      <button class="cycle-btn" data-action="hair_style">Hair Style</button>
+      <button class="cycle-btn" data-action="eye_color">Eye Color</button>
+      <button class="cycle-btn" data-action="eye_shape">Eye Shape</button>
+      <button class="cycle-btn" data-action="nose_idx">Nose Shape</button>
+      <button class="cycle-btn" data-action="brow_style">Brows</button>
+      <button class="cycle-btn" data-action="lip_shape">Lip Shape</button>
+      <button class="cycle-btn" data-action="lip_color">Lipstick</button>
+      <button class="cycle-btn" data-action="tattoo_idx">Tattoos</button>
+    </div>
+
+    <div id="right-panel" class="panel">
+      <button class="text-btn" id="save-btn">Save &amp; Continue</button>
+    </div>
+
+  </div>
+
+  <script src="js/session.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/customizer-assets.js"></script>
+  <script src="js/customizer-renderer.js"></script>
+  <script src="js/customize.js"></script>
 </body>
 </html>

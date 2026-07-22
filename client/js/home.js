@@ -1,5 +1,4 @@
-// Checks if user already has a season 1 save
-
+// home.js
 const session = requireSession();
 
 if (session) {
@@ -10,34 +9,46 @@ if (session) {
     window.location.href = "login.html";
   });
 
-  loadSeasonOne();
+  document.getElementById("new-save-btn").addEventListener("click", startNewSave);
+
+  loadSaves();
 }
 
-async function loadSeasonOne() {
-  const statusEl = document.getElementById("season1-status");
-  const btn = document.getElementById("season1-btn");
+async function loadSaves() {
+  const listEl = document.getElementById("saves-list");
 
   try {
     const { saves } = await apiGet("/api/saves", session.token);
-    const existingSave = saves.find(s => s.season === 1);
+    const season1Saves = saves.filter(s => s.season === 1);
 
-    if (existingSave) {
-      statusEl.textContent = "Episode: " + existingSave.current_episode;
-      btn.textContent = "Continue";
-      btn.addEventListener("click", () => goToSave(existingSave.id));
-    } else {
-      statusEl.textContent = "Not started";
-      btn.textContent = "New Game";
-      btn.addEventListener("click", startNewSave);
+    if (season1Saves.length === 0) {
+      listEl.innerHTML = "<p>No saves yet.</p>";
+      return;
     }
+
+    listEl.innerHTML = "";
+    season1Saves.forEach(save => {
+      const row = document.createElement("div");
+      row.className = "save-row";
+      row.innerHTML = `
+        <span>Save #${save.id} — episode ${save.current_episode}, beat ${save.current_beat}</span>
+        <span class="save-row-actions">
+          <button class="text-btn small continue-btn">Continue</button>
+          <button class="text-btn small danger delete-btn">Delete</button>
+        </span>
+      `;
+      row.querySelector(".continue-btn").addEventListener("click", () => goToSave(save.id));
+      row.querySelector(".delete-btn").addEventListener("click", () => deleteSave(save.id));
+      listEl.appendChild(row);
+    });
   } catch (err) {
-    statusEl.textContent = "Couldn't load — try refreshing.";
+    listEl.innerHTML = "<p>Couldn't load saves — try refreshing.</p>";
     console.error(err);
   }
 }
 
 async function startNewSave() {
-  const btn = document.getElementById("season1-btn");
+  const btn = document.getElementById("new-save-btn");
   btn.disabled = true;
   btn.textContent = "Starting…";
 
@@ -46,8 +57,19 @@ async function startNewSave() {
     goToSave(save.id);
   } catch (err) {
     btn.disabled = false;
-    btn.textContent = "New Game";
+    btn.textContent = "+ Start New Save";
     alert("Couldn't start a new game: " + err.message);
+  }
+}
+
+async function deleteSave(saveId) {
+  if (!confirm("Delete this save? This can't be undone.")) return;
+
+  try {
+    await apiDelete(`/api/saves/${saveId}`, session.token);
+    loadSaves();
+  } catch (err) {
+    alert("Couldn't delete: " + err.message);
   }
 }
 

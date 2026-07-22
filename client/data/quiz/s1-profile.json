@@ -1,0 +1,53 @@
+{
+  "ageOptions": [22, 24, 27],
+
+  "zodiacOptions": [
+    "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
+    "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"
+  ],
+
+  "jobOptions": [
+    { "label": "Software Developer", "line": "software developer, but I promise I do shower!" },
+    { "label": "Bikini Model", "line": "bikini model, so I've basically showed up in my work uniform" },
+    { "label": "DJ", "line": "DJ. No, I don't take requests" },
+    { "label": "Vet", "line": "vet, so I'm well prepared for if these boys turn out to be animals" },
+    { "label": "Professional Bridesmaid", "line": "professional bridesmaid. I've caught enough bouquets that statistically this has to be my turn" }
+  ],
+
+  "hobbyOptions": [
+    { "label": "Go out", "line": "I'm probably dancing or befriending a group of strangers", "points": { "A": 1, "C": 1, "M": 1 } },
+    { "label": "Surf", "line": "I like to surf. If it's hot and windy, good luck getting me on dry land!", "points": { "A": 2 } },
+    { "label": "Bedrot", "line": "I honestly just bedrot. Screen time is high", "points": { "Z": 1 } },
+    { "label": "Hang with my friends", "line": "I like to hang with my friends. If there's plans, I probably made them", "points": {} },
+    { "label": "Read", "line": "My nose is probably in a book, or adding to my always expanding TBR", "points": { "Z": 1 } },
+    { "label": "Play guitar", "line": "I like to play guitar. My neighbours definitely know all my favourite songs. Sorry", "points": {} }
+  ],
+
+  "typePrefOptions": [
+    { "label": "Funny", "line": "someone who can make me laugh. If I'm faking a laugh, it's already over", "points": {} },
+    { "label": "Smart", "line": "a bit of a nerd. Glasses are definitely a plus", "points": {} },
+    { "label": "Obedient", "line": "quiet and obedient.", "points": {} },
+    { "label": "Toxic", "line": "a bit toxic. Red flags just have a way of finding me", "points": { "M": 1, "F": 1 } },
+    { "label": "Romantic", "line": "a prince charming. I want flowers, I want my chair pulled out, and I want a fairy godmother if possible", "points": { "R": 2 } },
+    { "label": "Ambitious", "line": "someone who actually has a five-year plan. Ambition is hot, mediocrity is not", "points": { "C": 1 } },
+    { "label": "Sporty", "line": "someone sporty. I love when a guy can keep up. Bonus points if they manage to beat me in something", "points": { "A": 1 } }
+  ],
+
+  "lookingForOptions": [
+    { "label": "Love", "line": "for love. Hopefully my future husband's already unpacking!", "points": { "R": 2 } },
+    { "label": "Friends", "line": "to make lots of friends! Boyfriend's on the table, but I would be happy leaving with an active groupchat!", "points": { "A": 1 } },
+    { "label": "Playing the field", "line": "for a bit of fun. I've always loved a tasting menu", "points": { "F": 2, "A": 1 } },
+    { "label": "Watch the insula burn", "line": "to watch the villa burn! Someone's got to make good TV around here! And I didn't come all this way to behave", "points": { "M": 1 } }
+  ],
+
+  "finalTypes": {
+    "R": { "label": "Romantic", "line": "Anyway, tell my husband I'm on my way!" },
+    "M": { "label": "Messy", "line": "Basically, good luck to everyone else!" },
+    "Z": { "label": "Zen", "line": "Honestly, whatever happens, happens. Worst case, I leave with a tan" },
+    "F": { "label": "Flirt", "line": "Anyway, may the best flirt win!" },
+    "C": { "label": "Confident", "line": "Basically, if I've not got a boyfriend by the end of this, someone messed up" },
+    "A": { "label": "Adventurous", "line": "Anyway, can't wait to start this new adventure!" }
+  },
+
+  "tieBreakOrder": ["R", "M", "Z", "F", "C", "A"]
+}
