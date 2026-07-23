@@ -69,3 +69,54 @@
   font-family: Arial, sans-serif;
   width: 220px;
 }
+
+#zodiac-wheel {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin: 0 auto;
+}
+
+#zodiac-wheel::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200px;
+  height: 200px;
+  transform: translate(-50%, -50%);
+  border: 2px dashed rgba(247, 173, 89, 0.4);
+  border-radius: 50%;
+}
+
+.zodiac-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  height: 34px;
+  margin-top: -17px;
+  margin-left: -34px;
+  background-color: #f7ad59;
+  border: none;
+  color: #1f5742;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background-color 0.15s;
+}
+
+.zodiac-btn:hover {
+  background-color: #e09440;
+}
+
+#monologue-text p.prompt {
+  color: #f7ad59;
+  font-weight: bold;
+}
+
+#monologue-text.clickable {
+  cursor: pointer;
+}
