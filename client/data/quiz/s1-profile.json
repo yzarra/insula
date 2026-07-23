@@ -1,12 +1,12 @@
 {
   "prompts": {
-    "name": "What should we call her?",
-    "age": "How old is she?",
-    "zodiac": "What's her sign?",
-    "job": "What does she do?",
-    "hobby": "What does she do for fun?",
-    "type_pref": "What's her type?",
-    "looking_for": "What's she looking for?"
+    "name": "Hey, I'm...",
+    "age": "I'm... ",
+    "zodiac": "I'm a... ",
+    "job": "And I work as a...",
+    "hobby": "In my free time, I like to..",
+    "type_pref": "I would say my usual type is... ",
+    "looking_for": "And this summer I'm looking for..."
   },
 
   "ageOptions": [22, 24, 27],

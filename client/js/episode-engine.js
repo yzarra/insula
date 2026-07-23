@@ -1,0 +1,81 @@
+const EpisodeEngine = (() => {
+  const renderers = {};
+  let episode = null;
+  let save = null;
+  let session = null;
+  let container = null;
+
+  function registerBeat(type, renderFn) {
+    renderers[type] = renderFn;
+  }
+
+  async function init(episodeId) {
+    session = requireSession();
+    if (!session) return;
+
+    const saveId = localStorage.getItem("insula_active_save");
+    container = document.getElementById("episode-container");
+
+    if (!saveId) {
+      container.innerHTML = "<p>No active save selected — <a href='home.html'>go back to Home</a>.</p>";
+      return;
+    }
+
+    try {
+      const res = await apiGet(`/api/saves/${saveId}`, session.token);
+      save = res.save;
+    } catch (err) {
+      container.innerHTML = "<p>Error loading save: " + err.message + "</p>";
+      return;
+    }
+
+    const episodeRes = await fetch(`data/episodes/${episodeId}.json`);
+    if (!episodeRes.ok) {
+      container.innerHTML = `<p>Couldn't load episode "${episodeId}".</p>`;
+      return;
+    }
+    episode = await episodeRes.json();
+
+    renderCurrentBeat();
+  }
+
+  function makeCtx() {
+    return {
+      session,
+      saveId: save.id,
+      state: save.state || {},
+      advance: () => moveTo(save.current_beat + 1),
+      jumpTo: (index) => moveTo(index),
+      mergeState: async (partial) => {
+        const res = await apiPatch(`/api/saves/${save.id}`, { state: partial }, session.token);
+        save = res.save;
+      }
+    };
+  }
+
+  async function moveTo(beatIndex) {
+    const res = await apiPatch(`/api/saves/${save.id}`, { current_beat: beatIndex }, session.token);
+    save = res.save;
+    renderCurrentBeat();
+  }
+
+  function renderCurrentBeat() {
+    const beat = episode.beats[save.current_beat];
+
+    if (!beat) {
+      container.innerHTML = "<p>Episode complete. More coming soon.</p>";
+      return;
+    }
+
+    const renderFn = renderers[beat.type];
+    if (!renderFn) {
+      container.innerHTML = `<p>Unknown beat type: "${beat.type}"</p>`;
+      return;
+    }
+
+    container.innerHTML = "";
+    renderFn(container, beat, makeCtx());
+  }
+
+  return { registerBeat, init };
+})();

@@ -95,4 +95,9 @@ db.exec(`
   );
 `);
 
+const saveColumns = db.prepare("PRAGMA table_info(saves)").all();
+if (!saveColumns.some(col => col.name === "state")) {
+  db.exec("ALTER TABLE saves ADD COLUMN state TEXT DEFAULT '{}'");
+}
+
 module.exports = db;

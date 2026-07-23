@@ -37,7 +37,7 @@ async function loadSaves() {
           <button class="text-btn small danger delete-btn">Delete</button>
         </span>
       `;
-      row.querySelector(".continue-btn").addEventListener("click", () => goToSave(save.id));
+      row.querySelector(".continue-btn").addEventListener("click", () => goToSave(save.id, save.current_episode));
       row.querySelector(".delete-btn").addEventListener("click", () => deleteSave(save.id));
       listEl.appendChild(row);
     });
@@ -54,7 +54,7 @@ async function startNewSave() {
 
   try {
     const { save } = await apiPost("/api/saves", { season: 1 }, session.token);
-    goToSave(save.id);
+    goToSave(save.id, save.current_episode);
   } catch (err) {
     btn.disabled = false;
     btn.textContent = "+ Start New Save";
@@ -73,7 +73,7 @@ async function deleteSave(saveId) {
   }
 }
 
-function goToSave(saveId) {
+function goToSave(saveId, episode) {
   localStorage.setItem("insula_active_save", saveId);
-  window.location.href = "season1.html";
+  window.location.href = `${episode || "s1e1"}.html`;
 }

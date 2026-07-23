@@ -9,9 +9,125 @@
         ["Welcome to Insula.", "You came here looking for love.", "Everyone else says they did too."]
       ]
     },
+    { "type": "customizer" },
+    { "type": "outfit", "category": "Swimwear" },
+    { "type": "profile-quiz" },
     {
-      "type": "customizer",
-      "mode": "full"
+      "type": "narrator",
+      "lines": [
+        ["*placeholder scene*"]
+      ]
+    },
+    {
+      "type": "speaker",
+      "name": "Sasha",
+      "image": "images/characters/girlSketches/Sasha.jpg",
+      "lines": [
+        ["What's up dude? I'm Sasha, I'm 24, I'm a tattoo artist, and I'm from Toronto."],
+        ["I'm looking to mess this insula the fuck up."],
+        ["I like to keep a bit of a roster going, so I can't wait to see what guys you have waiting for me."],
+        ["I like metal and like hardcore music. Like don't even ask me about Asterisk*."],
+        ["If any of these guys know Asterisk* I'll literally marry him. Guys or girls.", "I'll marry any bitch who knows em."],
+        ["I would say I'm pretty chill, I like a good bed rot. I don't really have a type — I think I just like men."]
+      ]
+    },
+    {
+      "type": "speaker",
+      "name": "Kaleigh",
+      "image": "images/characters/girlSketches/Kaleigh.jpg",
+      "lines": [
+        ["Hey I'm Kaleigh, I'm 23, and I'm studying speech pathology."],
+        ["Like helping kids with lisps and whatever."],
+        ["I'm here to hopefully find a cool guy. That I like.", "That would be nice."],
+        ["I'm a huge swiftie — like literally give me a second of any song, I'll guess it. And probably cry.", "I love her so much."],
+        ["I'm looking for a guy who's like nice, funny, and not bad on the eyes."],
+        ["I'm kind of weird so I need a guy who can handle that.", "And he has to be emotionally mature — like I do not want another guy I have to take care of."]
+      ]
+    },
+    {
+      "type": "speaker",
+      "name": "Faith",
+      "image": "images/characters/girlSketches/Faith.jpg",
+      "lines": [
+        ["Hi, I'm Faith, I'm 25, and I'm getting my second degree in marketing."],
+        ["I'm looking for something serious — like, if you don't wanna wife me up then… you're wrong.", "I'm wifey material."],
+        ["I like to read, watch movies, go to restaurants.", "Just let me handle the reservations, baby."],
+        ["I'm looking for a smart guy that has his life together, with a lot of money. To take me to restaurants.", "I really don't mind splitting though."]
+      ]
+    },
+    {
+      "type": "speaker",
+      "name": "Claire",
+      "image": "images/characters/girlSketches/Claire.jpg",
+      "lines": [
+        ["Hiiii, I'm Claire! I'm 22, and I work in early childhood education!"],
+        ["Can you tell? Everyone always says they can tell."],
+        ["I'm looking for a guy who's funny, nice. I don't really care about appearance."],
+        ["I like hiking, pilates, I honestly like pretty much anything."],
+        ["I'm looking to be friends with all the girls and maybe find a boyfriend too!"]
+      ]
+    },
+    {
+      "type": "narrator",
+      "lines": [
+        ["*placeholder scene*"]
+      ]
+    },
+    {
+      "type": "speaker",
+      "name": "Théo",
+      "image": "images/characters/boyCelebs/Theo.jpg",
+      "lines": [
+        ["Hey, I'm Théo. Yes, with an accent aigu. It's short for Théophile.", "Yes, I'm French."],
+        ["And you know what they say about French boys.", "There's a reason they call it French kissing."],
+        ["I'm 26, I'm a DJ, but I'm not playing some dumb shit though — I play underground places.", "Maybe I'll let you in."],
+        ["I'm looking for some fun this summer. Nothing serious."],
+        ["I don't really like to stick to one girl, I definitely have commitment issues.", "If we click, we click, it's all chemistry."],
+        ["I don't really have a type, but I'll definitely have fun trying all of them out."]
+      ]
+    },
+    {
+      "type": "speaker",
+      "name": "Raf",
+      "image": "images/characters/boyCelebs/Raf.jpg",
+      "lines": [
+        ["Hey, I'm Raf. I'm 25, and I work in software development."],
+        ["I like watching TV. I do HEMA in my free time. It's like fighting with historical swords and… I don't know."],
+        ["It's not as cool as it sounds. Actually, I don't know if it sounds that cool.", "… ."],
+        ["Yeah, I hope one of the girls talks to me first."]
+      ]
+    },
+    {
+      "type": "speaker",
+      "name": "Eric",
+      "image": "images/characters/boyCelebs/Eric.jpg",
+      "lines": [
+        ["What's up!!!! I'm Eric, I'm 24, I'm a gym teacher."],
+        ["Some people say I have the same maturity as the kids I teach.", "Nah, I don't think so — but I do like to joke around sometimes."],
+        ["I like dodgeball, I like pelting the kids when they're not paying attention.", "All in good fun, man, the kids love me! I swear! The other teachers… 50/50."],
+        ["I'm looking for a lady to laugh at my jokes.", "If she can roast me back… that's my wife."]
+      ]
+    },
+    {
+      "type": "speaker",
+      "name": "Jonah",
+      "image": "images/characters/boyCelebs/Jonah.jpg",
+      "lines": [
+        ["Hey, I'm Jonah, I'm 26, and I'm a physiotherapist."],
+        ["I like to hang out with my friends, drive around, I don't know.", "Go fishing."],
+        ["I'm looking for a girl who's nice, good-looking, loyal.", "Happy wife, happy life."]
+      ]
+    },
+    {
+      "type": "speaker",
+      "name": "Kiran",
+      "image": "images/characters/boyCelebs/Kiran.jpg",
+      "lines": [
+        ["Hey, I'm Kiran, I'm 22, and I'm an Electrical Engineer."],
+        ["I like to tell girls I do Aerospace though.", "Sounds cooler."],
+        ["I'm looking for, well, I guess I'm looking for a cute girl. I usually like the ones that have an innocent look.", "But really I'm looking for any girl that likes me."],
+        ["I like gambling, video games, going to the gym.", "I just started mogging recently so I thought I'd try my luck here."]
+      ]
     }
   ]
 }
