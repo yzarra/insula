@@ -11,26 +11,31 @@
 
   "ageOptions": [22, 24, 27],
 
+   "ageCompat": {
+    "22": { "Kiran": 1 },
+    "27": { "Théo": 1 }
+  },
+
   "zodiacOptions": [
     "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
     "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"
   ],
 
   "jobOptions": [
-    { "label": "Software Developer", "line": ["software developer,", "but I promise I do shower!"] },
-    { "label": "Bikini Model", "line": ["bikini model,", "so I've basically showed up in my work uniform"] },
-    { "label": "DJ", "line": ["DJ.", "No, I don't take requests"] },
-    { "label": "Vet", "line": ["vet,", "so I'm well prepared for if these boys turn out to be animals"] },
-    { "label": "Professional Bridesmaid", "line": ["professional bridesmaid.", "I've caught enough bouquets that statistically this has to be my turn"] }
+    { "label": "Software Developer", "line": ["software developer,", "but I promise I do shower!"], "compat": { "Raf": 1, "Kiran": 1, "Jonah": 1 } },
+    { "label": "Bikini Model", "line": ["bikini model,", "so I've basically showed up in my work uniform"], "compat": { "Kiran": 1, "Eric": 1, "Théo": -1, "Kaleigh": -1, "Claire": -1 } },
+    { "label": "DJ", "line": ["DJ.", "No, I don't take requests"], "compat": { "Théo": 1, "Sasha": 1 } },
+    { "label": "Vet", "line": ["vet,", "so I'm well prepared for if these boys turn out to be animals"], "compat": { "Kiran": 1, "Jonah": 1, "Claire": 1 } },
+    { "label": "Professional Bridesmaid", "line": ["professional bridesmaid.", "I've caught enough bouquets that statistically this has to be my turn"], "compat": { "Eric": 1 } }
   ],
 
   "hobbyOptions": [
-    { "label": "Go out", "line": ["I'm probably dancing or befriending a group of strangers"], "points": { "A": 1, "C": 1, "M": 1 } },
-    { "label": "Surf", "line": ["I like to surf.", "If it's hot and windy, good luck getting me on dry land!"], "points": { "A": 2 } },
-    { "label": "Bedrot", "line": ["I honestly just bedrot.", "Screen time is high"], "points": { "Z": 1 } },
-    { "label": "Hang with my friends", "line": ["I like to hang with my friends.", "If there's plans, I probably made them"], "points": {} },
-    { "label": "Read", "line": ["My nose is probably in a book, or adding to my always expanding TBR"], "points": { "Z": 1 } },
-    { "label": "Play guitar", "line": ["I like to play guitar.", "My neighbours definitely know all my favourite songs. Sorry"], "points": {} }
+    { "label": "Go out", "line": ["I'm probably dancing or befriending a group of strangers"], "points": { "A": 1, "C": 1, "M": 1 }, "compat": { "Théo": 1, "Sasha": 1, "Claire": -1, "Kaleigh": -1 } },
+    { "label": "Surf", "line": ["I like to surf.", "If it's hot and windy, good luck getting me on dry land!"], "points": { "A": 2 }, "compat": { "Claire": 1, "Eric": 1 } },
+    { "label": "Bedrot", "line": ["I honestly just bedrot.", "Screen time is high"], "points": { "Z": 1 }, "compat": { "Kaleigh": 1, "Sasha": 1, "Kiran": 1, "Eric": -1 } },
+    { "label": "Hang with my friends", "line": ["I like to hang with my friends.", "If there's plans, I probably made them"], "points": {}, "compat": {} },
+    { "label": "Read", "line": ["My nose is probably in a book, or adding to my always expanding TBR"], "points": { "Z": 1 }, "compat": { "Faith": 1, "Claire": 1, "Théo": 1, "Eric": -1, "Kaleigh": -1 } },
+    { "label": "Play guitar", "line": ["I like to play guitar.", "My neighbours definitely know all my favourite songs. Sorry"], "points": {}, "compat": { "Eric": 1, "Raf": 1, "Sasha": 1, "Faith": 1, "Théo": 1 } }
   ],
 
   "typePrefOptions": [
@@ -44,10 +49,10 @@
   ],
 
   "lookingForOptions": [
-    { "label": "Love", "line": ["for love.", "Hopefully my future husband's already unpacking!"], "points": { "R": 2 } },
-    { "label": "Friends", "line": ["to make lots of friends!", "Boyfriend's on the table, but I would be happy leaving with an active groupchat!"], "points": { "A": 1 } },
-    { "label": "Playing the field", "line": ["for a bit of fun.", "I've always loved a tasting menu"], "points": { "F": 2, "A": 1 } },
-    { "label": "Watch the insula burn", "line": ["to watch the villa burn!", "Someone's got to make good TV around here! And I didn't come all this way to behave"], "points": { "M": 1 } }
+    { "label": "Love", "line": ["for love.", "Hopefully my future husband's already unpacking!"], "points": { "R": 2 }, "compat": { "Claire": 1, "Kiran": 1, "Jonah": 1, "Kaleigh": 1, "Faith": 1, "Théo": -1, "Sasha": -1 } },
+    { "label": "Playing the field", "line": ["for a bit of fun.", "I've always loved a tasting menu"], "points": { "F": 2, "A": 1 }, "compat": { "Théo": 1, "Sasha": 1, "Faith": -1, "Claire": -1, "Kaleigh": -1, "Jonah": -1 } },
+    { "label": "Friends", "line": ["to make lots of friends!", "Boyfriend's on the table, but I would be happy leaving with an active groupchat!"], "points": { "A": 1 }, "compat": { "Claire": 1, "Eric": 1, "Théo": -1 } },
+    { "label": "Watch the insula burn", "line": ["to watch the villa burn!", "Someone's got to make good TV around here! And I didn't come all this way to behave"], "points": { "M": 1 }, "compat": { "Sasha": 1, "Eric": 1, "Théo": 1, "Claire": -1, "Kaleigh": -1, "Faith": -1, "Jonah": -1 } }
   ],
 
   "finalTypes": {

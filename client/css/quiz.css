@@ -120,3 +120,24 @@
 #monologue-text.clickable {
   cursor: pointer;
 }
+
+.best-girl {
+    border: 2px solid #44d96b;
+    border-radius: 8px;
+    padding: 6px 10px;
+    background: rgba(68,217,107,.12);
+}
+
+.best-boy {
+    border: 2px solid hotpink;
+    border-radius: 8px;
+    padding: 6px 10px;
+    background: rgba(255,105,180,.12);
+}
+
+.worst {
+    border: 2px solid #ff5555;
+    border-radius: 8px;
+    padding: 6px 10px;
+    background: rgba(255,0,0,.10);
+}

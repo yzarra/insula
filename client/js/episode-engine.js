@@ -63,7 +63,15 @@ const EpisodeEngine = (() => {
     const beat = episode.beats[save.current_beat];
 
     if (!beat) {
-      container.innerHTML = "<p>Episode complete. More coming soon.</p>";
+      container.innerHTML = `
+        <div class="dialogue-box">
+          <div id="dialogue-text"><p>Episode complete. More coming soon.</p></div>
+        </div>
+        <button class="text-btn" id="back-home-btn" style="margin-top: 16px;">Back to Home</button>
+      `;
+      container.querySelector("#back-home-btn").addEventListener("click", () => {
+        window.location.href = "home.html";
+      });
       return;
     }
 

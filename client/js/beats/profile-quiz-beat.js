@@ -1,3 +1,4 @@
+// beats/profile-quiz-beat.js
 async function renderProfileQuizBeat(container, beat, ctx) {
   container.innerHTML = `
     <div id="customizer">
@@ -25,6 +26,9 @@ async function renderProfileQuizBeat(container, beat, ctx) {
 
   const answers = { name: "", age: null, zodiac: "", job: "", hobby: "", type_pref: "", looking_for: "" };
   const points = { A: 0, C: 0, M: 0, Z: 0, F: 0, R: 0 };
+  const compat = {};
+  CAST_LIST.forEach(name => { compat[name] = 0; });
+
   const STEPS = ["name", "age", "zodiac", "job", "hobby", "type_pref", "looking_for"];
   let stepIndex = 0;
 
@@ -112,18 +116,81 @@ async function renderProfileQuizBeat(container, beat, ctx) {
     input.focus();
   }
 
-  function onAge(opt) { answers.age = opt.value; answerAndContinue([`I'm ${opt.value} years old,`]); }
-  function onZodiac(sign) { answers.zodiac = sign; answerAndContinue([`I'm a ${sign},`]); }
-  function onJob(opt) { answers.job = opt.label; answerAndContinue(prefixFirst("And I'm a ", opt.line)); }
-  function onHobby(opt) { answers.hobby = opt.label; addPoints(opt.points); answerAndContinue(prefixFirst("In my free time, ", opt.line)); }
-  function onTypePref(opt) { answers.type_pref = opt.label; addPoints(opt.points); answerAndContinue(prefixFirst("I would say my usual type is ", opt.line)); }
-  function onLookingFor(opt) { answers.looking_for = opt.label; addPoints(opt.points); answerAndContinue(prefixFirst("And I'm looking ", opt.line)); }
+  function onAge(opt) {
+    answers.age = opt.value;
+    mergeCompat(quiz.ageCompat[String(opt.value)]);
+    answerAndContinue([`I'm ${opt.value} years old,`]);
+  }
+
+  function onZodiac(sign) {
+    answers.zodiac = sign;
+    CAST_LIST.forEach(name => {
+      compat[name] += zodiacCompatScore(sign, CHARACTER_ZODIAC[name]);
+    });
+    answerAndContinue([`I'm a ${sign},`]);
+  }
+
+  function onJob(opt) {
+    answers.job = opt.label;
+    mergeCompat(opt.compat);
+    answerAndContinue(prefixFirst("And I'm a ", opt.line));
+  }
+
+  function onHobby(opt) {
+    answers.hobby = opt.label;
+    addPoints(opt.points);
+    mergeCompat(opt.compat);
+    answerAndContinue(prefixFirst("In my free time, ", opt.line));
+  }
+
+  function onTypePref(opt) {
+    answers.type_pref = opt.label;
+    addPoints(opt.points);
+    answerAndContinue(prefixFirst("I would say my usual type is ", opt.line));
+  }
+
+  function onLookingFor(opt) {
+    answers.looking_for = opt.label;
+    addPoints(opt.points);
+    mergeCompat(opt.compat);
+    answerAndContinue(prefixFirst("And I'm looking ", opt.line));
+  }
 
   function prefixFirst(prefix, lineParts) { return [prefix + lineParts[0], ...lineParts.slice(1)]; }
+
   function addPoints(pointsObj) {
     if (!pointsObj) return;
     Object.keys(pointsObj).forEach(key => { points[key] = (points[key] || 0) + pointsObj[key]; });
   }
+
+  function mergeCompat(compatObj) {
+    if (!compatObj) return;
+    Object.keys(compatObj).forEach(key => {
+      if (compat[key] === undefined) return;
+      compat[key] += compatObj[key];
+    });
+  }
+
+  function compatibilityText(name, score) {
+  switch (score) {
+    case 3:
+      return `${name} is instantly drawn to you.`;
+    case 2:
+      return `${name} has a really good first impression of you.`;
+    case 1:
+      return `${name} finds you interesting.`;
+    case 0:
+      return `${name} feels neutral about you.`;
+    case -1:
+      return `${name} isn't especially interested.`;
+    case -2:
+      return `${name} isn't impressed.`;
+    case -3:
+      return `${name} immediately clashes with you.`;
+    default:
+      return `${name} feels some type of way about you.`;
+    }
+   }
 
   function renderChoiceStep(options, onPick) {
     options.forEach(opt => optionsEl.appendChild(makeOptionButton(opt.label, () => onPick(opt))));
@@ -172,12 +239,73 @@ async function renderProfileQuizBeat(container, beat, ctx) {
     const finalType = quiz.finalTypes[finalKey];
 
     clearBox();
-    revealAnswer([finalType.line]);
+
+    const finalP = document.createElement("p");
+    finalP.textContent = finalType.line;
+    monologueEl.appendChild(finalP);
+
+    const debugHeader = document.createElement("p");
+    debugHeader.style.marginTop = "12px";
+    debugHeader.style.color = "#f7ad59";
+    debugHeader.style.fontWeight = "bold";
+
+    const testLabel = document.createElement("p");
+    testLabel.className = "debug-title";
+    testLabel.textContent = "[TEST]";
+    monologueEl.appendChild(testLabel);
+
+    const typeLine = document.createElement("p");
+    typeLine.textContent = `MC Type: ${finalType.label}`;
+    monologueEl.appendChild(typeLine);
+
+    monologueEl.appendChild(document.createElement("br"));
+
+    const firstImpressions = document.createElement("p");
+    firstImpressions.textContent = "First Impressions:";
+    monologueEl.appendChild(firstImpressions);
+    monologueEl.appendChild(debugHeader);
+
+    // Sort characters by compatibility score
+    const girls = ["Sasha", "Faith", "Kaleigh", "Claire"];
+    const boys = ["Théo", "Raf", "Jonah", "Eric", "Kiran"];
+
+    const bestGirl = girls.reduce((a, b) =>
+        compat[a] > compat[b] ? a : b
+    );
+
+    const bestBoy = boys.reduce((a, b) =>
+        compat[a] > compat[b] ? a : b
+    );
+
+    const worst = CAST_LIST.reduce((a, b) =>
+        compat[a] < compat[b] ? a : b
+    );
+
+    // Display compatibility results
+    CAST_LIST.forEach(name => {
+      const score = compat[name];
+      const sign = score > 0 ? "+" : "";
+      const line = document.createElement("p");
+      line.style.fontSize = "14px";
+      line.style.opacity = "0.85";
+      line.textContent = compatibilityText(name, score);    
+      if (name === bestGirl) {
+            line.classList.add("best-girl");
+        }
+        if (name === bestBoy) {
+            line.classList.add("best-boy");
+        }
+        if (name === worst) {
+            line.classList.add("worst");
+        }  
+      monologueEl.appendChild(line);
+    });
 
     optionsEl.innerHTML = "";
     optionsEl.appendChild(makeOptionButton("Save & Continue", () => saveProfile(finalType)));
   }
 
+  // Save the profile data to the server
   async function saveProfile(finalType) {
     const btn = optionsEl.querySelector(".option-btn");
     btn.disabled = true;
@@ -192,6 +320,8 @@ async function renderProfileQuizBeat(container, beat, ctx) {
         points_z: points.Z || 0, points_f: points.F || 0, points_r: points.R || 0,
         final_type: finalType.label
       }, ctx.session.token);
+
+      await ctx.mergeState({ compatibility: compat });
 
       ctx.advance();
     } catch (err) {
