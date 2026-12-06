@@ -31,8 +31,8 @@ router.post("/", requireAuth, (req, res) => {
   const { season } = req.body;
   try {
     const result = db
-      .prepare("INSERT INTO saves (user_id, season, current_episode, current_beat) VALUES (?, ?, ?, ?)")
-      .run(req.user.id, season || 1, "s1e1", 0);
+      .prepare("INSERT INTO saves (user_id, season, current_episode, current_beat, current_beat_id) VALUES (?, ?, ?, ?, ?)")
+      .run(req.user.id, season || 1, "s1e1", null, "1");
     const save = db.prepare("SELECT * FROM saves WHERE id = ?").get(result.lastInsertRowid);
     res.status(201).json({ save: withParsedState(save) });
   } catch (err) {
@@ -58,7 +58,8 @@ router.get("/:id", requireAuth, (req, res) => {
 
 // Update story position or saved story state
 router.patch("/:id", requireAuth, (req, res) => {
-  const { current_episode, current_beat, state, compatibilityDelta } = req.body;
+  const { current_episode, current_beat_id, state, compatibilityDelta } = req.body;
+  const hasBeatId = Object.prototype.hasOwnProperty.call(req.body, "current_beat_id");
   try {
     const save = db
       .prepare("SELECT * FROM saves WHERE id = ? AND user_id = ?")
@@ -83,11 +84,12 @@ router.patch("/:id", requireAuth, (req, res) => {
     db.prepare(
       `UPDATE saves SET
          current_episode = COALESCE(?, current_episode),
-         current_beat = COALESCE(?, current_beat),
+         current_beat_id = CASE WHEN ? THEN ? ELSE current_beat_id END,
+         current_beat = CASE WHEN ? THEN NULL ELSE current_beat END,
          state = ?,
          last_played = datetime('now')
        WHERE id = ?`
-    ).run(current_episode ?? null, current_beat ?? null, JSON.stringify(stateObj), save.id);
+    ).run(current_episode ?? null, hasBeatId ? 1 : 0, current_beat_id ?? null, hasBeatId ? 1 : 0, JSON.stringify(stateObj), save.id);
 
     const updated = db.prepare("SELECT * FROM saves WHERE id = ?").get(save.id);
     res.json({ save: withParsedState(updated) });

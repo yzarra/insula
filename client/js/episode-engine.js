@@ -18,14 +18,17 @@ const EpisodeEngine = (() => {
     session = requireSession();
     if (!session) return;
 
+    // Get the active save ID from localStorage and load the save data
     const saveId = localStorage.getItem("insula_active_save");
     container = document.getElementById("episode-container");
 
+    // If no save is selected, show a message and link back to Home
     if (!saveId) {
       container.innerHTML = "<p>No active save selected — <a href='home.html'>go back to Home</a>.</p>";
       return;
     }
 
+    // Load the save data from the server
     try {
       const res = await apiGet(`/api/saves/${saveId}`, session.token);
       save = res.save;
@@ -34,12 +37,30 @@ const EpisodeEngine = (() => {
       return;
     }
 
+    // Load the episode data from the server
     const episodeRes = await fetch(`data/episodes/${episodeId}.json`);
     if (!episodeRes.ok) {
       container.innerHTML = `<p>Couldn't load episode "${episodeId}".</p>`;
       return;
     }
     episode = await episodeRes.json();
+
+    // Validate the episode's beat IDs and update the save if it uses legacy beat indexing
+    const beatIds = new Set(episode.beats.map(beat => beat.id));
+    if (beatIds.size !== episode.beats.length || episode.beats.some(beat => !beat.id)) {
+      container.innerHTML = "<p>This episode has missing or duplicate beat IDs.</p>";
+      return;
+    }
+
+    // If the save uses legacy beat indexing, convert it to the new system
+    if (save.current_beat_id == null && save.current_beat != null) {
+      const legacyIndex = Number(save.current_beat);
+      const legacyBeat = Number.isInteger(legacyIndex) ? episode.beats[legacyIndex] : null;
+      const res = await apiPatch(`/api/saves/${save.id}`, {
+        current_beat_id: legacyBeat ? legacyBeat.id : null
+      }, session.token);
+      save = res.save;
+    }
 
     renderCurrentBeat();
   }
@@ -55,8 +76,11 @@ const EpisodeEngine = (() => {
         return response.json();
       },
       state: save.state || {},
-      advance: () => moveTo(save.current_beat + 1),
-      jumpTo: (index) => moveTo(index),
+      advance: () => {
+        const index = episode.beats.findIndex(beat => beat.id === save.current_beat_id);
+        return moveTo(episode.beats[index + 1]?.id ?? null);
+      },
+      jumpTo: (beatId) => moveTo(beatId),
       mergeState: async (partial) => {
         const res = await apiPatch(`/api/saves/${save.id}`, { state: partial }, session.token);
         save = res.save;
@@ -81,17 +105,20 @@ const EpisodeEngine = (() => {
   }
 
   // Save a beat position, then render that beat
-  async function moveTo(beatIndex) {
-    const res = await apiPatch(`/api/saves/${save.id}`, { current_beat: beatIndex }, session.token);
+  async function moveTo(beatId) {
+    if (beatId !== null && !episode.beats.some(beat => beat.id === beatId)) {
+      container.innerHTML = `<p>Unknown beat ID: "${beatId}"</p>`;
+      return;
+    }
+
+    const res = await apiPatch(`/api/saves/${save.id}`, { current_beat_id: beatId }, session.token);
     save = res.save;
     renderCurrentBeat();
   }
 
   // Render the save's current beat or show episode completion
   function renderCurrentBeat() {
-    const beat = episode.beats[save.current_beat];
-
-    if (!beat) {
+    if (save.current_beat_id == null) {
       container.innerHTML = `
         <div class="dialogue-box">
           <div id="dialogue-text"><p>Episode complete. More coming soon.</p></div>
@@ -104,12 +131,21 @@ const EpisodeEngine = (() => {
       return;
     }
 
+    // Find the beat object for the current beat ID and render it
+    const beat = episode.beats.find(item => item.id === save.current_beat_id);
+    // If the beat ID is invalid, show an error message
+    if (!beat) {
+      container.innerHTML = `<p>Unknown beat ID: "${save.current_beat_id}"</p>`;
+      return;
+    }
+
+    // Find the renderer for this beat type and call it
     const renderFn = renderers[beat.type];
     if (!renderFn) {
       container.innerHTML = `<p>Unknown beat type: "${beat.type}"</p>`;
       return;
     }
-
+    // Render the beat with the renderer function and a context object
     container.innerHTML = "";
     renderFn(container, beat, makeCtx());
   }

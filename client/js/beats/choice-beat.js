@@ -49,7 +49,7 @@ async function renderChoiceBeat(container, beat, ctx) {
     if (opt.compat) await ctx.addCompatibility(opt.compat);
 
     const proceed = () => {
-      if (typeof opt.next === "number") ctx.jumpTo(opt.next);
+      if (typeof opt.next === "string") ctx.jumpTo(opt.next);
       else ctx.advance();
     };
 

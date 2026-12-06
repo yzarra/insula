@@ -30,6 +30,7 @@ db.pragma("foreign_keys = ON");
     season INTEGER DEFAULT 1,
     current_episode TEXT DEFAULT 's1e1',
     current_beat INTEGER DEFAULT 0,
+    current_beat_id TEXT,
     created_at TEXT DEFAULT (datetime('now')),
     last_played TEXT DEFAULT (datetime('now')),
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
@@ -88,6 +89,9 @@ db.pragma("foreign_keys = ON");
 const saveColumns = db.prepare("PRAGMA table_info(saves)").all();
 if (!saveColumns.some(col => col.name === "state")) {
   db.exec("ALTER TABLE saves ADD COLUMN state TEXT DEFAULT '{}'");
+}
+if (!saveColumns.some(col => col.name === "current_beat_id")) {
+  db.exec("ALTER TABLE saves ADD COLUMN current_beat_id TEXT");
 }
 
 const characterColumns = db.prepare("PRAGMA table_info(characters)").all();

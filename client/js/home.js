@@ -1,6 +1,7 @@
-// home.js
-const session = requireSession();
+// Home page script
+const session = requireSession(); // Redirect to login if not logged in
 
+// If the user is logged in, show their username and load their saves
 if (session) {
   document.getElementById("welcome").textContent = "Welcome, " + session.user.username;
 
@@ -13,7 +14,9 @@ if (session) {
 
   loadSaves();
 }
+// functions
 
+// Load the user's saves from the server and display them
 async function loadSaves() {
   const listEl = document.getElementById("saves-list");
 
@@ -31,7 +34,7 @@ async function loadSaves() {
       const row = document.createElement("div");
       row.className = "save-row";
       row.innerHTML = `
-        <span>Save #${save.id} — episode ${save.current_episode}, beat ${save.current_beat}</span>
+        <span>Save #${save.id} — episode ${save.current_episode}, beat ${save.current_beat_id ?? (save.current_beat == null ? "complete" : `#${save.current_beat + 1}`)}</span>
         <span class="save-row-actions">
           <button class="text-btn small continue-btn">Continue</button>
           <button class="text-btn small danger delete-btn">Delete</button>
@@ -47,6 +50,7 @@ async function loadSaves() {
   }
 }
 
+// Start a new save by creating it on the server and navigating to the first episode
 async function startNewSave() {
   const btn = document.getElementById("new-save-btn");
   btn.disabled = true;
@@ -73,6 +77,7 @@ async function deleteSave(saveId) {
   }
 }
 
+// Navigate to a save and episode by storing the save ID in localStorage and redirecting
 function goToSave(saveId, episode) {
   localStorage.setItem("insula_active_save", saveId);
   window.location.href = `${episode || "s1e1"}.html`;

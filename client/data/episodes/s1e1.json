@@ -2,6 +2,7 @@
   "episode": "s1e1",
   "beats": [
     {
+      "id": "1",
       "type": "dialogue",
       "lines": [
         ["Ten hot singles.", "One hot insula.", "Thirty hot days."],
@@ -9,10 +10,11 @@
         ["Welcome to Insula.", "You came here looking for love.", "Everyone else says they did too."]
       ]
     },
-    { "type": "customizer" },
-    { "type": "outfit", "category": "Swimwear" },
-    { "type": "profile-quiz" },
+    { "id": "2", "type": "customizer" },
+    { "id": "3", "type": "outfit", "category": "Swimwear" },
+    { "id": "4", "type": "profile-quiz" },
     {
+      "id": "5",
       "type": "narrator",
       "background": "images/backgrounds/thePond.jpg",
       "lines": [
@@ -21,6 +23,7 @@
       ]
     },
     {
+      "id": "6",
       "type": "speaker",
       "name": "Claire",
       "image": "images/characters/girlSketches/Claire.jpg",
@@ -30,6 +33,7 @@
       ]
     },
     {
+      "id": "7",
       "type": "speaker",
       "name": "Claire",
       "image": "images/characters/girlSketches/Claire.jpg",
@@ -44,10 +48,12 @@
       ]
     },
     {
+      "id": "8",
       "type": "choice",
       "choiceId": "choice_01"
     },
     {
+      "id": "9",
       "type": "speaker",
       "name": "Claire",
       "image": "images/characters/girlSketches/Claire.jpg",
@@ -57,10 +63,12 @@
       ]
     },
     {
+      "id": "10",
       "type": "choice",
       "choiceId": "choice_02"
     },
     {
+      "id": "11",
       "type": "speaker",
       "name": "Claire",
       "image": "images/characters/girlSketches/Claire.jpg",
@@ -70,6 +78,7 @@
       ]
     },
     {
+      "id": "12",
       "type": "speaker",
       "name": "Sasha",
       "image": "images/characters/girlSketches/Sasha.jpg",
@@ -85,6 +94,7 @@
       ]
     },
     {
+      "id": "13",
       "type": "speaker",
       "name": "Sasha",
       "image": "images/characters/girlSketches/Sasha.jpg",
@@ -94,6 +104,7 @@
       ]
     },
     {
+      "id": "14",
       "type": "speaker",
       "name": "Claire",
       "image": "images/characters/girlSketches/Claire.jpg",
@@ -103,6 +114,7 @@
       ]
     },
     {
+      "id": "15",
       "type": "speaker",
       "name": "Sasha",
       "image": "images/characters/girlSketches/Sasha.jpg",
@@ -112,6 +124,7 @@
       ]
     },
     {
+      "id": "16",
       "type": "speaker",
       "name": "Claire",
       "image": "images/characters/girlSketches/Claire.jpg",
@@ -121,10 +134,12 @@
       ]
     },
     {
+      "id": "17",
       "type": "choice",
       "choiceId": "choice_03"
     },
     {
+      "id": "18",
       "type": "speaker",
       "name": "Sasha",
       "image": "images/characters/girlSketches/Sasha.jpg",
@@ -134,6 +149,7 @@
       ]
     },
     {
+      "id": "19",
       "type": "speaker",
       "name": "Claire",
       "image": "images/characters/girlSketches/Claire.jpg",
@@ -143,6 +159,7 @@
       ]
     },
     {
+      "id": "20",
       "type": "speaker",
       "name": "Sasha",
       "image": "images/characters/girlSketches/Sasha.jpg",
@@ -152,6 +169,7 @@
       ]
     },
     {
+      "id": "21",
       "type": "type-branch",
       "background": "images/backgrounds/thePond.jpg",
       "intro": [
@@ -218,6 +236,7 @@
       }
     },
     {
+      "id": "22",
       "type": "narrator",
       "background": "images/backgrounds/thePond.jpg",
       "lines": [
@@ -225,6 +244,7 @@
       ]
     },
     {
+      "id": "23",
       "type": "speaker",
       "name": "Faith",
       "image": "images/characters/girlSketches/Faith.jpg",
@@ -234,6 +254,7 @@
       ]
     },
     {
+      "id": "24",
       "type": "speaker",
       "name": "Faith",
       "image": "images/characters/girlSketches/Faith.jpg",
@@ -247,6 +268,7 @@
       ]
     },
     {
+      "id": "25",
       "type": "narrator",
       "background": "images/backgrounds/thePond.jpg",
       "lines": [
@@ -254,6 +276,7 @@
       ]
     },
     {
+      "id": "26",
       "type": "speaker",
       "name": "Kaleigh",
       "image": "images/characters/girlSketches/Kaleigh.jpg",
@@ -269,6 +292,7 @@
       ]
     },
     {
+      "id": "27",
       "type": "narrator",
       "background": "images/backgrounds/thePond.jpg",
       "lines": [
@@ -276,6 +300,7 @@
       ]
     },
     {
+      "id": "28",
       "type": "narrator",
       "background": "images/backgrounds/thePond.jpg",
       "lines": [
@@ -283,6 +308,7 @@
       ]
     },
     {
+      "id": "29",
       "type": "speaker",
       "name": "Théo",
       "image": "images/characters/boyCelebs/Theo.jpg",
@@ -298,6 +324,7 @@
       ]
     },
     {
+      "id": "30",
       "type": "speaker",
       "name": "Raf",
       "image": "images/characters/boyCelebs/Raf.jpg",
@@ -311,6 +338,7 @@
       ]
     },
     {
+      "id": "31",
       "type": "speaker",
       "name": "Eric",
       "image": "images/characters/boyCelebs/Eric.jpg",
@@ -324,6 +352,7 @@
       ]
     },
     {
+      "id": "32",
       "type": "speaker",
       "name": "Jonah",
       "image": "images/characters/boyCelebs/Jonah.jpg",
@@ -336,6 +365,7 @@
       ]
     },
     {
+      "id": "33",
       "type": "speaker",
       "name": "Kiran",
       "image": "images/characters/boyCelebs/Kiran.jpg",
@@ -348,6 +378,6 @@
         ["I like gambling, video games, going to the gym.", "I just started mogging recently so I thought I'd try my luck here."]
       ]
     },
-    { "type": "score-recap" }
+    { "id": "34", "type": "score-recap" }
   ]
 }

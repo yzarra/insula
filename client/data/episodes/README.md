@@ -2,6 +2,8 @@
 
 Episode files are JSON because the browser game loads them directly. The JavaScript beat engine interprets each beat; story content does not need to be written as executable code.
 
+Every beat must have a unique, stable numeric-string `id` within its episode, such as `"1"` or `"2"`. Saves store the current beat ID, so keep IDs unchanged when adding, rearranging, or editing beats; assign new beats an unused number. Use `ctx.jumpTo("12")` for direct jumps; ordinary progression uses the next beat in the episode file.
+
 Choice moments can live in individual files under `episodes/<episode-id>/choices/`, named sequentially as `choice_01.json`, `choice_02.json`, and so on. Reference one from the episode with `{"type":"choice","choiceId":"choice_01"}`. The file owns its background, prompt, options, reactions, and consequences. Existing inline choices remain supported during migration.
 
 ## Expression Scene
@@ -10,6 +12,7 @@ Use a `scene` beat when characters appear together and expressions change during
 
 ```json
 {
+  "id": "1",
   "type": "scene",
   "background": "images/backgrounds/thePond.jpg",
   "actors": [
