@@ -50,17 +50,25 @@ router.get("/:id", requireAuth, (req, res) => {
 });
 
 router.patch("/:id", requireAuth, (req, res) => {
-  const { current_episode, current_beat, state } = req.body;
+  const { current_episode, current_beat, state, compatibilityDelta } = req.body;
   try {
     const save = db
       .prepare("SELECT * FROM saves WHERE id = ? AND user_id = ?")
       .get(req.params.id, req.user.id);
     if (!save) return res.status(404).json({ error: "Save not found." });
 
-    let newStateJson = save.state;
+    let stateObj = JSON.parse(save.state || "{}");
+
     if (state && typeof state === "object") {
-      const merged = { ...JSON.parse(save.state || "{}"), ...state };
-      newStateJson = JSON.stringify(merged);
+      stateObj = { ...stateObj, ...state };
+    }
+
+    if (compatibilityDelta && typeof compatibilityDelta === "object") {
+      const compat = { ...(stateObj.compatibility || {}) };
+      Object.keys(compatibilityDelta).forEach(name => {
+        compat[name] = (compat[name] || 0) + compatibilityDelta[name];
+      });
+      stateObj.compatibility = compat;
     }
 
     db.prepare(
@@ -70,7 +78,7 @@ router.patch("/:id", requireAuth, (req, res) => {
          state = ?,
          last_played = datetime('now')
        WHERE id = ?`
-    ).run(current_episode ?? null, current_beat ?? null, newStateJson, save.id);
+    ).run(current_episode ?? null, current_beat ?? null, JSON.stringify(stateObj), save.id);
 
     const updated = db.prepare("SELECT * FROM saves WHERE id = ?").get(save.id);
     res.json({ save: withParsedState(updated) });

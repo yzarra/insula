@@ -14,3 +14,5 @@ const CHARACTER_ZODIAC = {
 };
 
 const CAST_LIST = Object.keys(CHARACTER_ZODIAC);
+const GIRLS = ["Sasha", "Faith", "Kaleigh", "Claire"];
+const BOYS = ["Théo", "Raf", "Jonah", "Eric", "Kiran"];

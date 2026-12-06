@@ -4,6 +4,7 @@ const EpisodeEngine = (() => {
   let save = null;
   let session = null;
   let container = null;
+  let profileCache = undefined;
 
   function registerBeat(type, renderFn) {
     renderers[type] = renderFn;
@@ -49,6 +50,22 @@ const EpisodeEngine = (() => {
       mergeState: async (partial) => {
         const res = await apiPatch(`/api/saves/${save.id}`, { state: partial }, session.token);
         save = res.save;
+      },
+      addCompatibility: async (deltaObj) => {
+        const res = await apiPatch(`/api/saves/${save.id}`, { compatibilityDelta: deltaObj }, session.token);
+        save = res.save;
+      },
+      getProfile: async () => {
+        if (profileCache === undefined) {
+          try {
+            const res = await apiGet(`/api/profile/${save.id}`, session.token);
+            profileCache = res.profile;
+          } catch (err) {
+            console.error("Couldn't load profile:", err);
+            profileCache = null;
+          }
+        }
+        return profileCache;
       }
     };
   }

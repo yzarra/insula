@@ -1,10 +1,13 @@
 function renderDialogueBeat(container, beat, ctx) {
+  applyBackground(beat.background);
+
   const hasPortrait = !!beat.name;
+  const sizeClass = beat.portraitSize === "large" ? "large" : "";
 
   container.innerHTML = `
     <div id="beat-content">
       ${hasPortrait ? `
-        <div id="portrait-wrap">
+        <div id="portrait-wrap" class="${sizeClass}">
           <img id="portrait-img" src="${beat.image}" alt="${beat.name}" />
           <div id="portrait-name">${beat.name}</div>
         </div>
@@ -19,37 +22,7 @@ function renderDialogueBeat(container, beat, ctx) {
   const box = container.querySelector("#dialogue-box");
   const textEl = container.querySelector("#dialogue-text");
 
-  const groups = beat.lines;
-  let groupIndex = 0;
-  let lineIndex = 0;
-
-  function appendLine(text) {
-    const p = document.createElement("p");
-    p.textContent = text;
-    textEl.appendChild(p);
-  }
-
-  appendLine(groups[groupIndex][lineIndex]);
-
-  box.addEventListener("click", function onClick() {
-    const currentGroup = groups[groupIndex];
-
-    if (lineIndex < currentGroup.length - 1) {
-      lineIndex++;
-      appendLine(currentGroup[lineIndex]);
-    } else {
-      groupIndex++;
-      lineIndex = 0;
-
-      if (groupIndex >= groups.length) {
-        box.removeEventListener("click", onClick);
-        ctx.advance();
-      } else {
-        textEl.innerHTML = "";
-        appendLine(groups[groupIndex][lineIndex]);
-      }
-    }
-  });
+  playClickThroughGroups(textEl, box, beat.lines, () => ctx.advance());
 }
 
 EpisodeEngine.registerBeat("dialogue", renderDialogueBeat);

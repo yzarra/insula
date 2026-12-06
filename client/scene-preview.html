@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insula — Scene Preview</title>
+  <link rel="stylesheet" href="css/episode.css" />
+  <link rel="stylesheet" href="css/customizer.css" />
+  <link rel="stylesheet" href="css/scene.css?v=10" />
+</head>
+<body>
+  <div id="episode-container"></div>
+  <a class="scene-preview-link" href="expression-test.html">Character setup</a>
+
+  <script src="js/customizer-assets.js"></script>
+  <script src="js/customizer-renderer.js?v=2"></script>
+  <script src="js/expressions.js?v=2"></script>
+  <script src="js/beats/beat-helpers.js"></script>
+  <script>
+    window.EpisodeEngine = {
+      registerBeat(type, renderer) {
+        if (type === "scene") window.renderSceneBeat = renderer;
+      }
+    };
+    window.apiGet = async () => {
+      const fallback = {
+        skin_idx: 0, hair_style: 0, hair_color: 0, nose_idx: 0,
+        lip_shape: 0, lip_color: 0, eye_shape: 0, eye_color: 0,
+        brow_style: 0, tattoo_idx: 0
+      };
+      const saved = JSON.parse(localStorage.getItem("insula_expression_test_character") || "null");
+      return { character: saved || fallback };
+    };
+  </script>
+  <script src="js/beats/scene-beat.js"></script>
+  <script>
+    renderSceneBeat(document.getElementById("episode-container"), {
+      type: "scene",
+      background: "images/backgrounds/thePond.jpg",
+      actors: [
+        { id: "MC", type: "mc", side: "left", expression: "neutral" },
+        {
+          id: "Claire",
+          name: "Claire",
+          image: "images/characters/girlSketches/Claire.jpg",
+          side: "right"
+        }
+      ],
+      lines: [
+        { speaker: "MC", text: "Hi!", expression: "happy" },
+        { speaker: "Claire", text: "Hey, nice to meet you!" },
+        { speaker: "MC", text: "Wait, what?", expression: "shocked" },
+        { speaker: "MC", text: "That doesn't sound right.", expression: "annoyed" }
+      ]
+    }, {
+      saveId: "scene-preview",
+      session: { token: "" },
+      advance() {
+        const text = document.getElementById("scene-text");
+        text.textContent = "Scene preview complete. Reload to replay.";
+      }
+    });
+  </script>
+</body>
+</html>

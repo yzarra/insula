@@ -12,15 +12,23 @@ function getLayerElements() {
   };
 }
 
+function setLayerSource(layer, source) {
+  if (!source) {
+    layer.removeAttribute("src");
+    return;
+  }
+  layer.src = source;
+}
+
 function reloadLayers(state, layers) {
   if (layers.skin) {
     layers.skin.src = SKIN_PATH + SKINS[state.skin_idx];
   }
 
   if (layers.tattoo) {
-    layers.tattoo.src = TATTOOS[state.tattoo_idx] === "None"
+    setLayerSource(layers.tattoo, TATTOOS[state.tattoo_idx] === "None"
       ? ""
-      : TATTOO_PATH + TATTOOS[state.tattoo_idx];
+      : TATTOO_PATH + TATTOOS[state.tattoo_idx]);
   }
 
   if (layers.nose) {
@@ -37,9 +45,9 @@ function reloadLayers(state, layers) {
   }
 
   if (layers.brow) {
-    layers.brow.src = BROW_STYLES[state.brow_style] === "None"
+    setLayerSource(layers.brow, BROW_STYLES[state.brow_style] === "None"
       ? ""
-      : BROW_PATH + BROW_STYLES[state.brow_style];
+      : BROW_PATH + BROW_STYLES[state.brow_style]);
   }
 
   if (layers.hairBack || layers.hairFront) {
@@ -50,7 +58,7 @@ function reloadLayers(state, layers) {
       if (layers.hairBack)  layers.hairBack.src  = HAIR_PATH + hairColor + "/" + hairStyle + "_back.png";
       if (layers.hairFront) layers.hairFront.src = HAIR_PATH + hairColor + "/" + hairStyle + "_front.png";
     } else {
-      if (layers.hairBack)  layers.hairBack.src  = "";
+      if (layers.hairBack)  setLayerSource(layers.hairBack, "");
       if (layers.hairFront) layers.hairFront.src = HAIR_PATH + hairColor + "/" + hairStyle + ".png";
     }
   }

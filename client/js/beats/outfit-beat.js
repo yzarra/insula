@@ -66,6 +66,7 @@ async function renderOutfitBeat(container, beat, ctx) {
 
   function render() {
     reloadLayers(state, layers);
+    MC.attach(state, layers);
     const name = OUTFITS[categoryIdx][state.outfit_idx].replace(".png", "");
     container.querySelector("#outfit-label").textContent = `${beat.category}: ${name}`;
   }

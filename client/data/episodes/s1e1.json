@@ -14,14 +14,129 @@
     { "type": "profile-quiz" },
     {
       "type": "narrator",
+      "background": "images/backgrounds/thePond.jpg",
       "lines": [
-        ["*placeholder scene*"]
+        ["*MC walks into the pond*"],
+        ["An athletic looking blonde girl is standing there alone.", "She lights up when she sees you, waving and smiling as you approach."]
+      ]
+    },
+    {
+      "type": "speaker",
+      "name": "Claire",
+      "image": "images/characters/girlSketches/Claire.jpg",
+      "background": "images/backgrounds/thePond.jpg",
+      "lines": [
+        ["Hiiiii! I'm Claire, it's so nice to meet you!"]
+      ]
+    },
+    {
+      "type": "speaker",
+      "name": "Claire",
+      "image": "images/characters/girlSketches/Claire.jpg",
+      "background": "images/backgrounds/echoChamber.jpg",
+      "portraitSize": "large",
+      "lines": [
+        ["Hiiii, I'm Claire! I'm 22, and I work in early childhood education!"],
+        ["Can you tell? Everyone always says they can tell."],
+        ["I'm looking for a guy who's funny, nice. I don't really care about appearance."],
+        ["I like hiking, pilates, I honestly like pretty much anything."],
+        ["I'm looking to be friends with all the girls and maybe find a boyfriend too!"]
+      ]
+    },
+    {
+      "type": "choice",
+      "background": "images/backgrounds/thePond.jpg",
+      "options": [
+        {
+          "label": "[Go in for a hug]",
+          "reaction": [
+            ["Hiiii! I'm {name}, nice to meet you too! Can I hug you!"],
+            ["Claire: Um yeah of course! *hug*"]
+          ],
+          "compat": { "Claire": 1 },
+          "state": { "clairehugged": true }
+        },
+        {
+          "label": "[What's up?]",
+          "reaction": [
+            ["What's up, I'm {name}."],
+            ["Claire: Hi, {name}!"]
+          ]
+        },
+        {
+          "label": "[Tell her to chill]",
+          "reaction": [
+            ["Jesus, chill out. You don't even know me, you don't have to pretend to be so excited to see me.."],
+            ["Claire: Oh! Sorry uhhh. Well…"]
+          ],
+          "compat": { "Claire": -2 }
+        }
+      ]
+    },
+    {
+      "type": "speaker",
+      "name": "Claire",
+      "image": "images/characters/girlSketches/Claire.jpg",
+      "background": "images/backgrounds/thePond.jpg",
+      "lines": [
+        ["I'm so excited to meet all the girls!"]
+      ]
+    },
+    {
+      "type": "choice",
+      "background": "images/backgrounds/thePond.jpg",
+      "options": [
+        {
+          "label": "[Me too!]",
+          "reaction": [
+            ["OMG me too! That's the part I've been looking forward to!!!"],
+            ["Claire: Yessss! It's soooo important to be a girls girl! Speaking of,"]
+          ],
+          "compat": { "Claire": 2 }
+        },
+        {
+          "label": "[I wanna see the boys]",
+          "reaction": [
+            ["Really? I just can't wait till the boys finally come out!"],
+            ["Claire: Oh! Me too, I really hope they're sexy! Heeehee!"]
+          ],
+          "compat": { "Claire": -1 }
+        },
+        {
+          "label": "[I just want to go in the pool]",
+          "reaction": [
+            ["Honestly, I just want to skip to the part where we get to go in the pool…"],
+            ["Claire: Heehee yeah I can't wait to swim!"]
+          ],
+          "compat": { "Claire": 1 }
+        },
+        {
+          "label": "[Yeah right]",
+          "reaction": [
+            ["Give it an hour."],
+            ["Claire: What?"],
+            ["…"],
+            ["Claire: Uh. Okay! Anyways!"]
+          ],
+          "compat": { "Claire": -2 }
+        }
+      ]
+    },
+    {
+      "type": "speaker",
+      "name": "Claire",
+      "image": "images/characters/girlSketches/Claire.jpg",
+      "background": "images/backgrounds/thePond.jpg",
+      "lines": [
+        ["Oh look! Another girl is coming out now!"]
       ]
     },
     {
       "type": "speaker",
       "name": "Sasha",
       "image": "images/characters/girlSketches/Sasha.jpg",
+      "background": "images/backgrounds/echoChamber.jpg",
+      "portraitSize": "large",
       "lines": [
         ["What's up dude? I'm Sasha, I'm 24, I'm a tattoo artist, and I'm from Toronto."],
         ["I'm looking to mess this insula the fuck up."],
@@ -33,8 +148,209 @@
     },
     {
       "type": "speaker",
+      "name": "Sasha",
+      "image": "images/characters/girlSketches/Sasha.jpg",
+      "background": "images/backgrounds/thePond.jpg",
+      "lines": [
+        ["What's up everyone!!! I'm Sasha."]
+      ]
+    },
+    {
+      "type": "speaker",
+      "name": "Claire",
+      "image": "images/characters/girlSketches/Claire.jpg",
+      "background": "images/backgrounds/thePond.jpg",
+      "lines": [
+        ["Hi Sasha!!! I'm Claire, it's so nice to meet you! Can I have a hug?"]
+      ]
+    },
+    {
+      "type": "speaker",
+      "name": "Sasha",
+      "image": "images/characters/girlSketches/Sasha.jpg",
+      "background": "images/backgrounds/thePond.jpg",
+      "lines": [
+        ["Uh… sorry man, I'm not a hugger."]
+      ]
+    },
+    {
+      "type": "speaker",
+      "name": "Claire",
+      "image": "images/characters/girlSketches/Claire.jpg",
+      "background": "images/backgrounds/thePond.jpg",
+      "lines": [
+        ["Oh. Uh.. Sorry!"]
+      ]
+    },
+    {
+      "type": "choice",
+      "background": "images/backgrounds/thePond.jpg",
+      "options": [
+        {
+          "label": "[Hiiiii!]",
+          "reaction": [
+            ["Hiiii I'm {name}, nice to meet you!"],
+            ["Sasha: XYZ"]
+          ],
+          "compat": { "Sasha": -1, "Claire": 1 }
+        },
+        {
+          "label": "[Fist bump]",
+          "reaction": [
+            ["Sup Sasha, I'm {name} *fist bump*"],
+            ["Sasha: Suuuup. *fist bump* hell yea."]
+          ],
+          "compat": { "Sasha": 1, "Claire": -1 }
+        },
+        {
+          "label": "[Me neither]",
+          "reaction": [
+            ["Honestly, I would've dodged it too"],
+            { "if": "clairehugged", "then": [
+              ["Claire: What? Oh but I thought you just-"],
+              ["Claire: I'm sorry, I didn't mean to make you uncomfortable"]
+            ]},
+            ["Sasha: Awh honey, don't sweat it"]
+          ],
+          "compat": { "Claire": -2, "Sasha": 1 }
+        }
+      ]
+    },
+    {
+      "type": "speaker",
+      "name": "Sasha",
+      "image": "images/characters/girlSketches/Sasha.jpg",
+      "background": "images/backgrounds/thePond.jpg",
+      "lines": [
+        ["Anyway, I can't wait till the boys start getting here. They better be hot."]
+      ]
+    },
+    {
+      "type": "speaker",
+      "name": "Claire",
+      "image": "images/characters/girlSketches/Claire.jpg",
+      "background": "images/backgrounds/thePond.jpg",
+      "lines": [
+        ["I'm excited to meet them too! I hope they're all nice"]
+      ]
+    },
+    {
+      "type": "speaker",
+      "name": "Sasha",
+      "image": "images/characters/girlSketches/Sasha.jpg",
+      "background": "images/backgrounds/thePond.jpg",
+      "lines": [
+        ["Oh honey. They're men."]
+      ]
+    },
+    {
+      "type": "type-branch",
+      "background": "images/backgrounds/thePond.jpg",
+      "intro": [
+        ["If one of them's {type_pref} then I call dibs!"]
+      ],
+      "branches": {
+        "Funny": [
+          ["Sasha: Oooh I might have to fight you for him, hun!"],
+          ["Ha! Good luck!"],
+          ["Claire: I like funny guys too"],
+          ["Who doesn't?"],
+          ["Sasha: Hopefully that leggy girl walking towards us right now"]
+        ],
+        "Smart": [
+          ["Claire: ooh like a nerdy guy with glasses. Girl, I see you!"],
+          ["Sasha: On or off in bed?"],
+          ["Claire: Oh!"],
+          ["Sasha: Aww, hun, you're so cute"],
+          ["Look, there's another girl coming!"]
+        ],
+        "Obedient": [
+          ["Sasha: Ha! I like the way you think!"],
+          ["Claire: Oh look! Another girl's coming! Yay!"]
+        ],
+        "Toxic": [
+          ["Sasha: Oh god, I feel you"],
+          ["Claire: Why would you want someone mean?"],
+          ["Sasha: Awh, hun, you're so cute"],
+          ["Look, there's another girl coming!"]
+        ],
+        "Romantic": [
+          ["Claire: Awww that's cute! Husband material!"],
+          ["Sasha: Egh. I'm not really a romance girl"],
+          ["Claire: Oh really? Why?"],
+          ["Sasha: Not really my thing. I find it kind of gross"],
+          ["Nothing wrong with a bouquet from time to time"],
+          ["Sasha: Ugh. I don't like flowers"],
+          ["Claire: You don't like flowers???"],
+          ["Guys, look! There's another girl coming!"]
+        ],
+        "Ambitious": [
+          ["Sasha: Oooh so you want him rich?"],
+          ["The drive is the important part. The boat helps."],
+          ["Claire: Ooh okay girl! Take us on your billionaire boyfriend's yacht!"],
+          ["If all goes well"],
+          ["Claire: Oh look! Another girl's coming! Yay!"]
+        ],
+        "Sporty": [
+          ["Claire: Oh that would be fun! You guys could go hiking together!"],
+          ["Sasha: Ugh I would like that, I love to hike"],
+          ["Claire: Wow, you don't seem like a hiking girl!"],
+          ["Sasha: What? Why?"],
+          ["Claire: Oh not in a bad way! You're just so glam! I love it though, you go girl!"],
+          ["Guys, look! There's another girl coming!"]
+        ]
+      },
+      "compat": {
+        "Funny": { "Sasha": 1, "Claire": 1 },
+        "Obedient": { "Sasha": 2, "Claire": -1 },
+        "Toxic": { "Sasha": 2, "Claire": -2 },
+        "Romantic": { "Sasha": -2, "Claire": 2 },
+        "Ambitious": { "Claire": -2 },
+        "Sporty": { "Claire": 1 }
+      }
+    },
+    {
+      "type": "narrator",
+      "background": "images/backgrounds/thePond.jpg",
+      "lines": [
+        ["*Faith walks up to the girls*"]
+      ]
+    },
+    {
+      "type": "speaker",
+      "name": "Faith",
+      "image": "images/characters/girlSketches/Faith.jpg",
+      "background": "images/backgrounds/thePond.jpg",
+      "lines": [
+        ["Hello, I'm Faith! It's great to meet all of you."]
+      ]
+    },
+    {
+      "type": "speaker",
+      "name": "Faith",
+      "image": "images/characters/girlSketches/Faith.jpg",
+      "background": "images/backgrounds/echoChamber.jpg",
+      "portraitSize": "large",
+      "lines": [
+        ["Hi, I'm Faith, I'm 25, and I'm getting my second degree in marketing."],
+        ["I'm looking for something serious — like, if you don't wanna wife me up then… you're wrong.", "I'm wifey material."],
+        ["I like to read, watch movies, go to restaurants.", "Just let me handle the reservations, baby."],
+        ["I'm looking for a smart guy that has his life together, with a lot of money. To take me to restaurants.", "I really don't mind splitting though."]
+      ]
+    },
+    {
+      "type": "narrator",
+      "background": "images/backgrounds/thePond.jpg",
+      "lines": [
+        ["*PLACEHOLDER: This is convo w Faith time and Kaleigh enters*"]
+      ]
+    },
+    {
+      "type": "speaker",
       "name": "Kaleigh",
       "image": "images/characters/girlSketches/Kaleigh.jpg",
+      "background": "images/backgrounds/echoChamber.jpg",
+      "portraitSize": "large",
       "lines": [
         ["Hey I'm Kaleigh, I'm 23, and I'm studying speech pathology."],
         ["Like helping kids with lisps and whatever."],
@@ -45,38 +361,25 @@
       ]
     },
     {
-      "type": "speaker",
-      "name": "Faith",
-      "image": "images/characters/girlSketches/Faith.jpg",
+      "type": "narrator",
+      "background": "images/backgrounds/thePond.jpg",
       "lines": [
-        ["Hi, I'm Faith, I'm 25, and I'm getting my second degree in marketing."],
-        ["I'm looking for something serious — like, if you don't wanna wife me up then… you're wrong.", "I'm wifey material."],
-        ["I like to read, watch movies, go to restaurants.", "Just let me handle the reservations, baby."],
-        ["I'm looking for a smart guy that has his life together, with a lot of money. To take me to restaurants.", "I really don't mind splitting though."]
-      ]
-    },
-    {
-      "type": "speaker",
-      "name": "Claire",
-      "image": "images/characters/girlSketches/Claire.jpg",
-      "lines": [
-        ["Hiiii, I'm Claire! I'm 22, and I work in early childhood education!"],
-        ["Can you tell? Everyone always says they can tell."],
-        ["I'm looking for a guy who's funny, nice. I don't really care about appearance."],
-        ["I like hiking, pilates, I honestly like pretty much anything."],
-        ["I'm looking to be friends with all the girls and maybe find a boyfriend too!"]
+        ["*PLACEHOLDER: This is convo w Faith time*"]
       ]
     },
     {
       "type": "narrator",
+      "background": "images/backgrounds/thePond.jpg",
       "lines": [
-        ["*placeholder scene*"]
+        ["*Guys enter one by one — just showing intros for now until dialogue is written*"]
       ]
     },
     {
       "type": "speaker",
       "name": "Théo",
       "image": "images/characters/boyCelebs/Theo.jpg",
+      "background": "images/backgrounds/echoChamber.jpg",
+      "portraitSize": "large",
       "lines": [
         ["Hey, I'm Théo. Yes, with an accent aigu. It's short for Théophile.", "Yes, I'm French."],
         ["And you know what they say about French boys.", "There's a reason they call it French kissing."],
@@ -90,6 +393,8 @@
       "type": "speaker",
       "name": "Raf",
       "image": "images/characters/boyCelebs/Raf.jpg",
+      "background": "images/backgrounds/echoChamber.jpg",
+      "portraitSize": "large",
       "lines": [
         ["Hey, I'm Raf. I'm 25, and I work in software development."],
         ["I like watching TV. I do HEMA in my free time. It's like fighting with historical swords and… I don't know."],
@@ -101,6 +406,8 @@
       "type": "speaker",
       "name": "Eric",
       "image": "images/characters/boyCelebs/Eric.jpg",
+      "background": "images/backgrounds/echoChamber.jpg",
+      "portraitSize": "large",
       "lines": [
         ["What's up!!!! I'm Eric, I'm 24, I'm a gym teacher."],
         ["Some people say I have the same maturity as the kids I teach.", "Nah, I don't think so — but I do like to joke around sometimes."],
@@ -112,6 +419,8 @@
       "type": "speaker",
       "name": "Jonah",
       "image": "images/characters/boyCelebs/Jonah.jpg",
+      "background": "images/backgrounds/echoChamber.jpg",
+      "portraitSize": "large",
       "lines": [
         ["Hey, I'm Jonah, I'm 26, and I'm a physiotherapist."],
         ["I like to hang out with my friends, drive around, I don't know.", "Go fishing."],
@@ -122,12 +431,15 @@
       "type": "speaker",
       "name": "Kiran",
       "image": "images/characters/boyCelebs/Kiran.jpg",
+      "background": "images/backgrounds/echoChamber.jpg",
+      "portraitSize": "large",
       "lines": [
         ["Hey, I'm Kiran, I'm 22, and I'm an Electrical Engineer."],
         ["I like to tell girls I do Aerospace though.", "Sounds cooler."],
         ["I'm looking for, well, I guess I'm looking for a cute girl. I usually like the ones that have an innocent look.", "But really I'm looking for any girl that likes me."],
         ["I like gambling, video games, going to the gym.", "I just started mogging recently so I thought I'd try my luck here."]
       ]
-    }
+    },
+    { "type": "score-recap" }
   ]
 }

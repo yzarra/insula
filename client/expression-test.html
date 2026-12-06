@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insula — Expression Test</title>
+  <link rel="stylesheet" href="css/expression-test.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="home.html">INSULA</a>
+    <span class="page-title">Character expression test</span>
+    <a class="scene-preview-button" href="scene-preview.html">Scene preview</a>
+  </header>
+
+  <main class="workspace">
+    <section class="stage" aria-label="Character preview">
+      <div id="character" aria-label="Main character">
+        <img id="layer-skin" class="layer" alt="" />
+        <img id="layer-tattoo" class="layer" alt="" />
+        <img id="layer-nose" class="layer" alt="" />
+        <img id="layer-lip" class="layer" alt="" />
+        <img id="layer-eye" class="layer" alt="" />
+        <img id="layer-brow" class="layer" alt="" />
+        <img id="layer-hair-back" class="layer" alt="" />
+        <img id="layer-outfit" class="layer" alt="" />
+        <img id="layer-hair-front" class="layer" alt="" />
+      </div>
+      <div class="expression-readout">Expression: <strong id="expression-name">Neutral</strong></div>
+    </section>
+
+    <section class="controls" aria-label="Character controls">
+      <div class="control-section">
+        <h1>Appearance</h1>
+        <div id="appearance-controls" class="appearance-controls"></div>
+        <div class="action-row">
+          <button id="save-appearance" class="primary-button" type="button">Save appearance</button>
+          <button id="reset-appearance" class="quiet-button" type="button">Reset</button>
+        </div>
+        <p id="save-status" class="status" aria-live="polite"></p>
+      </div>
+
+      <div class="control-section expression-section">
+        <h2>Expression</h2>
+        <div id="expression-controls" class="expression-controls" role="group" aria-label="Choose an expression">
+          <button type="button" data-expression="neutral" aria-pressed="true">Neutral</button>
+          <button type="button" data-expression="happy" aria-pressed="false">Happy</button>
+          <button type="button" data-expression="sad" aria-pressed="false">Sad</button>
+          <button type="button" data-expression="angry" aria-pressed="false">Angry</button>
+          <button type="button" data-expression="shocked" aria-pressed="false">Shocked</button>
+          <button type="button" data-expression="annoyed" aria-pressed="false">Annoyed</button>
+          <button type="button" data-expression="embarrassed" aria-pressed="false">Embarrassed</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/customizer-assets.js"></script>
+  <script src="js/customizer-renderer.js?v=2"></script>
+  <script src="js/expressions.js?v=2"></script>
+  <script src="js/expression-test.js"></script>
+</body>
+</html>

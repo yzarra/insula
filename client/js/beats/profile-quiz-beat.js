@@ -248,58 +248,15 @@ async function renderProfileQuizBeat(container, beat, ctx) {
     debugHeader.style.marginTop = "12px";
     debugHeader.style.color = "#f7ad59";
     debugHeader.style.fontWeight = "bold";
-
-    const testLabel = document.createElement("p");
-    testLabel.className = "debug-title";
-    testLabel.textContent = "[TEST]";
-    monologueEl.appendChild(testLabel);
-
-    const typeLine = document.createElement("p");
-    typeLine.textContent = `MC Type: ${finalType.label}`;
-    monologueEl.appendChild(typeLine);
-
-    monologueEl.appendChild(document.createElement("br"));
-
-    const firstImpressions = document.createElement("p");
-    firstImpressions.textContent = "First Impressions:";
-    monologueEl.appendChild(firstImpressions);
+    debugHeader.textContent = `[TEST] MC type: ${finalType.label}`;
     monologueEl.appendChild(debugHeader);
 
-    // Sort characters by compatibility score
-    const girls = ["Sasha", "Faith", "Kaleigh", "Claire"];
-    const boys = ["Théo", "Raf", "Jonah", "Eric", "Kiran"];
+    const impressionsHeader = document.createElement("p");
+    impressionsHeader.style.fontWeight = "bold";
+    impressionsHeader.textContent = "First impressions:";
+    monologueEl.appendChild(impressionsHeader);
 
-    const bestGirl = girls.reduce((a, b) =>
-        compat[a] > compat[b] ? a : b
-    );
-
-    const bestBoy = boys.reduce((a, b) =>
-        compat[a] > compat[b] ? a : b
-    );
-
-    const worst = CAST_LIST.reduce((a, b) =>
-        compat[a] < compat[b] ? a : b
-    );
-
-    // Display compatibility results
-    CAST_LIST.forEach(name => {
-      const score = compat[name];
-      const sign = score > 0 ? "+" : "";
-      const line = document.createElement("p");
-      line.style.fontSize = "14px";
-      line.style.opacity = "0.85";
-      line.textContent = compatibilityText(name, score);    
-      if (name === bestGirl) {
-            line.classList.add("best-girl");
-        }
-        if (name === bestBoy) {
-            line.classList.add("best-boy");
-        }
-        if (name === worst) {
-            line.classList.add("worst");
-        }  
-      monologueEl.appendChild(line);
-    });
+    renderCompatCards(monologueEl, compat);
 
     optionsEl.innerHTML = "";
     optionsEl.appendChild(makeOptionButton("Save & Continue", () => saveProfile(finalType)));

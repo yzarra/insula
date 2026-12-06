@@ -28,3 +28,61 @@
   color: #f7ad59;
   text-shadow: 1px 1px 2px #000;
 }
+
+#portrait-wrap.large #portrait-img {
+  width: 320px;
+  height: 320px;
+}
+
+#portrait-wrap.large #portrait-name {
+  font-size: 26px;
+}
+
+.compat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 14px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.compat-card {
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  background-color: rgba(0, 0, 0, 0.25);
+  text-align: left;
+}
+
+.compat-card strong {
+  color: #f7ad59;
+  margin-right: 6px;
+}
+
+.compat-top-girl { border-color: #4caf50; }
+.compat-top-boy { border-color: #ff6fa5; }
+.compat-most-disliked { border-color: #e05252; }
+
+#character.portrait-charstack {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  width: 220px;
+  height: 220px;
+  max-width: none;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.portrait-charstack .layer {
+  object-fit: cover;
+  object-position: top;
+}
+
+#portrait-wrap.large #character.portrait-charstack {
+  width: 320px;
+  height: 320px;
+}

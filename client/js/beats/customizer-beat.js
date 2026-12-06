@@ -57,6 +57,7 @@ async function renderCustomizerBeat(container, beat, ctx) {
 
   function render() {
     reloadLayers({ ...state, cat_idx: 0, outfit_idx: 0 }, layers);
+    MC.attach(state, layers);
   }
 
   render();
