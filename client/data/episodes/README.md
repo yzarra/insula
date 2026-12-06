@@ -43,4 +43,4 @@ Supported MC expressions are `neutral`, `happy`, `sad`, `angry`, `shocked`, `ann
 
 The `scene` beat currently applies expression changes to MC; non-MC portrait actors are displayed as static images until expression artwork and a character appearance model are available for them.
 
-The MC's appearance and outfit options are identified by stable IDs in the asset catalog. Existing saves with numeric appearance fields are still read and converted when loaded.
+The MC's appearance and outfit options are stored using stable IDs from the asset catalog. Numeric appearance values are not supported.

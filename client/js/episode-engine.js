@@ -45,21 +45,11 @@ const EpisodeEngine = (() => {
     }
     episode = await episodeRes.json();
 
-    // Validate the episode's beat IDs and update the save if it uses legacy beat indexing
+    // Validate the episode's beat IDs
     const beatIds = new Set(episode.beats.map(beat => beat.id));
     if (beatIds.size !== episode.beats.length || episode.beats.some(beat => !beat.id)) {
       container.innerHTML = "<p>This episode has missing or duplicate beat IDs.</p>";
       return;
-    }
-
-    // If the save uses legacy beat indexing, convert it to the new system
-    if (save.current_beat_id == null && save.current_beat != null) {
-      const legacyIndex = Number(save.current_beat);
-      const legacyBeat = Number.isInteger(legacyIndex) ? episode.beats[legacyIndex] : null;
-      const res = await apiPatch(`/api/saves/${save.id}`, {
-        current_beat_id: legacyBeat ? legacyBeat.id : null
-      }, session.token);
-      save = res.save;
     }
 
     renderCurrentBeat();

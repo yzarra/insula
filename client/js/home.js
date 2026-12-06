@@ -34,7 +34,7 @@ async function loadSaves() {
       const row = document.createElement("div");
       row.className = "save-row";
       row.innerHTML = `
-        <span>Save #${save.id} — episode ${save.current_episode}, beat ${save.current_beat_id ?? (save.current_beat == null ? "complete" : `#${save.current_beat + 1}`)}</span>
+        <span>Save #${save.id} — episode ${save.current_episode}, beat ${save.current_beat_id ?? "complete"}</span>
         <span class="save-row-actions">
           <button class="text-btn small continue-btn">Continue</button>
           <button class="text-btn small danger delete-btn">Delete</button>

@@ -29,7 +29,6 @@ db.pragma("foreign_keys = ON");
     user_id INTEGER NOT NULL,
     season INTEGER DEFAULT 1,
     current_episode TEXT DEFAULT 's1e1',
-    current_beat INTEGER DEFAULT 0,
     current_beat_id TEXT,
     created_at TEXT DEFAULT (datetime('now')),
     last_played TEXT DEFAULT (datetime('now')),
