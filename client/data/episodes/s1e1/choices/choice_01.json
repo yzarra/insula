@@ -1,0 +1,30 @@
+    {
+  "id": "choice_01",
+  "background": "images/backgrounds/thePond.jpg",
+  "options": [
+    {
+      "label": "[Go in for a hug]",
+      "reaction": [
+        ["Hiiii! I'm {name}, nice to meet you too! Can I hug you!"],
+        ["Claire: Um yeah of course! *hug*"]
+      ],
+      "compat": { "Claire": 1 },
+      "state": { "clairehugged": true }
+    },
+    {
+      "label": "[What's up?]",
+      "reaction": [
+        ["What's up, I'm {name}."],
+        ["Claire: Hi, {name}!"]
+      ]
+    },
+    {
+      "label": "[Tell her to chill]",
+      "reaction": [
+        ["Jesus, chill out. You don't even know me, you don't have to pretend to be so excited to see me.."],
+        ["Claire: Oh! Sorry uhhh. Well…"]
+      ],
+      "compat": { "Claire": -2 }
+    }
+  ]
+}

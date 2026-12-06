@@ -1,14 +1,19 @@
+// Loads and updates the player's story save files
+
+// variables
 const express = require("express");
 const db = require("../database");
 const requireAuth = require("./require-auth");
 
 const router = express.Router();
 
+// Convert the stored state JSON string into an object
 function withParsedState(save) {
   if (!save) return save;
   return { ...save, state: JSON.parse(save.state || "{}") };
 }
 
+// List all saves belonging to the logged-in user
 router.get("/", requireAuth, (req, res) => {
   try {
     const saves = db
@@ -21,6 +26,7 @@ router.get("/", requireAuth, (req, res) => {
   }
 });
 
+// Create a new save for the logged-in user
 router.post("/", requireAuth, (req, res) => {
   const { season } = req.body;
   try {
@@ -35,6 +41,7 @@ router.post("/", requireAuth, (req, res) => {
   }
 });
 
+// Load one save if it belongs to the logged-in user
 router.get("/:id", requireAuth, (req, res) => {
   try {
     const save = db
@@ -49,6 +56,7 @@ router.get("/:id", requireAuth, (req, res) => {
   }
 });
 
+// Update story position or saved story state
 router.patch("/:id", requireAuth, (req, res) => {
   const { current_episode, current_beat, state, compatibilityDelta } = req.body;
   try {
@@ -63,6 +71,7 @@ router.patch("/:id", requireAuth, (req, res) => {
       stateObj = { ...stateObj, ...state };
     }
 
+    // Add compatibility changes to the existing totals
     if (compatibilityDelta && typeof compatibilityDelta === "object") {
       const compat = { ...(stateObj.compatibility || {}) };
       Object.keys(compatibilityDelta).forEach(name => {
@@ -88,6 +97,7 @@ router.patch("/:id", requireAuth, (req, res) => {
   }
 });
 
+// Delete one save if it belongs to the logged-in user
 router.delete("/:id", requireAuth, (req, res) => {
   try {
     const save = db
@@ -102,4 +112,5 @@ router.delete("/:id", requireAuth, (req, res) => {
   }
 });
 
+// Export these routes for use in server.js
 module.exports = router;

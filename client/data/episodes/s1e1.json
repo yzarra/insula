@@ -45,33 +45,7 @@
     },
     {
       "type": "choice",
-      "background": "images/backgrounds/thePond.jpg",
-      "options": [
-        {
-          "label": "[Go in for a hug]",
-          "reaction": [
-            ["Hiiii! I'm {name}, nice to meet you too! Can I hug you!"],
-            ["Claire: Um yeah of course! *hug*"]
-          ],
-          "compat": { "Claire": 1 },
-          "state": { "clairehugged": true }
-        },
-        {
-          "label": "[What's up?]",
-          "reaction": [
-            ["What's up, I'm {name}."],
-            ["Claire: Hi, {name}!"]
-          ]
-        },
-        {
-          "label": "[Tell her to chill]",
-          "reaction": [
-            ["Jesus, chill out. You don't even know me, you don't have to pretend to be so excited to see me.."],
-            ["Claire: Oh! Sorry uhhh. Well…"]
-          ],
-          "compat": { "Claire": -2 }
-        }
-      ]
+      "choiceId": "choice_01"
     },
     {
       "type": "speaker",
@@ -84,43 +58,7 @@
     },
     {
       "type": "choice",
-      "background": "images/backgrounds/thePond.jpg",
-      "options": [
-        {
-          "label": "[Me too!]",
-          "reaction": [
-            ["OMG me too! That's the part I've been looking forward to!!!"],
-            ["Claire: Yessss! It's soooo important to be a girls girl! Speaking of,"]
-          ],
-          "compat": { "Claire": 2 }
-        },
-        {
-          "label": "[I wanna see the boys]",
-          "reaction": [
-            ["Really? I just can't wait till the boys finally come out!"],
-            ["Claire: Oh! Me too, I really hope they're sexy! Heeehee!"]
-          ],
-          "compat": { "Claire": -1 }
-        },
-        {
-          "label": "[I just want to go in the pool]",
-          "reaction": [
-            ["Honestly, I just want to skip to the part where we get to go in the pool…"],
-            ["Claire: Heehee yeah I can't wait to swim!"]
-          ],
-          "compat": { "Claire": 1 }
-        },
-        {
-          "label": "[Yeah right]",
-          "reaction": [
-            ["Give it an hour."],
-            ["Claire: What?"],
-            ["…"],
-            ["Claire: Uh. Okay! Anyways!"]
-          ],
-          "compat": { "Claire": -2 }
-        }
-      ]
+      "choiceId": "choice_02"
     },
     {
       "type": "speaker",
@@ -184,37 +122,7 @@
     },
     {
       "type": "choice",
-      "background": "images/backgrounds/thePond.jpg",
-      "options": [
-        {
-          "label": "[Hiiiii!]",
-          "reaction": [
-            ["Hiiii I'm {name}, nice to meet you!"],
-            ["Sasha: XYZ"]
-          ],
-          "compat": { "Sasha": -1, "Claire": 1 }
-        },
-        {
-          "label": "[Fist bump]",
-          "reaction": [
-            ["Sup Sasha, I'm {name} *fist bump*"],
-            ["Sasha: Suuuup. *fist bump* hell yea."]
-          ],
-          "compat": { "Sasha": 1, "Claire": -1 }
-        },
-        {
-          "label": "[Me neither]",
-          "reaction": [
-            ["Honestly, I would've dodged it too"],
-            { "if": "clairehugged", "then": [
-              ["Claire: What? Oh but I thought you just-"],
-              ["Claire: I'm sorry, I didn't mean to make you uncomfortable"]
-            ]},
-            ["Sasha: Awh honey, don't sweat it"]
-          ],
-          "compat": { "Claire": -2, "Sasha": 1 }
-        }
-      ]
+      "choiceId": "choice_03"
     },
     {
       "type": "speaker",

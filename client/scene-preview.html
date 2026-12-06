@@ -12,10 +12,11 @@
   <div id="episode-container"></div>
   <a class="scene-preview-link" href="expression-test.html">Character setup</a>
 
-  <script src="js/customizer-assets.js"></script>
-  <script src="js/customizer-renderer.js?v=2"></script>
-  <script src="js/expressions.js?v=2"></script>
-  <script src="js/beats/beat-helpers.js"></script>
+  <script src="js/customizer-assets.js?v=3"></script>
+  <script src="js/customizer-renderer.js?v=3"></script>
+  <script src="js/expressions.js?v=3"></script>
+  <script src="js/assets/asset-catalog.js?v=1"></script>
+  <script src="js/beats/beat-helpers.js?v=2"></script>
   <script>
     window.EpisodeEngine = {
       registerBeat(type, renderer) {
@@ -24,25 +25,25 @@
     };
     window.apiGet = async () => {
       const fallback = {
-        skin_idx: 0, hair_style: 0, hair_color: 0, nose_idx: 0,
-        lip_shape: 0, lip_color: 0, eye_shape: 0, eye_color: 0,
-        brow_style: 0, tattoo_idx: 0
+        skin: "white", hairStyle: "straight", hairColor: "black", nose: "small",
+        lipShape: "big", lipColor: "rum-raisin", eyeShape: "sultry", eyeColor: "brown",
+        browStyle: "thin", tattoo: "none"
       };
       const saved = JSON.parse(localStorage.getItem("insula_expression_test_character") || "null");
       return { character: saved || fallback };
     };
   </script>
-  <script src="js/beats/scene-beat.js"></script>
+  <script src="js/beats/scene-beat.js?v=2"></script>
   <script>
     renderSceneBeat(document.getElementById("episode-container"), {
       type: "scene",
-      background: "images/backgrounds/thePond.jpg",
+      background: "background.pond",
       actors: [
         { id: "MC", type: "mc", side: "left", expression: "neutral" },
         {
           id: "Claire",
           name: "Claire",
-          image: "images/characters/girlSketches/Claire.jpg",
+          image: "character.claire",
           side: "right"
         }
       ],

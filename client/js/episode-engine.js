@@ -1,3 +1,5 @@
+// Coordinates episode loading, save progress, and beat rendering
+
 const EpisodeEngine = (() => {
   const renderers = {};
   let episode = null;
@@ -6,10 +8,12 @@ const EpisodeEngine = (() => {
   let container = null;
   let profileCache = undefined;
 
+  // Register a renderer for one beat type
   function registerBeat(type, renderFn) {
     renderers[type] = renderFn;
   }
 
+  // Load the active save and episode, then render the current beat
   async function init(episodeId) {
     session = requireSession();
     if (!session) return;
@@ -40,10 +44,16 @@ const EpisodeEngine = (() => {
     renderCurrentBeat();
   }
 
+  // Create the functions and data each beat renderer receives
   function makeCtx() {
     return {
       session,
       saveId: save.id,
+      loadChoice: async (choiceId) => {
+        const response = await fetch(`data/episodes/${episode.episode}/choices/${choiceId}.json`);
+        if (!response.ok) throw new Error(`Couldn't load choice "${choiceId}".`);
+        return response.json();
+      },
       state: save.state || {},
       advance: () => moveTo(save.current_beat + 1),
       jumpTo: (index) => moveTo(index),
@@ -70,12 +80,14 @@ const EpisodeEngine = (() => {
     };
   }
 
+  // Save a beat position, then render that beat
   async function moveTo(beatIndex) {
     const res = await apiPatch(`/api/saves/${save.id}`, { current_beat: beatIndex }, session.token);
     save = res.save;
     renderCurrentBeat();
   }
 
+  // Render the save's current beat or show episode completion
   function renderCurrentBeat() {
     const beat = episode.beats[save.current_beat];
 

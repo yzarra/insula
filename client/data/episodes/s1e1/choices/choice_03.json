@@ -1,0 +1,37 @@
+{
+  "id": "choice_03",
+  "background": "images/backgrounds/thePond.jpg",
+  "options": [
+    {
+      "label": "[Hiiiii!]",
+      "reaction": [
+        ["Hiiii I'm {name}, nice to meet you!"],
+        ["Sasha: XYZ"]
+      ],
+      "compat": { "Sasha": -1, "Claire": 1 }
+    },
+    {
+      "label": "[Fist bump]",
+      "reaction": [
+        ["Sup Sasha, I'm {name} *fist bump*"],
+        ["Sasha: Suuuup. *fist bump* hell yea."]
+      ],
+      "compat": { "Sasha": 1, "Claire": -1 }
+    },
+    {
+      "label": "[Me neither]",
+      "reaction": [
+        ["Honestly, I would've dodged it too"],
+        {
+          "if": "clairehugged",
+          "then": [
+            ["Claire: What? Oh but I thought you just-"],
+            ["Claire: I'm sorry, I didn't mean to make you uncomfortable"]
+          ]
+        },
+        ["Sasha: Awh honey, don't sweat it"]
+      ],
+      "compat": { "Claire": -2, "Sasha": 1 }
+    }
+  ]
+}

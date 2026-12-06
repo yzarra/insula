@@ -1,13 +1,18 @@
+// Loads and saves the profile quiz results for a player's save
+
+// variables
 const express = require("express");
 const db = require("../database");
 const requireAuth = require("./require-auth");
 
 const router = express.Router();
 
+// Return a save only if it belongs to the logged-in user
 function getOwnedSave(saveId, userId) {
   return db.prepare("SELECT * FROM saves WHERE id = ? AND user_id = ?").get(saveId, userId);
 }
 
+// Load the profile for a save
 router.get("/:saveId", requireAuth, (req, res) => {
   const save = getOwnedSave(req.params.saveId, req.user.id);
   if (!save) return res.status(404).json({ error: "Save not found." });
@@ -16,16 +21,19 @@ router.get("/:saveId", requireAuth, (req, res) => {
   res.json({ profile: profile || null });
 });
 
+// Create or update the profile for a save
 router.put("/:saveId", requireAuth, (req, res) => {
   const save = getOwnedSave(req.params.saveId, req.user.id);
   if (!save) return res.status(404).json({ error: "Save not found." });
 
+  // Copy profile fields from the request
   const {
     name, age, zodiac, job, hobby, type_pref, looking_for,
     points_a, points_c, points_m, points_z, points_f, points_r,
     final_type
   } = req.body;
 
+  // Save the profile fields in the database, either creating a new row or updating an existing one
   try {
     db.prepare(`
       INSERT INTO profiles
@@ -58,4 +66,5 @@ router.put("/:saveId", requireAuth, (req, res) => {
   }
 });
 
+// Export this route for use in server.js
 module.exports = router;

@@ -1,3 +1,4 @@
+// Render dialogue, narrator, and speaker beats
 function renderDialogueBeat(container, beat, ctx) {
   applyBackground(beat.background);
 
@@ -8,7 +9,7 @@ function renderDialogueBeat(container, beat, ctx) {
     <div id="beat-content">
       ${hasPortrait ? `
         <div id="portrait-wrap" class="${sizeClass}">
-          <img id="portrait-img" src="${beat.image}" alt="${beat.name}" />
+          <img id="portrait-img" src="${resolveAsset(beat.image)}" alt="${beat.name}" />
           <div id="portrait-name">${beat.name}</div>
         </div>
       ` : ""}

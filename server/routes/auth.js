@@ -1,5 +1,6 @@
-//  login registration routes
+// Handles account signup and login
 
+// variables
 const express = require("express");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
@@ -9,6 +10,7 @@ const router = express.Router();
 const SALT_ROUNDS = 10;
 const JWT_SECRET = process.env.JWT_SECRET;
 
+// Create a login token for a user
 function makeToken(user) {
   return jwt.sign(
     { id: user.id, username: user.username },
@@ -17,11 +19,13 @@ function makeToken(user) {
   );
 }
 
+// Check that an email has a basic valid format
 function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
-// ── SIGNUP ──
+// -- SIGNUP --
+// Create an account and return a login token
 router.post("/signup", async (req, res) => {
   const { username, email, password } = req.body;
 
@@ -63,7 +67,9 @@ router.post("/signup", async (req, res) => {
   }
 });
 
-// ── LOGIN ──
+
+// -- LOGIN --
+// Verify account credentials and return a login token
 router.post("/login", async (req, res) => {
   const { username, password } = req.body;
 
@@ -93,4 +99,5 @@ router.post("/login", async (req, res) => {
   }
 });
 
+// Export these routes for use in server.js
 module.exports = router;

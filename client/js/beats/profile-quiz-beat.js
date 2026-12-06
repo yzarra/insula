@@ -1,17 +1,11 @@
-// beats/profile-quiz-beat.js
+// Runs the profile quiz and saves the final character profile
+
+  // Create the character preview and quiz text/answer areas
 async function renderProfileQuizBeat(container, beat, ctx) {
   container.innerHTML = `
     <div id="customizer">
       <div id="character">
-        <img id="layer-skin"       class="layer" src="" alt="" />
-        <img id="layer-tattoo"     class="layer" src="" alt="" />
-        <img id="layer-nose"       class="layer" src="" alt="" />
-        <img id="layer-lip"        class="layer" src="" alt="" />
-        <img id="layer-eye"        class="layer" src="" alt="" />
-        <img id="layer-brow"       class="layer" src="" alt="" />
-        <img id="layer-hair-back"  class="layer" src="" alt="" />
-        <img id="layer-outfit"     class="layer" src="" alt="" />
-        <img id="layer-hair-front" class="layer" src="" alt="" />
+        ${CHARACTER_LAYER_MARKUP}
       </div>
     </div>
     <div id="quiz-panel">
@@ -20,41 +14,48 @@ async function renderProfileQuizBeat(container, beat, ctx) {
     </div>
   `;
 
-  const layers = getLayerElements();
+  // Get the character element and its layer elements
+  const layers = getLayerElements(container.querySelector("#character"));
   const monologueEl = container.querySelector("#monologue-text");
   const optionsEl = container.querySelector("#quiz-options");
 
+  // Store answer data and compatibility points
   const answers = { name: "", age: null, zodiac: "", job: "", hobby: "", type_pref: "", looking_for: "" };
   const points = { A: 0, C: 0, M: 0, Z: 0, F: 0, R: 0 };
   const compat = {};
   CAST_LIST.forEach(name => { compat[name] = 0; });
 
+  // Move through one quiz question at a time
   const STEPS = ["name", "age", "zodiac", "job", "hobby", "type_pref", "looking_for"];
   let stepIndex = 0;
 
+  // Load the character and swimwear for the quiz preview
   try {
     const { character } = await apiGet(`/api/characters/${ctx.saveId}`, ctx.session.token);
     const { outfit } = await apiGet(`/api/outfits/${ctx.saveId}/Swimwear`, ctx.session.token);
     if (character) {
       reloadLayers({
-        ...character,
-        cat_idx: CATEGORIES.indexOf("Swimwear"),
-        outfit_idx: outfit ? outfit.outfit_idx : 0
+        ...normalizeAppearance(character),
+        outfitCategory: "Swimwear",
+        outfitId: normalizeOutfit("Swimwear", outfit)
       }, layers);
     }
   } catch (err) {
     console.error("Couldn't load character for preview:", err);
   }
 
+  // Load the prompts and answer choices
   const quizRes = await fetch("data/quiz/s1-profile.json");
   const quiz = await quizRes.json();
 
+  // Clear the current prompt and answer text
   function clearBox() {
     monologueEl.innerHTML = "";
     monologueEl.classList.remove("clickable");
     monologueEl.onclick = null;
   }
 
+  // Show the current question prompt
   function showPrompt(text) {
     const p = document.createElement("p");
     p.className = "prompt";
@@ -62,6 +63,7 @@ async function renderProfileQuizBeat(container, beat, ctx) {
     monologueEl.appendChild(p);
   }
 
+  // Reveal the player's answer one line at a time
   function revealAnswer(parts, onDone) {
     parts.forEach((line, i) => {
       const p = document.createElement("p");
@@ -75,6 +77,7 @@ async function renderProfileQuizBeat(container, beat, ctx) {
     }
   }
 
+  // Display the current quiz step
   function askStep() {
     const stepKey = STEPS[stepIndex];
     if (!stepKey) { finish(); return; }
@@ -92,12 +95,14 @@ async function renderProfileQuizBeat(container, beat, ctx) {
     else if (stepKey === "looking_for") renderChoiceStep(quiz.lookingForOptions, onLookingFor);
   }
 
+  // Reveal the answer, then advance to the next step
   function answerAndContinue(parts) {
     optionsEl.innerHTML = "";
     clearBox();
     revealAnswer(parts, () => { stepIndex++; askStep(); });
   }
 
+  // Render the text input for the name question
   function renderNameStep() {
     const input = document.createElement("input");
     input.type = "text";
@@ -116,12 +121,14 @@ async function renderProfileQuizBeat(container, beat, ctx) {
     input.focus();
   }
 
+  // Save age and apply compatibility changes
   function onAge(opt) {
     answers.age = opt.value;
     mergeCompat(quiz.ageCompat[String(opt.value)]);
     answerAndContinue([`I'm ${opt.value} years old,`]);
   }
 
+  // Save zodiac and apply character compatibility changes
   function onZodiac(sign) {
     answers.zodiac = sign;
     CAST_LIST.forEach(name => {
@@ -130,12 +137,14 @@ async function renderProfileQuizBeat(container, beat, ctx) {
     answerAndContinue([`I'm a ${sign},`]);
   }
 
+  // Save job and apply compatibility changes
   function onJob(opt) {
     answers.job = opt.label;
     mergeCompat(opt.compat);
     answerAndContinue(prefixFirst("And I'm a ", opt.line));
   }
 
+  // Save hobby and apply points and compatibility changes
   function onHobby(opt) {
     answers.hobby = opt.label;
     addPoints(opt.points);
@@ -143,12 +152,14 @@ async function renderProfileQuizBeat(container, beat, ctx) {
     answerAndContinue(prefixFirst("In my free time, ", opt.line));
   }
 
+  // Save type preference and apply points
   function onTypePref(opt) {
     answers.type_pref = opt.label;
     addPoints(opt.points);
     answerAndContinue(prefixFirst("I would say my usual type is ", opt.line));
   }
 
+  // Save looking-for preference and apply compatibility changes
   function onLookingFor(opt) {
     answers.looking_for = opt.label;
     addPoints(opt.points);
@@ -156,13 +167,16 @@ async function renderProfileQuizBeat(container, beat, ctx) {
     answerAndContinue(prefixFirst("And I'm looking ", opt.line));
   }
 
+  // Prepare monologue text with a prefix
   function prefixFirst(prefix, lineParts) { return [prefix + lineParts[0], ...lineParts.slice(1)]; }
 
+  // Add quiz points for the selected answer
   function addPoints(pointsObj) {
     if (!pointsObj) return;
     Object.keys(pointsObj).forEach(key => { points[key] = (points[key] || 0) + pointsObj[key]; });
   }
 
+  // Add compatibility changes for the selected answer
   function mergeCompat(compatObj) {
     if (!compatObj) return;
     Object.keys(compatObj).forEach(key => {
@@ -171,6 +185,7 @@ async function renderProfileQuizBeat(container, beat, ctx) {
     });
   }
 
+  // Render the text description for a compatibility score
   function compatibilityText(name, score) {
   switch (score) {
     case 3:
@@ -192,10 +207,12 @@ async function renderProfileQuizBeat(container, beat, ctx) {
     }
    }
 
+  // Render a standard list of answer buttons
   function renderChoiceStep(options, onPick) {
     options.forEach(opt => optionsEl.appendChild(makeOptionButton(opt.label, () => onPick(opt))));
   }
 
+  // Render zodiac signs around a circular wheel
   function renderZodiacWheel(onPick) {
     const wheel = document.createElement("div");
     wheel.id = "zodiac-wheel";
@@ -217,6 +234,7 @@ async function renderProfileQuizBeat(container, beat, ctx) {
     optionsEl.appendChild(wheel);
   }
 
+  // Create a standard quiz option button
   function makeOptionButton(label, onClick) {
     const btn = document.createElement("button");
     btn.className = "option-btn";
@@ -225,6 +243,7 @@ async function renderProfileQuizBeat(container, beat, ctx) {
     return btn;
   }
 
+  // Pick the personality type with the highest point total
   function pickFinalType() {
     let best = null, bestScore = -1;
     quiz.tieBreakOrder.forEach(key => {
@@ -234,6 +253,7 @@ async function renderProfileQuizBeat(container, beat, ctx) {
     return best;
   }
 
+  // Show the final type and first impressions
   function finish() {
     const finalKey = pickFinalType();
     const finalType = quiz.finalTypes[finalKey];

@@ -1,19 +1,17 @@
-// database.js
-// Sets up the SQLite database and makes sure all tables exist.
-// better-sqlite3 is synchronous — no callbacks, no promises, just
-// db.prepare(sql).run(...) — much easier to read as a beginner.
+// Creates the SQLite database and tables
 
+// variables
 const Database = require("better-sqlite3");
 const path = require("path");
 
 const dbPath = path.join(__dirname, "..", "database.sqlite");
 const db = new Database(dbPath);
 
-// Enforce foreign key constraints (off by default in sqlite)
+// Turn on foreign key checks
 db.pragma("foreign_keys = ON");
 
-// ── USERS ──
-db.exec(`
+// Create the users table
+ db.exec(`
   CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     username TEXT UNIQUE NOT NULL,
@@ -23,9 +21,9 @@ db.exec(`
   );
 `);
 
-// ── SAVES ──
-// One user can have multiple save files. Each save tracks story progress.
-db.exec(`
+// -- SAVES --
+// Create the saves table
+ db.exec(`
   CREATE TABLE IF NOT EXISTS saves (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,
@@ -38,42 +36,33 @@ db.exec(`
   );
 `);
 
-// ── CHARACTER ──
-// Face/hair/skin — set once at character creation, not touched again.
-db.exec(`
+// -- CHARACTERS --
+// Create the character table
+ db.exec(`
   CREATE TABLE IF NOT EXISTS characters (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     save_id INTEGER NOT NULL UNIQUE,
-    skin_idx INTEGER DEFAULT 0,
-    hair_style INTEGER DEFAULT 0,
-    hair_color INTEGER DEFAULT 0,
-    nose_idx INTEGER DEFAULT 0,
-    lip_shape INTEGER DEFAULT 0,
-    lip_color INTEGER DEFAULT 0,
-    eye_shape INTEGER DEFAULT 0,
-    eye_color INTEGER DEFAULT 0,
-    brow_style INTEGER DEFAULT 0,
-    tattoo_idx INTEGER DEFAULT 0,
+    appearance TEXT,
     FOREIGN KEY (save_id) REFERENCES saves(id) ON DELETE CASCADE
   );
 `);
 
-// ── OUTFITS ──
-// One row per category per save, so swimwear/everyday/formal/sleepwear
-// each remember their own last choice independently.
-db.exec(`
+// -- OUTFITS --
+// Create the outfits table
+ db.exec(`
   CREATE TABLE IF NOT EXISTS outfits (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     save_id INTEGER NOT NULL,
     category TEXT NOT NULL,
-    outfit_idx INTEGER DEFAULT 0,
+    outfit_id TEXT,
     FOREIGN KEY (save_id) REFERENCES saves(id) ON DELETE CASCADE,
     UNIQUE(save_id, category)
   );
 `);
 
-// mc profile 
-db.exec(`
+// -- PROFILES --
+// Create the profile table
+ db.exec(`
   CREATE TABLE IF NOT EXISTS profiles (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     save_id INTEGER NOT NULL UNIQUE,
@@ -95,9 +84,21 @@ db.exec(`
   );
 `);
 
+// Add new columns to existing databases
 const saveColumns = db.prepare("PRAGMA table_info(saves)").all();
 if (!saveColumns.some(col => col.name === "state")) {
   db.exec("ALTER TABLE saves ADD COLUMN state TEXT DEFAULT '{}'");
 }
 
+const characterColumns = db.prepare("PRAGMA table_info(characters)").all();
+if (!characterColumns.some(col => col.name === "appearance")) {
+  db.exec("ALTER TABLE characters ADD COLUMN appearance TEXT");
+}
+
+const outfitColumns = db.prepare("PRAGMA table_info(outfits)").all();
+if (!outfitColumns.some(col => col.name === "outfit_id")) {
+  db.exec("ALTER TABLE outfits ADD COLUMN outfit_id TEXT");
+}
+
+// Export the database connection
 module.exports = db;

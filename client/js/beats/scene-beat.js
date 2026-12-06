@@ -1,41 +1,28 @@
-const SCENE_CHARACTER_DEFAULTS = {
-  skin_idx: 0, hair_style: 0, hair_color: 0, nose_idx: 0,
-  lip_shape: 0, lip_color: 0, eye_shape: 0, eye_color: 0,
-  brow_style: 0, tattoo_idx: 0
-};
+// Render a scene beat with background, actors, and dialogue
 
-const SCENE_LAYER_MARKUP = `
-  <img id="layer-skin" class="layer" alt="" />
-  <img id="layer-tattoo" class="layer" alt="" />
-  <img id="layer-nose" class="layer" alt="" />
-  <img id="layer-lip" class="layer" alt="" />
-  <img id="layer-eye" class="layer" alt="" />
-  <img id="layer-brow" class="layer" alt="" />
-  <img id="layer-hair-back" class="layer" alt="" />
-  <img id="layer-outfit" class="layer" alt="" />
-  <img id="layer-hair-front" class="layer" alt="" />
-`;
-
+// Create a DOM element for an actor in the scene
 function createSceneActor(actor) {
   const side = ["left", "center", "right"].includes(actor.side) ? actor.side : "center";
   const wrapper = document.createElement("div");
   wrapper.className = `scene-actor scene-actor-${side}`;
   wrapper.dataset.actor = actor.id;
 
+  // If the actor is the main character, create a character preview with layers
   if (actor.type === "mc" || actor.id === "MC") {
     wrapper.classList.add("scene-actor-mc");
     const character = document.createElement("div");
     character.id = "character";
-    character.innerHTML = SCENE_LAYER_MARKUP;
+    character.innerHTML = CHARACTER_LAYER_MARKUP;
     wrapper.appendChild(character);
-  } else {
+  } else { // For other actors, create a portrait image TEMPORARY! Will replace once full cast assets are uploaded
     const portrait = document.createElement("img");
     portrait.className = "scene-portrait";
-    portrait.src = actor.image || "";
+    portrait.src = resolveAsset(actor.image);
     portrait.alt = actor.name || actor.id;
     wrapper.appendChild(portrait);
   }
 
+  // If the actor has a name, create a label below the portrait
   if (actor.name) {
     const label = document.createElement("div");
     label.className = "scene-actor-name";
@@ -46,9 +33,11 @@ function createSceneActor(actor) {
   return wrapper;
 }
 
+// Render a scene beat with background, actors, and dialogue
 async function renderSceneBeat(container, beat, ctx) {
   applyBackground(beat.background);
 
+  // Get the actors and lines from the beat, defaulting to empty arrays if not provided
   const actors = Array.isArray(beat.actors) ? beat.actors : [];
   const lines = Array.isArray(beat.lines) ? beat.lines : [];
   container.innerHTML = `
@@ -62,30 +51,36 @@ async function renderSceneBeat(container, beat, ctx) {
     </div>
   `;
 
+  // Add the actors to the scene stage
   const stage = container.querySelector(".scene-stage");
   actors.forEach(actor => stage.appendChild(createSceneActor(actor)));
 
+  // If the main character is present, load their appearance and set their expression
   const mcActor = actors.find(actor => actor.id === "MC" || actor.type === "mc");
-  let characterState = { ...SCENE_CHARACTER_DEFAULTS };
+    let characterState = defaultAppearance();
   if (mcActor) {
     try {
       const { character } = await apiGet(`/api/characters/${ctx.saveId}`, ctx.session.token);
-      if (character) characterState = { ...characterState, ...character };
+      if (character) characterState = normalizeAppearance(character);
     } catch (error) {
       console.error("Couldn't load the MC appearance for this scene:", error);
     }
 
-    const layers = getLayerElements();
-    reloadLayers({ ...characterState, cat_idx: 0, outfit_idx: 0 }, layers);
+    // Render the main character's appearance in the scene
+    const characterElement = stage.querySelector("#character");
+    const layers = getLayerElements(characterElement);
+    reloadLayers({ ...characterState, outfitCategory: "Swimwear", outfitId: outfitOptions("Swimwear")[0].id }, layers);
     MC.attach(characterState, layers);
     MC.setExpression(mcActor.expression || "neutral");
   }
 
+  // Set up the dialogue box to show lines and advance through them on click or key press
   const speaker = container.querySelector("#scene-speaker");
   const text = container.querySelector("#scene-text");
   const dialogueBox = container.querySelector("#scene-dialogue-box");
   let lineIndex = 0;
 
+  // Show the current line in the dialogue box, updating the speaker and text, and setting expressions for actors
   function showLine() {
     const line = lines[lineIndex];
     if (!line) {
@@ -93,6 +88,7 @@ async function renderSceneBeat(container, beat, ctx) {
       return;
     }
 
+    // Set expressions for actors based on the line's expressions, defaulting to the main character's expression if specified
     const expressions = { ...(line.expressions || {}) };
     if (line.speaker === "MC" && line.expression) expressions.MC = line.expression;
     Object.entries(expressions).forEach(([actorId, expression]) => {
@@ -103,6 +99,7 @@ async function renderSceneBeat(container, beat, ctx) {
     text.textContent = line.text || "";
   }
 
+  // Advance to the next line in the dialogue, or advance the beat if there are no more lines
   function advanceLine() {
     lineIndex++;
     if (lineIndex >= lines.length) {
@@ -112,6 +109,7 @@ async function renderSceneBeat(container, beat, ctx) {
     showLine();
   }
 
+  // Add event listeners to the dialogue box to advance lines on click or key press
   dialogueBox.addEventListener("click", advanceLine);
   dialogueBox.addEventListener("keydown", event => {
     if (event.key === "Enter" || event.key === " ") {
@@ -123,4 +121,5 @@ async function renderSceneBeat(container, beat, ctx) {
   showLine();
 }
 
+// Register the scene beat with the episode engine
 EpisodeEngine.registerBeat("scene", renderSceneBeat);

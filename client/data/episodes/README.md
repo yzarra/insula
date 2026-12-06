@@ -2,6 +2,8 @@
 
 Episode files are JSON because the browser game loads them directly. The JavaScript beat engine interprets each beat; story content does not need to be written as executable code.
 
+Choice moments can live in individual files under `episodes/<episode-id>/choices/`, named sequentially as `choice_01.json`, `choice_02.json`, and so on. Reference one from the episode with `{"type":"choice","choiceId":"choice_01"}`. The file owns its background, prompt, options, reactions, and consequences. Existing inline choices remain supported during migration.
+
 ## Expression Scene
 
 Use a `scene` beat when characters appear together and expressions change during the conversation. The MC uses the appearance saved for the active game save. Other actors currently use static portrait images.
@@ -37,3 +39,5 @@ Each click advances one line. An expression stays active until another line chan
 Supported MC expressions are `neutral`, `happy`, `sad`, `angry`, `shocked`, `annoyed`, and `embarrassed`. `side` can be `left`, `center`, or `right`. Existing `dialogue`, `narrator`, and `speaker` beats remain supported and do not need to be converted.
 
 The `scene` beat currently applies expression changes to MC; non-MC portrait actors are displayed as static images until expression artwork and a character appearance model are available for them.
+
+The MC's appearance and outfit options are identified by stable IDs in the asset catalog. Existing saves with numeric appearance fields are still read and converted when loaded.

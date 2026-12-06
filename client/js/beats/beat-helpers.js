@@ -1,6 +1,7 @@
+// Apply a beat background to the page
 function applyBackground(imagePath) {
   if (imagePath) {
-    document.body.style.backgroundImage = `url(${imagePath})`;
+    document.body.style.backgroundImage = `url(${resolveAsset(imagePath)})`;
     document.body.style.backgroundSize = "cover";
     document.body.style.backgroundPosition = "center";
     document.body.style.backgroundRepeat = "no-repeat";
@@ -10,6 +11,7 @@ function applyBackground(imagePath) {
   }
 }
 
+// Resolve reaction groups based on the current state
 function resolveReactionGroups(reaction, state) {
   if (!reaction) return [];
   const groups = [];
@@ -23,6 +25,7 @@ function resolveReactionGroups(reaction, state) {
   return groups;
 }
 
+// Play click-through groups for the text element
 function playClickThroughGroups(textEl, clickTarget, groups, onComplete) {
   let groupIndex = 0;
   let lineIndex = 0;
