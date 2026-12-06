@@ -23,9 +23,11 @@ function renderDialogueBeat(container, beat, ctx) {
   const box = container.querySelector("#dialogue-box");
   const textEl = container.querySelector("#dialogue-text");
 
+  // Play through the dialogue lines, then advance to the next beat
   playClickThroughGroups(textEl, box, beat.lines, () => ctx.advance());
 }
 
+// Register the dialogue, narrator, and speaker beat renderers with the EpisodeEngine
 EpisodeEngine.registerBeat("dialogue", renderDialogueBeat);
 EpisodeEngine.registerBeat("narrator", renderDialogueBeat);
 EpisodeEngine.registerBeat("speaker", renderDialogueBeat);

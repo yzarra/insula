@@ -1,24 +1,29 @@
 // Handles the login page
 
+// variables
 const loginView = document.getElementById("login-view");
 const signupView = document.getElementById("signup-view");
 
+// Show the signup form and hide the login form
 document.getElementById("show-signup").addEventListener("click", () => {
   loginView.classList.add("hidden");
   signupView.classList.remove("hidden");
 });
 
+// Show the login form and hide the signup form
 document.getElementById("show-login").addEventListener("click", () => {
   signupView.classList.add("hidden");
   loginView.classList.remove("hidden");
 });
 
+// Save the session token and user data to localStorage
 function saveSession(token, user) {
   // localStorage is fine here — this is a real website, not a sandboxed artifact.
   localStorage.setItem("insula_token", token);
   localStorage.setItem("insula_user", JSON.stringify(user));
 }
 
+// Handle login form submission
 document.getElementById("login-btn").addEventListener("click", async () => {
   const errorEl = document.getElementById("login-error");
   errorEl.textContent = "";
@@ -31,6 +36,7 @@ document.getElementById("login-btn").addEventListener("click", async () => {
     return;
   }
 
+  // Attempt to log in and save the session
   try {
     const data = await apiPost("/api/auth/login", { username, password });
     saveSession(data.token, data.user);
@@ -40,6 +46,7 @@ document.getElementById("login-btn").addEventListener("click", async () => {
   }
 });
 
+// Handle signup form submission
 document.getElementById("signup-btn").addEventListener("click", async () => {
   const errorEl = document.getElementById("signup-error");
   errorEl.textContent = "";
@@ -53,6 +60,7 @@ document.getElementById("signup-btn").addEventListener("click", async () => {
     return;
   }
 
+  // Attempt to sign up and save the session
   try {
     const data = await apiPost("/api/auth/signup", { username, email, password });
     saveSession(data.token, data.user);

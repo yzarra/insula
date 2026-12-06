@@ -1,3 +1,4 @@
+// yeah u know what this is
 const ZODIAC_COMPAT = {
 
   Aries: {
@@ -182,6 +183,7 @@ const ZODIAC_COMPAT = {
 
 };
 
+// Get the compatibility score between two zodiac signs
 function zodiacCompatScore(mcSign, otherSign) {
   if (!mcSign || !otherSign) return 0;
   return ZODIAC_COMPAT[mcSign]?.[otherSign] ?? 0;

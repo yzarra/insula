@@ -1,3 +1,5 @@
+// Score Recap Beat Renderer
+// This beat type displays a recap of the user's score and compatibility with other characters.
 function renderScoreRecapBeat(container, beat, ctx) {
   applyBackground(beat.background);
 
@@ -9,9 +11,11 @@ function renderScoreRecapBeat(container, beat, ctx) {
     </div>
   `;
 
+  // Render compatibility cards for each character in the user's state
   const box = container.querySelector(".dialogue-box");
   renderCompatCards(box, ctx.state.compatibility || {});
 
+  // Add a "Back to Home" button below the recap
   const btn = document.createElement("button");
   btn.className = "text-btn";
   btn.textContent = "Back to Home";
@@ -22,4 +26,5 @@ function renderScoreRecapBeat(container, beat, ctx) {
   container.querySelector("#beat-content").appendChild(btn);
 }
 
+// Register the score-recap beat renderer with the EpisodeEngine
 EpisodeEngine.registerBeat("score-recap", renderScoreRecapBeat);

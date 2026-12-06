@@ -1,6 +1,7 @@
-// api.js
+// API utility functions for making requests to the backend
 const API_BASE = "";
 
+// Make a POST request to the API
 async function apiPost(path, body, token) {
   const headers = { "Content-Type": "application/json" };
   if (token) headers["Authorization"] = "Bearer " + token;
@@ -10,6 +11,7 @@ async function apiPost(path, body, token) {
   return data;
 }
 
+// Make a GET request to the API
 async function apiGet(path, token) {
   const headers = {};
   if (token) headers["Authorization"] = "Bearer " + token;
@@ -19,6 +21,7 @@ async function apiGet(path, token) {
   return data;
 }
 
+// Make a PATCH request to the API
 async function apiPatch(path, body, token) {
   const headers = { "Content-Type": "application/json" };
   if (token) headers["Authorization"] = "Bearer " + token;
@@ -28,6 +31,7 @@ async function apiPatch(path, body, token) {
   return data;
 }
 
+// Make a PUT request to the API
 async function apiPut(path, body, token) {
   const headers = { "Content-Type": "application/json" };
   if (token) headers["Authorization"] = "Bearer " + token;
@@ -37,6 +41,7 @@ async function apiPut(path, body, token) {
   return data;
 }
 
+// Make a DELETE request to the API
 async function apiDelete(path, token) {
   const headers = {};
   if (token) headers["Authorization"] = "Bearer " + token;

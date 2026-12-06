@@ -1,10 +1,13 @@
+// Type Branch Beat Renderer
+// This beat type allows for branching dialogue based on the user's type preference.
 async function renderTypeBranchBeat(container, beat, ctx) {
   applyBackground(beat.background);
-
+  // variables
   const profile = await ctx.getProfile();
   const typePref = profile ? profile.type_pref : null;
   const branchKey = (typePref && beat.branches[typePref]) ? typePref : Object.keys(beat.branches)[0];
 
+  // Render the beat content with a dialogue box and continue prompt
   container.innerHTML = `
     <div id="beat-content">
       <div class="dialogue-box" id="branch-box">
@@ -22,6 +25,7 @@ async function renderTypeBranchBeat(container, beat, ctx) {
   );
   const groups = [...introGroups, ...beat.branches[branchKey]];
 
+  // Play through the dialogue groups, then apply compatibility and advance
   playClickThroughGroups(textEl, box, groups, async () => {
     if (beat.compat && beat.compat[branchKey]) {
       await ctx.addCompatibility(beat.compat[branchKey]);
@@ -30,4 +34,5 @@ async function renderTypeBranchBeat(container, beat, ctx) {
   });
 }
 
+// Register the type-branch beat renderer with the EpisodeEngine
 EpisodeEngine.registerBeat("type-branch", renderTypeBranchBeat);

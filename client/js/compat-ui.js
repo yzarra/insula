@@ -1,3 +1,5 @@
+// Compatibility UI functions
+// Convert a compatibility score to a descriptive text
 function scoreToText(score) {
   const clamped = Math.max(-3, Math.min(3, score));
   const phrases = {
@@ -12,6 +14,7 @@ function scoreToText(score) {
   return phrases[String(clamped)];
 }
 
+// Render compatibility cards for each character in the given container
 function renderCompatCards(container, compat) {
   const safeCompat = compat || {};
   const score = (name) => safeCompat[name] || 0;
@@ -23,6 +26,7 @@ function renderCompatCards(container, compat) {
   const grid = document.createElement("div");
   grid.className = "compat-grid";
 
+  // Create a card for each character, highlighting the top girl, top boy, and most disliked
   CAST_LIST.forEach(name => {
     const card = document.createElement("div");
     card.className = "compat-card";
@@ -33,5 +37,6 @@ function renderCompatCards(container, compat) {
     grid.appendChild(card);
   });
 
+  // Clear the container and append the grid of compatibility cards
   container.appendChild(grid);
 }

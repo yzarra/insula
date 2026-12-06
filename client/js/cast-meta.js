@@ -1,3 +1,4 @@
+// Character zodiac signs mapping
 const CHARACTER_ZODIAC = {
   Sasha: "Sagittarius",
   Faith: "Virgo",

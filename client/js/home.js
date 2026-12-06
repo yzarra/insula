@@ -20,7 +20,7 @@ if (session) {
 async function loadSaves() {
   const listEl = document.getElementById("saves-list");
 
-  try {
+  try { // Get the saves from the server and filter to season 1
     const { saves } = await apiGet("/api/saves", session.token);
     const season1Saves = saves.filter(s => s.season === 1);
 
@@ -29,7 +29,7 @@ async function loadSaves() {
       return;
     }
 
-    listEl.innerHTML = "";
+    listEl.innerHTML = ""; // Clear the list before adding saves
     season1Saves.forEach(save => {
       const row = document.createElement("div");
       row.className = "save-row";
@@ -56,7 +56,7 @@ async function startNewSave() {
   btn.disabled = true;
   btn.textContent = "Starting…";
 
-  try {
+  try { // Create a new save on the server and navigate to it
     const { save } = await apiPost("/api/saves", { season: 1 }, session.token);
     goToSave(save.id, save.current_episode);
   } catch (err) {
@@ -66,6 +66,7 @@ async function startNewSave() {
   }
 }
 
+// Delete save
 async function deleteSave(saveId) {
   if (!confirm("Delete this save? This can't be undone.")) return;
 
@@ -77,7 +78,7 @@ async function deleteSave(saveId) {
   }
 }
 
-// Navigate to a save and episode by storing the save ID in localStorage and redirecting
+// Navigate to a save and episode 
 function goToSave(saveId, episode) {
   localStorage.setItem("insula_active_save", saveId);
   window.location.href = `${episode || "s1e1"}.html`;
