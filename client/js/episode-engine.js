@@ -37,13 +37,18 @@ const EpisodeEngine = (() => {
       return;
     }
 
-    // Load the episode data from the server
-    const episodeRes = await fetch(`data/episodes/${episodeId}.json`);
-    if (!episodeRes.ok) {
-      container.innerHTML = `<p>Couldn't load episode "${episodeId}".</p>`;
-      return;
+    // Load the episode data from authored beats or a JSON file
+    const authoredBeats = window.EpisodeAuthoring?.getBeats(episodeId);
+    if (authoredBeats) {
+      episode = { episode: episodeId, beats: authoredBeats };
+    } else {
+      const episodeRes = await fetch(`data/episodes/${episodeId}.json`);
+      if (!episodeRes.ok) {
+        container.innerHTML = `<p>Couldn't load episode "${episodeId}".</p>`;
+        return;
+      }
+      episode = await episodeRes.json();
     }
-    episode = await episodeRes.json();
 
     // Validate the episode's beat IDs
     const beatIds = new Set(episode.beats.map(beat => beat.id));

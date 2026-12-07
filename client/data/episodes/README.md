@@ -1,10 +1,27 @@
 # Episode Authoring
 
-Episode files are JSON because the browser game loads them directly. The JavaScript beat engine interprets each beat; story content does not need to be written as executable code.
+Episode files primarily use JSON because the browser game loads them directly. For gradual migration, an episode may also register authored beat overrides in a `.author.js` file using the `dialogue()`, `narrator()`, `scene()`, and `choose()` helpers. Overrides replace matching JSON beats by stable ID; all other beats remain JSON. Keep story text declarative and do not add runtime logic to author files.
+Episodes can be authored as JavaScript data with `dialogue()`, `narrator()`, `speaker()`, `scene()`, `choose()`, and `beat()` helpers. A registered JavaScript episode is the source of truth; episodes without a registered module continue loading from JSON. Helpers return the same plain beat objects consumed by the runtime, so beat fields such as `background`, `actors`, `lines`, and `portraitSize` remain available. Keep episode files declarative and do not add runtime logic to them.
+
+```js
+EpisodeAuthoring.register("s1e1", [
+  dialogue("1", [["Welcome to Insula."]]),
+  narrator("2", [["The day begins."]], { background: "images/backgrounds/thePond.jpg" }),
+  scene("3", {
+    background: "images/backgrounds/thePond.jpg",
+    actors: [{ id: "MC", type: "mc", side: "left", expression: "neutral" }],
+    lines: [{ speaker: "MC", text: "Here we go.", expression: "happy" }]
+  }),
+  choose("4", "choice_01"),
+  beat("5", "customizer")
+]);
+```
 
 Every beat must have a unique, stable numeric-string `id` within its episode, such as `"1"` or `"2"`. Saves store the current beat ID, so keep IDs unchanged when adding, rearranging, or editing beats; assign new beats an unused number. Use `ctx.jumpTo("12")` for direct jumps; ordinary progression uses the next beat in the episode file.
 
 Choice moments can live in individual files under `episodes/<episode-id>/choices/`, named sequentially as `choice_01.json`, `choice_02.json`, and so on. Reference one from the episode with `{"type":"choice","choiceId":"choice_01"}`. The file owns its background, prompt, options, reactions, and consequences. Existing inline choices remain supported during migration.
+Choice data can live in individual files under `episodes/<episode-id>/choices/`, named sequentially as `choice_01.json`, `choice_02.json`, and so on. Reference one from the episode with `choose("8", "choice_01")`. The file owns its background, prompt, options, reactions, and consequences. Inline choices remain supported.
+For a JS-authored episode, use `scene("id", { ... })` to create a scene beat; existing JSON-authored episodes can keep their JSON scene objects.
 
 ## Expression Scene
 
