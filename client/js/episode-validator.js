@@ -163,7 +163,7 @@ const EpisodeValidator = (() => {
     } else {
       EXPRESSION_FIELDS.forEach(field => {
         if (Object.prototype.hasOwnProperty.call(value, field)) {
-          validateExpression(value[field], value.characterId || value.id || value.speaker, location, errors);
+          validateExpression(value[field], value.characterId || value.name || value.speaker || value.id, location, errors);
         }
       });
     }
@@ -239,6 +239,10 @@ const EpisodeValidator = (() => {
 
   // Validate that an expression is supported for a given character, adding an error if not
   function validateExpression(expression, characterId, location, errors) {
+    if (Array.isArray(expression)) {
+      expression.forEach(item => validateExpression(item, characterId, location, errors));
+      return;
+    }
     if (typeof expression !== "string") {
       errors.push(`${location} has an expression that must be a string.`);
       return;
