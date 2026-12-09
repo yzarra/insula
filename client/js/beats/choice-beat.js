@@ -1,12 +1,10 @@
 // Render a choice prompt and handle the selected reaction
 async function renderChoiceBeat(container, beat, ctx) {
-  if (beat.choiceId) {
-    try {
-      beat = await ctx.loadChoice(beat.choiceId);
-    } catch (error) {
-      container.innerHTML = `<p>${error.message}</p>`;
-      return;
-    }
+  try {
+    beat = await ctx.loadChoice(beat.choiceId);
+  } catch (error) {
+    container.innerHTML = `<p>${error.message}</p>`;
+    return;
   }
 
   applyBackground(beat.background);

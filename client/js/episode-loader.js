@@ -2,17 +2,11 @@
 const EpisodeLoader = (() => {
   const choiceCache = new Map();
 
-  // Load an episode's data from the server or authored beats
+  // Load and validate an authored episode
   async function load(episodeId) {
     const authoredBeats = window.EpisodeAuthoring?.getBeats(episodeId);
-    let episode;
-    if (authoredBeats) {
-      episode = { episode: episodeId, beats: authoredBeats };
-    } else {
-      const response = await fetch(`data/episodes/${episodeId}.json`);
-      if (!response.ok) throw new Error(`Couldn't load episode "${episodeId}".`);
-      episode = await response.json();
-    }
+    if (!authoredBeats) throw new Error(`Episode "${episodeId}" is not registered.`);
+    const episode = { episode: episodeId, beats: authoredBeats };
 
     return EpisodeValidator.validate(episode, { episodeId, loadChoice: choiceId => loadChoice(episodeId, choiceId) });
   }

@@ -45,10 +45,10 @@ const EpisodeValidator = (() => {
       validateBeatDestinations(beat, location, beatIds, errors);
       validateAssets(beat, location, errors, assetChecks);
 
-      // If the beat is a choice, validate its options and referenced choice ID
-      if (beat.type === "choice" && beat.choiceId) {
-        if (!/^[A-Za-z0-9_-]+$/.test(beat.choiceId)) {
-          errors.push(`${location} has invalid choice ID "${beat.choiceId}".`);
+      // If the beat is a choice, validate that the referenced choice exists and is valid
+      if (beat.type === "choice") {
+        if (typeof beat.choiceId !== "string" || !/^[A-Za-z0-9_-]+$/.test(beat.choiceId)) {
+          errors.push(`${location} must reference a valid choice ID.`);
           continue;
         }
         try {
@@ -62,9 +62,6 @@ const EpisodeValidator = (() => {
         } catch (error) {
           errors.push(`${location} references missing choice "${beat.choiceId}": ${error.message}`);
         }
-        // If the beat is an inline choice, validate its options and assets
-      } else if (beat.type === "choice") {
-        validateChoice(beat, `inline choice in ${location}`, beatIds, errors, assetChecks);
       }
     }
 

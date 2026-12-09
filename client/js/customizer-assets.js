@@ -70,11 +70,9 @@ function defaultAppearance(characterId = "mc") {
 
 // Checks if a given appearance object is valid for a given character and returns a normalized version of it
 function normalizeAppearance(raw, characterId = "mc") {
-  let source = raw || {};
-  if (typeof source.appearance === "string") {
-    try { source = { ...source, appearance: JSON.parse(source.appearance) }; } catch { source = { ...source, appearance: null }; }
-  }
-  if (source.appearance && typeof source.appearance === "object") source = { ...source, ...source.appearance };
+  const source = raw?.appearance && typeof raw.appearance === "object"
+    ? { ...raw, ...raw.appearance }
+    : raw || {};
 
   const normalized = defaultAppearance(characterId);
   Object.entries(CHARACTER_CATALOGS[characterId].appearance).forEach(([field, options]) => {

@@ -14,16 +14,21 @@ const CHARACTER_LAYER_MARKUP = `
 // Get character image elements from a container
 function getLayerElements(root = document, prefix = "") {
   const layerId = name => `#layer-${prefix}${name.replace(/[A-Z]/g, match => `-${match.toLowerCase()}`)}`;
+  const findLayer = name => {
+    const id = layerId(name).slice(1);
+    if (!prefix && root.getElementById) return root.getElementById(id);
+    return root.querySelector(layerId(name));
+  };
   return {
-    skin:      root.querySelector(layerId("skin")),
-    tattoo:    root.querySelector(layerId("tattoo")),
-    nose:      root.querySelector(layerId("nose")),
-    lip:       root.querySelector(layerId("lip")),
-    eye:       root.querySelector(layerId("eye")),
-    brow:      root.querySelector(layerId("brow")),
-    hairBack:  root.querySelector(layerId("hair-back")),
-    outfit:    root.querySelector(layerId("outfit")),
-    hairFront: root.querySelector(layerId("hair-front"))
+    skin:      findLayer("skin"),
+    tattoo:    findLayer("tattoo"),
+    nose:      findLayer("nose"),
+    lip:       findLayer("lip"),
+    eye:       findLayer("eye"),
+    brow:      findLayer("brow"),
+    hairBack:  findLayer("hair-back"),
+    outfit:    findLayer("outfit"),
+    hairFront: findLayer("hair-front")
   };
 }
 

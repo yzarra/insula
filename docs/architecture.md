@@ -4,13 +4,13 @@
 
 Insula separates reusable game behavior from episode and character content. The architecture favors small, focused modules and plain data. Classes are reserved for stateful owners with a lifecycle; content definitions and simple transformations remain data and functions.
 
-The current application is intentionally kept on its existing browser JavaScript, HTML, CSS, Express, and SQLite stack. This guide describes the target boundaries and the migration direction, not a requirement to move every file at once.
+The current application is intentionally kept on its existing browser JavaScript, HTML, CSS, Express, and SQLite stack. This guide describes current module boundaries and near-term structure.
 
 ## Current Runtime
 
-The episode page loads shared browser scripts and beat renderers in dependency order. `EpisodeEngine` coordinates the runtime: `EpisodeLoader` resolves authored or JSON content, `EpisodeNavigation` moves between stable beat IDs, `EpisodeState` exposes story state and profile access, and `EpisodePersistence` owns authenticated save, character, outfit, and profile API calls. The engine selects the presenter registered for a beat type and gives it rendering data plus domain actions.
+The episode page loads shared browser scripts and beat renderers in dependency order. `EpisodeEngine` coordinates the runtime: `EpisodeLoader` validates registered authored beats and loads choice data, `EpisodeNavigation` moves between stable beat IDs, `EpisodeState` exposes story state and profile access, and `EpisodePersistence` owns authenticated save, character, outfit, and profile API calls. The engine selects the presenter registered for a beat type and gives it rendering data plus domain actions.
 
-Episodes may register a JavaScript-authored ordered `beats` array or load from JSON while content is migrated. Saves store the current beat ID, profile and character data, and a JSON object for flags and affinity.
+Episodes register an ordered JavaScript-authored `beats` array. Saves store the current beat ID, profile and character data, and a JSON object for flags and affinity.
 
 ## Target Layout
 
@@ -41,7 +41,7 @@ server/
   routes/                  HTTP request/response and authentication
   services/                Use cases and cross-repository operations as needed
   repositories/            SQL queries and persistence details as needed
-  database/                Connection setup and schema migrations
+  database.js              Connection setup and current schema
 ```
 
 Folders should be introduced when a responsibility moves there, not created empty as ceremony. Existing assets can remain at their current paths while a catalog provides stable identifiers and resolves those paths centrally.
@@ -89,19 +89,6 @@ Appearance configuration uses stable IDs rather than positions in arrays. The ex
 
 Each character can grow into its own definition and assets as artwork becomes available. The renderer should use the character's definition rather than assume that every character has the MC's features. Static portraits remain a valid presentation for characters that do not yet have layered art. `asset-catalog.js` currently resolves stable IDs for backgrounds and cast portraits and passes through existing paths, so older content continues to load while it is migrated.
 
-## Save Compatibility and Migration
+## Save Model
 
-Existing saves use beat indexes and numeric appearance fields. Migrations must read those values, translate them using the existing catalogs, and preserve the old fields while the new stable-ID fields are introduced. New episode node IDs should be adopted only with a compatibility mapping for saved indexes. Never reorder existing beats or change a save contract without testing resume behavior against an existing database.
-
-The migration sequence is:
-
-1. Document existing contracts and add data validation.
-2. Remove confirmed stale duplicates and centralize shared markup/catalog behavior.
-3. Extract choices while continuing to accept inline choices.
-4. Add stable appearance IDs and a backwards-compatible save/API bridge.
-5. Separate episode navigation from transport and presenter responsibilities.
-6. Add stable node IDs with old-index resume support.
-7. Introduce the declarative authoring API and migrate content incrementally.
-8. Split server routes into services/repositories where the complexity justifies it.
-
-At every stage, keep existing beat types, quiz behavior, customization flows, expressions, and save data working until their replacement has been exercised.
+Saves persist stable beat IDs and stable appearance catalog IDs. Story flags and affinity are stored in the save state JSON object; character appearance, outfit selections, and quiz profiles have dedicated tables. The database module declares the complete current schema and does not migrate older database layouts.

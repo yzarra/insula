@@ -30,6 +30,7 @@ db.pragma("foreign_keys = ON");
     season INTEGER DEFAULT 1,
     current_episode TEXT DEFAULT 's1e1',
     current_beat_id TEXT,
+    state TEXT DEFAULT '{}',
     created_at TEXT DEFAULT (datetime('now')),
     last_played TEXT DEFAULT (datetime('now')),
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
@@ -83,25 +84,6 @@ db.pragma("foreign_keys = ON");
     FOREIGN KEY (save_id) REFERENCES saves(id) ON DELETE CASCADE
   );
 `);
-
-// Add new columns to existing databases
-const saveColumns = db.prepare("PRAGMA table_info(saves)").all();
-if (!saveColumns.some(col => col.name === "state")) {
-  db.exec("ALTER TABLE saves ADD COLUMN state TEXT DEFAULT '{}'");
-}
-if (!saveColumns.some(col => col.name === "current_beat_id")) {
-  db.exec("ALTER TABLE saves ADD COLUMN current_beat_id TEXT");
-}
-
-const characterColumns = db.prepare("PRAGMA table_info(characters)").all();
-if (!characterColumns.some(col => col.name === "appearance")) {
-  db.exec("ALTER TABLE characters ADD COLUMN appearance TEXT");
-}
-
-const outfitColumns = db.prepare("PRAGMA table_info(outfits)").all();
-if (!outfitColumns.some(col => col.name === "outfit_id")) {
-  db.exec("ALTER TABLE outfits ADD COLUMN outfit_id TEXT");
-}
 
 // Export the database connection
 module.exports = db;
