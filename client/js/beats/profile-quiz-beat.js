@@ -31,8 +31,8 @@ async function renderProfileQuizBeat(container, beat, ctx) {
 
   // Load the character and swimwear for the quiz preview
   try {
-    const { character } = await apiGet(`/api/characters/${ctx.saveId}`, ctx.session.token);
-    const { outfit } = await apiGet(`/api/outfits/${ctx.saveId}/Swimwear`, ctx.session.token);
+    const character = await ctx.loadCharacter();
+    const outfit = await ctx.loadOutfit("Swimwear");
     if (character) {
       reloadLayers({
         ...normalizeAppearance(character),
@@ -289,14 +289,14 @@ async function renderProfileQuizBeat(container, beat, ctx) {
     btn.textContent = "Saving…";
 
     try {
-      await apiPut(`/api/profile/${ctx.saveId}`, {
+      await ctx.saveProfile({
         name: answers.name, age: answers.age, zodiac: answers.zodiac,
         job: answers.job, hobby: answers.hobby, type_pref: answers.type_pref,
         looking_for: answers.looking_for,
         points_a: points.A || 0, points_c: points.C || 0, points_m: points.M || 0,
         points_z: points.Z || 0, points_f: points.F || 0, points_r: points.R || 0,
         final_type: finalType.label
-      }, ctx.session.token);
+      });
 
       await ctx.mergeState({ compatibility: compat });
 

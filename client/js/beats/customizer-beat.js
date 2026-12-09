@@ -37,7 +37,7 @@ async function renderCustomizerBeat(container, beat, ctx) {
 
   // Load the character appearance from the save file if it exists
   try {
-    const { character } = await apiGet(`/api/characters/${ctx.saveId}`, ctx.session.token);
+    const character = await ctx.loadCharacter();
     if (character) Object.assign(state, normalizeAppearance(character));
   } catch (err) {
     console.error("Couldn't load existing character:", err);
@@ -67,7 +67,7 @@ async function renderCustomizerBeat(container, beat, ctx) {
     btn.textContent = "Saving…";
 
     try {
-      await apiPut(`/api/characters/${ctx.saveId}`, { appearance: state }, ctx.session.token);
+      await ctx.saveCharacter(state);
       ctx.advance();
     } catch (err) {
       console.error("Character save failed:", err);

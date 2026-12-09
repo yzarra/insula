@@ -3,10 +3,10 @@
 const EpisodeEngine = (() => {
   const renderers = {};
   let episode = null;
-  let save = null;
-  let session = null;
   let container = null;
-  let profileCache = undefined;
+  let persistence = null;
+  let state = null;
+  let navigation = null;
 
   // Register a renderer for one beat type
   function registerBeat(type, renderFn) {
@@ -15,39 +15,29 @@ const EpisodeEngine = (() => {
 
   // Load the active save and episode, then render the current beat
   async function init(episodeId) {
-    session = requireSession();
+    const session = requireSession();
     if (!session) return;
 
-    // Get the active save ID from localStorage and load the save data
-    const saveId = localStorage.getItem("insula_active_save");
     container = document.getElementById("episode-container");
 
     // If no save is selected, show a message and link back to Home
-    if (!saveId) {
-      container.innerHTML = "<p>No active save selected — <a href='home.html'>go back to Home</a>.</p>";
-      return;
-    }
-
-    // Load the save data from the server
+    let save;
     try {
-      const res = await apiGet(`/api/saves/${saveId}`, session.token);
-      save = res.save;
+      save = await EpisodePersistence.loadActiveSave(session);
     } catch (err) {
       container.innerHTML = "<p>Error loading save: " + err.message + "</p>";
       return;
     }
+    if (!save) {
+      container.innerHTML = "<p>No active save selected — <a href='home.html'>go back to Home</a>.</p>";
+      return;
+    }
 
-    // Load the episode data from authored beats or a JSON file
-    const authoredBeats = window.EpisodeAuthoring?.getBeats(episodeId);
-    if (authoredBeats) {
-      episode = { episode: episodeId, beats: authoredBeats };
-    } else {
-      const episodeRes = await fetch(`data/episodes/${episodeId}.json`);
-      if (!episodeRes.ok) {
-        container.innerHTML = `<p>Couldn't load episode "${episodeId}".</p>`;
-        return;
-      }
-      episode = await episodeRes.json();
+    try {
+      episode = await EpisodeLoader.load(episodeId);
+    } catch (error) {
+      container.innerHTML = `<p>${error.message}</p>`;
+      return;
     }
 
     // Validate the episode's beat IDs
@@ -57,63 +47,41 @@ const EpisodeEngine = (() => {
       return;
     }
 
+    persistence = EpisodePersistence.create(save, session);
+    state = EpisodeState.create(persistence);
+    navigation = EpisodeNavigation.create(episode.beats, save.current_beat_id, persistence, renderCurrentBeat);
     renderCurrentBeat();
   }
 
-  // Create the functions and data each beat renderer receives
+  // Give presenters rendering data and domain actions, not API credentials.
   function makeCtx() {
     return {
-      session,
-      saveId: save.id,
-      loadChoice: async (choiceId) => {
-        const response = await fetch(`data/episodes/${episode.episode}/choices/${choiceId}.json`);
-        if (!response.ok) throw new Error(`Couldn't load choice "${choiceId}".`);
-        return response.json();
+      get state() {
+        return state.data;
       },
-      state: save.state || {},
-      advance: () => {
-        const index = episode.beats.findIndex(beat => beat.id === save.current_beat_id);
-        return moveTo(episode.beats[index + 1]?.id ?? null);
-      },
-      jumpTo: (beatId) => moveTo(beatId),
-      mergeState: async (partial) => {
-        const res = await apiPatch(`/api/saves/${save.id}`, { state: partial }, session.token);
-        save = res.save;
-      },
-      addCompatibility: async (deltaObj) => {
-        const res = await apiPatch(`/api/saves/${save.id}`, { compatibilityDelta: deltaObj }, session.token);
-        save = res.save;
-      },
-      getProfile: async () => {
-        if (profileCache === undefined) {
-          try {
-            const res = await apiGet(`/api/profile/${save.id}`, session.token);
-            profileCache = res.profile;
-          } catch (err) {
-            console.error("Couldn't load profile:", err);
-            profileCache = null;
-          }
-        }
-        return profileCache;
-      }
+      loadChoice: (choiceId) => EpisodeLoader.loadChoice(episode.episode, choiceId),
+      loadCharacter: () => persistence.loadCharacter(),
+      saveCharacter: (appearance) => persistence.saveCharacter(appearance),
+      loadOutfit: (category) => persistence.loadOutfit(category),
+      saveOutfit: (category, outfitId) => persistence.saveOutfit(category, outfitId),
+      saveProfile: (profile) => persistence.saveProfile(profile),
+      advance: () => navigate(() => navigation.advance()),
+      jumpTo: (beatId) => navigate(() => navigation.jumpTo(beatId)),
+      mergeState: (partial) => state.merge(partial),
+      addCompatibility: (delta) => state.addCompatibility(delta),
+      getProfile: () => state.getProfile()
     };
   }
 
-  // Save a beat position, then render that beat
-  async function moveTo(beatId) {
-    if (beatId !== null && !episode.beats.some(beat => beat.id === beatId)) {
-      container.innerHTML = `<p>Unknown beat ID: "${beatId}"</p>`;
-      return;
-    }
-
-    const res = await apiPatch(`/api/saves/${save.id}`, { current_beat_id: beatId }, session.token);
-    save = res.save;
-    renderCurrentBeat();
+  function navigate(action) {
+    return action().catch(error => {
+      container.innerHTML = `<p>${error.message}</p>`;
+    });
   }
 
   // Render the save's current beat or show episode completion
   function renderCurrentBeat() {
-    if (save.current_beat_id == null) {
+    if (navigation.currentBeatId == null) {
       container.innerHTML = `
         <div class="dialogue-box">
           <div id="dialogue-text"><p>Episode complete. More coming soon.</p></div>
@@ -127,10 +95,10 @@ const EpisodeEngine = (() => {
     }
 
     // Find the beat object for the current beat ID and render it
-    const beat = episode.beats.find(item => item.id === save.current_beat_id);
+    const beat = episode.beats.find(item => item.id === navigation.currentBeatId);
     // If the beat ID is invalid, show an error message
     if (!beat) {
-      container.innerHTML = `<p>Unknown beat ID: "${save.current_beat_id}"</p>`;
+      container.innerHTML = `<p>Unknown beat ID: "${navigation.currentBeatId}"</p>`;
       return;
     }
 

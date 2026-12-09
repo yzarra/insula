@@ -60,7 +60,7 @@ async function renderSceneBeat(container, beat, ctx) {
     let characterState = defaultAppearance();
   if (mcActor) {
     try {
-      const { character } = await apiGet(`/api/characters/${ctx.saveId}`, ctx.session.token);
+      const character = await ctx.loadCharacter();
       if (character) characterState = normalizeAppearance(character);
     } catch (error) {
       console.error("Couldn't load the MC appearance for this scene:", error);

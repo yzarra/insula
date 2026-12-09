@@ -8,9 +8,9 @@ The current application is intentionally kept on its existing browser JavaScript
 
 ## Current Runtime
 
-The episode page loads shared browser scripts and beat renderers in dependency order. `EpisodeEngine` loads episode JSON and the active save, looks up the renderer registered for a beat type, and asks it to render. Renderers receive a context for advancing, jumping, reading profile data, and updating save state. The server provides authenticated save, character, outfit, and profile APIs.
+The episode page loads shared browser scripts and beat renderers in dependency order. `EpisodeEngine` coordinates the runtime: `EpisodeLoader` resolves authored or JSON content, `EpisodeNavigation` moves between stable beat IDs, `EpisodeState` exposes story state and profile access, and `EpisodePersistence` owns authenticated save, character, outfit, and profile API calls. The engine selects the presenter registered for a beat type and gives it rendering data plus domain actions.
 
-Episodes currently store an ordered `beats` array in JSON. A save stores the current beat index, profile and character data, and a JSON object for flags and affinity. That format remains supported while content and runtime boundaries are improved.
+Episodes may register a JavaScript-authored ordered `beats` array or load from JSON while content is migrated. Saves store the current beat ID, profile and character data, and a JSON object for flags and affinity.
 
 ## Target Layout
 
@@ -71,11 +71,11 @@ Page bootstrap
   -> Runner resolves the next node
 ```
 
-Presenters receive only the operations they need, such as `advance`, `jumpTo`, `getProfile`, `mergeState`, and `addCompatibility`. API transport belongs behind the persistence boundary. Content refers to stable identifiers and declarative effects rather than implementation details.
+Presenters receive only rendering data and domain operations such as `advance`, `jumpTo`, `loadCharacter`, `saveOutfit`, `getProfile`, `mergeState`, and `addCompatibility`. They do not receive session credentials or call API transport directly. API transport belongs behind the persistence boundary. Content refers to stable identifiers and declarative effects rather than implementation details.
 
 ## Episode Authoring
 
-Episodes remain browser-loadable data. The intended authoring API is a small declarative JavaScript module with readable helpers such as `scene`, `say`, `dialogue`, and `choose`. Helpers describe content; the engine interprets it. This keeps authoring approachable without requiring executable Python in the browser or a build pipeline.
+Episodes remain browser-loadable data. The current declarative JavaScript API provides `dialogue`, `narrator`, `speaker`, `scene`, `choose`, and generic `beat` helpers. A registered JS episode is its source of truth; unregistered episodes can continue loading from JSON. Helpers describe plain beat data, including backgrounds, actors, expressions, and lines; the engine interprets it.
 
 Scene definitions own a background ID, actors, dialogue lines, and presentation defaults. Dialogue lines may specify a speaker and expression; the scene presenter updates expressions on the relevant actor as each line becomes active. Character and outfit presentation use IDs resolved by the character and asset catalogs.
 

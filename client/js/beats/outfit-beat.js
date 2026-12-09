@@ -32,8 +32,7 @@ async function renderOutfitBeat(container, beat, ctx) {
   // Load the character appearance for the outfit preview
   let character;
   try {
-    const res = await apiGet(`/api/characters/${ctx.saveId}`, ctx.session.token);
-    character = res.character;
+    character = await ctx.loadCharacter();
   } catch (err) {
     console.error(err);
   }
@@ -47,7 +46,7 @@ async function renderOutfitBeat(container, beat, ctx) {
 
   // Load the outfit previously saved for this category
   try {
-    const { outfit } = await apiGet(`/api/outfits/${ctx.saveId}/${beat.category}`, ctx.session.token);
+    const outfit = await ctx.loadOutfit(beat.category);
     if (outfit) state.outfitId = normalizeOutfit(beat.category, outfit);
   } catch (err) {
     console.error(err);
@@ -77,10 +76,7 @@ async function renderOutfitBeat(container, beat, ctx) {
     btn.textContent = "Saving…";
 
     try {
-      const outfitIndex = options.findIndex(option => option.id === state.outfitId);
-      await apiPut(`/api/outfits/${ctx.saveId}/${beat.category}`, {
-        outfit_id: state.outfitId
-      }, ctx.session.token);
+      await ctx.saveOutfit(beat.category, state.outfitId);
       ctx.advance();
     } catch (err) {
       console.error("Outfit save failed:", err);
