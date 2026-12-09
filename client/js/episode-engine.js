@@ -36,14 +36,9 @@ const EpisodeEngine = (() => {
     try {
       episode = await EpisodeLoader.load(episodeId);
     } catch (error) {
-      container.innerHTML = `<p>${error.message}</p>`;
-      return;
-    }
-
-    // Validate the episode's beat IDs
-    const beatIds = new Set(episode.beats.map(beat => beat.id));
-    if (beatIds.size !== episode.beats.length || episode.beats.some(beat => !beat.id)) {
-      container.innerHTML = "<p>This episode has missing or duplicate beat IDs.</p>";
+      const message = document.createElement("p");
+      message.textContent = error.message;
+      container.replaceChildren(message);
       return;
     }
 

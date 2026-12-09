@@ -23,6 +23,8 @@ Choice moments can live in individual files under `episodes/<episode-id>/choices
 Choice data can live in individual files under `episodes/<episode-id>/choices/`, named sequentially as `choice_01.json`, `choice_02.json`, and so on. Reference one from the episode with `choose("8", "choice_01")`. The file owns its background, prompt, options, reactions, and consequences. Inline choices remain supported.
 For a JS-authored episode, use `scene("id", { ... })` to create a scene beat; existing JSON-authored episodes can keep their JSON scene objects.
 
+Episodes are validated when loaded. The validator checks unique numeric-string beat IDs, choice files and IDs, beat destinations, scene character and actor references, supported expressions, and referenced backgrounds and images. Validation errors are shown before the episode starts.
+
 ## Expression Scene
 
 Use a `scene` beat when characters appear together and expressions change during the conversation. The MC uses the appearance saved for the active game save. Other actors currently use static portrait images.
