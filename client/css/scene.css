@@ -22,8 +22,8 @@
 .scene-actor {
   position: absolute;
   bottom: 0;
-  height: min(64vh, 720px);
-  width: min(40vw, 560px);
+  height: min(70vh, 760px);
+  width: min(44vw, 580px);
   display: flex;
   justify-content: center;
   align-items: flex-end;
@@ -37,7 +37,7 @@
   position: relative;
   top: 10vh;
   left: auto;
-  transform: scale(1.8);
+  transform: scale(2);
   transform-origin: top center;
   width: 70vw;
   height: 120vh;
@@ -53,8 +53,8 @@
 
 @media (min-width: 701px) {
   .scene-actor-layered .scene-character {
-    top: calc(100vh - min(44.6vw, 624px));
-    transform: scale(1);
+    top: calc(100vh - min(44.6vw, 624px) + 12vh);
+    transform: scale(1.18);
   }
 }
 
@@ -107,8 +107,8 @@
   }
 
   .scene-actor {
-    width: 54vw;
-    height: min(58vh, 560px);
+    width: 58vw;
+    height: min(62vh, 600px);
   }
 
   .scene-actor-layered {
@@ -116,7 +116,7 @@
   }
 
   .scene-actor-layered .scene-character {
-    top: calc(100vh - 108.4vw);
+    top: calc(100vh - 108.4vw + 8vh);
   }
 
   .scene-actor-left { left: -8vw; }

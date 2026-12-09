@@ -67,7 +67,8 @@ async function renderCustomizerBeat(container, beat, ctx) {
     btn.textContent = "Saving…";
 
     try {
-      await ctx.saveCharacter(state);
+      const appearanceToSave = normalizeAppearance(state);
+      await ctx.saveCharacter(appearanceToSave);
       ctx.advance();
     } catch (err) {
       console.error("Character save failed:", err);
