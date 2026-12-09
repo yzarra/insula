@@ -10,12 +10,18 @@ const CharacterRenderer = (() => {
 
     // Create the character element based on the definition's renderer type
     let expressionController = null;
-    if (definition?.renderer === "layered") {
+    if (["layered", "illustrated"].includes(definition?.renderer)) {
       wrapper.classList.add("scene-actor-layered");
       const character = document.createElement("div");
       const layerPrefix = `${definition.id}-`;
       character.className = "scene-character";
-      character.innerHTML = CHARACTER_LAYER_MARKUP.replaceAll('id="layer-', `id="layer-${layerPrefix}`);
+      if (definition.renderer === "illustrated") {
+        character.innerHTML = definition.layers.map(layer =>
+          `<img id="layer-${layerPrefix}${layer}" class="layer" alt="" />`
+        ).join("");
+      } else {
+        character.innerHTML = CHARACTER_LAYER_MARKUP.replaceAll('id="layer-', `id="layer-${layerPrefix}`);
+      }
       wrapper.appendChild(character);
       expressionController = CharacterExpressions.create(definition);
     } else {
@@ -40,6 +46,33 @@ const CharacterRenderer = (() => {
     return {
       element: wrapper,
       async render(ctx) {
+        if (definition?.renderer === "illustrated") {
+          const character = wrapper.querySelector(".scene-character");
+          const prefix = `${definition.id}-`;
+          const layers = Object.fromEntries(definition.layers.map(layer => [
+            layer,
+            character.querySelector(`#layer-${prefix}${layer}`)
+          ]));
+          const root = definition.assets.root;
+          const setSource = (layer, source) => {
+            if (!layer) return;
+            if (source) layer.src = source;
+            else layer.removeAttribute("src");
+          };
+          const category = String(actor.outfitCategory || definition.defaultOutfit).toLowerCase();
+          const outfitCategory = definition.outfitCategories.includes(category)
+            ? category
+            : definition.outfitCategories.includes("swimwear") ? "swimwear" : definition.outfitCategories[0];
+
+          setSource(layers.base, root + definition.assets.base);
+          setSource(layers.tattoo, definition.assets.tattoo ? root + definition.assets.tattoo : "");
+          setSource(layers.outfit, `${root}outfits/${outfitCategory}.png`);
+          setSource(layers.necklace, definition.assets.necklace ? root + definition.assets.necklace : "");
+          setSource(layers.hair, root + definition.assets.hair);
+          expressionController.attach({}, layers);
+          expressionController.setExpression(actor.expression || definition.defaultExpression);
+          return;
+        }
         if (definition?.renderer !== "layered") return;
         let appearance = defaultAppearance(definition.appearance.catalogId);
         if (definition.appearance.source === "save") {

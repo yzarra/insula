@@ -11,6 +11,23 @@ const CharacterDefinitions = (() => {
     embarrassed: { brows: "Sad", eyes: "Happy", nose: "Neutral", mouth: "Happy" }
   };
 
+  const illustratedGirl = (id, name, expressions, outfitCategories, accessories = {}) => ({
+    id,
+    name,
+    renderer: "illustrated",
+    layers: ["base", "tattoo", "outfit", "expression", "necklace", "hair"],
+    assets: {
+      root: `images/characters/girls/${name}/`,
+      base: "base.png",
+      hair: "hair.png",
+      ...accessories
+    },
+    expressions: Object.fromEntries(expressions.map(expression => [expression, expression])),
+    defaultExpression: "neutral",
+    defaultOutfit: "swimwear",
+    outfitCategories
+  });
+
   // Define the character definitions, including appearance and expressions
   const definitions = {
     // MC
@@ -26,10 +43,10 @@ const CharacterDefinitions = (() => {
     },
 
     // Other characters
-    claire: { id: "claire", name: "Claire", renderer: "portrait", layers: ["portrait"], expressions: [], portrait: "character.claire" },
-    sasha: { id: "sasha", name: "Sasha", renderer: "portrait", layers: ["portrait"], expressions: [], portrait: "character.sasha" },
-    faith: { id: "faith", name: "Faith", renderer: "portrait", layers: ["portrait"], expressions: [], portrait: "character.faith" },
-    kaleigh: { id: "kaleigh", name: "Kaleigh", renderer: "portrait", layers: ["portrait"], expressions: [], portrait: "character.kaleigh" },
+    claire: illustratedGirl("claire", "Claire", ["angry", "annoyed", "flirty", "happy", "neutral", "sad", "shocked"], ["everyday", "formal", "sleepwear", "swimwear"], { necklace: "necklace.png" }),
+    sasha: illustratedGirl("sasha", "Sasha", ["angry", "annoyed", "deadpan", "flirty", "happy", "neutral", "sad", "shocked"], ["everyday", "formal", "sleepwear", "swimwear"], { necklace: "necklace.png", tattoo: "tat.png" }),
+    faith: illustratedGirl("faith", "Faith", ["angry", "flirty", "happy", "neutral", "sad", "shocked"], ["swimwear"], { necklace: "necklace.png" }),
+    kaleigh: illustratedGirl("kaleigh", "Kaleigh", ["angry", "happy", "neutral", "sad", "shocked"], ["swimwear"]),
     theo: { id: "theo", name: "Théo", renderer: "portrait", layers: ["portrait"], expressions: [], portrait: "character.theo" },
     raf: { id: "raf", name: "Raf", renderer: "portrait", layers: ["portrait"], expressions: [], portrait: "character.raf" },
     eric: { id: "eric", name: "Eric", renderer: "portrait", layers: ["portrait"], expressions: [], portrait: "character.eric" },

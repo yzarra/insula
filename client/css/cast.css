@@ -86,3 +86,55 @@
   width: 320px;
   height: 320px;
 }
+
+#beat-content.has-illustrated-character {
+  position: relative;
+  display: block;
+  height: 100%;
+}
+
+#portrait-wrap.illustrated {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#portrait-wrap.illustrated .speaker-character {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(48vw, 620px);
+  height: min(88vh, 1040px);
+  transform: translateX(-50%);
+}
+
+#portrait-wrap.illustrated .speaker-character .scene-character {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 100%;
+  height: 100%;
+  transform: none;
+}
+
+#portrait-wrap.illustrated .scene-actor-name {
+  display: none;
+}
+
+#beat-content.has-illustrated-character #dialogue-box {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  margin: 0;
+}
+
+#beat-content.has-illustrated-character #portrait-name {
+  font-size: 16px;
+  color: #f7ad59;
+  text-shadow: none;
+}

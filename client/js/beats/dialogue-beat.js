@@ -1,24 +1,42 @@
 // Render dialogue, narrator, and speaker beats
-function renderDialogueBeat(container, beat, ctx) {
+async function renderDialogueBeat(container, beat, ctx) {
   applyBackground(beat.background);
 
   const hasPortrait = !!beat.name;
+  const definition = CharacterDefinitions.get(beat.characterId || beat.name);
+  const hasIllustratedCharacter = definition?.renderer === "illustrated";
   const sizeClass = beat.portraitSize === "large" ? "large" : "";
 
   container.innerHTML = `
-    <div id="beat-content">
+    <div id="beat-content" class="${hasIllustratedCharacter ? "has-illustrated-character" : ""}">
       ${hasPortrait ? `
-        <div id="portrait-wrap" class="${sizeClass}">
-          <img id="portrait-img" src="${resolveAsset(beat.image)}" alt="${beat.name}" />
-          <div id="portrait-name">${beat.name}</div>
+        <div id="portrait-wrap" class="${sizeClass}${hasIllustratedCharacter ? " illustrated" : ""}">
+          ${hasIllustratedCharacter ? "" : `<img id="portrait-img" src="${resolveAsset(beat.image)}" alt="${beat.name}" />
+          <div id="portrait-name">${beat.name}</div>`}
         </div>
       ` : ""}
       <div class="dialogue-box" id="dialogue-box">
+        ${hasIllustratedCharacter ? `<div id="portrait-name">${beat.name}</div>` : ""}
         <div id="dialogue-text"></div>
         <span class="dialogue-continue">click to continue ▸</span>
       </div>
     </div>
   `;
+
+  if (hasIllustratedCharacter) {
+    const portrait = container.querySelector("#portrait-wrap");
+    const renderedCharacter = CharacterRenderer.createActor({
+      id: beat.characterId || definition.id,
+      characterId: definition.id,
+      name: beat.name,
+      side: "center",
+      expression: beat.expression,
+      outfitCategory: beat.outfitCategory || definition.defaultOutfit
+    });
+    renderedCharacter.element.classList.add("speaker-character");
+    portrait.appendChild(renderedCharacter.element);
+    await renderedCharacter.render(ctx);
+  }
 
   const box = container.querySelector("#dialogue-box");
   const textEl = container.querySelector("#dialogue-text");

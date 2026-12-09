@@ -48,6 +48,11 @@ const CharacterExpressions = (() => {
       currentExpression = expression;
       if (!characterState || !characterLayers) return true;
 
+      if (definition.renderer === "illustrated") {
+        setLayerSource(characterLayers.expression, `${definition.assets.root}expressions/${mapping}.png`);
+        return true;
+      }
+
       setLayerSource(characterLayers.brow, featurePath("Brows", mapping.brows));
       setLayerSource(characterLayers.eye, featurePath("Eyes", mapping.eyes));
       setLayerSource(characterLayers.nose, featurePath("Nose", mapping.nose));
