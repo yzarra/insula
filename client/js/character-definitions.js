@@ -1,0 +1,56 @@
+// helper module for character definitions and expressions
+const CharacterDefinitions = (() => {
+  // Define the supported expressions for the main character (MC)
+  const mcExpressions = {
+    neutral: { brows: "Neutral", eyes: "Neutral", nose: "Neutral", mouth: "Neutral" },
+    sad: { brows: "Sad", eyes: "Sad", nose: "Neutral", mouth: "Sad" },
+    happy: { brows: "Neutral", eyes: "Happy", nose: "Neutral", mouth: "Happy" },
+    angry: { brows: "Angry", eyes: "Angry", nose: "Angry", mouth: "Angry" },
+    shocked: { brows: "Shocked", eyes: "Shocked", nose: "Neutral", mouth: "Shocked" },
+    annoyed: { brows: "Angry", eyes: "Angry", nose: "Neutral", mouth: "Neutral" },
+    embarrassed: { brows: "Sad", eyes: "Happy", nose: "Neutral", mouth: "Happy" }
+  };
+
+  // Define the character definitions, including appearance and expressions
+  const definitions = {
+    // MC
+    mc: {
+      id: "mc",
+      name: "MC",
+      renderer: "layered",
+      layers: ["skin", "tattoo", "nose", "lip", "eye", "brow", "hairBack", "outfit", "hairFront"],
+      appearance: { source: "save", catalogId: "mc", outfitCategory: "Swimwear" },
+      assets: { root: "images/characters/mc/" },
+      expressions: mcExpressions,
+      defaultExpression: "neutral"
+    },
+
+    // Other characters
+    claire: { id: "claire", name: "Claire", renderer: "portrait", layers: ["portrait"], expressions: [], portrait: "character.claire" },
+    sasha: { id: "sasha", name: "Sasha", renderer: "portrait", layers: ["portrait"], expressions: [], portrait: "character.sasha" },
+    faith: { id: "faith", name: "Faith", renderer: "portrait", layers: ["portrait"], expressions: [], portrait: "character.faith" },
+    kaleigh: { id: "kaleigh", name: "Kaleigh", renderer: "portrait", layers: ["portrait"], expressions: [], portrait: "character.kaleigh" },
+    theo: { id: "theo", name: "Théo", renderer: "portrait", layers: ["portrait"], expressions: [], portrait: "character.theo" },
+    raf: { id: "raf", name: "Raf", renderer: "portrait", layers: ["portrait"], expressions: [], portrait: "character.raf" },
+    eric: { id: "eric", name: "Eric", renderer: "portrait", layers: ["portrait"], expressions: [], portrait: "character.eric" },
+    jonah: { id: "jonah", name: "Jonah", renderer: "portrait", layers: ["portrait"], expressions: [], portrait: "character.jonah" },
+    kiran: { id: "kiran", name: "Kiran", renderer: "portrait", layers: ["portrait"], expressions: [], portrait: "character.kiran" }
+  };
+
+  // Define aliases for character IDs to support alternative names
+  const aliases = { MC: "mc", "Théo": "theo" };
+
+  // Get a character definition by ID or alias
+  function get(characterId) {
+    const key = aliases[characterId] || String(characterId || "").toLowerCase();
+    return definitions[key] || null;
+  }
+
+  // Get all character definitions as an array
+  function all() {
+    return Object.values(definitions);
+  }
+
+  // Return the public API of the CharacterDefinitions module
+  return { get, all };
+})();

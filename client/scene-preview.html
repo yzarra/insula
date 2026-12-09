@@ -6,15 +6,17 @@
   <title>Insula — Scene Preview</title>
   <link rel="stylesheet" href="css/episode.css" />
   <link rel="stylesheet" href="css/customizer.css" />
-  <link rel="stylesheet" href="css/scene.css?v=10" />
+  <link rel="stylesheet" href="css/scene.css?v=11" />
 </head>
 <body>
   <div id="episode-container"></div>
   <a class="scene-preview-link" href="expression-test.html">Character setup</a>
 
   <script src="js/customizer-assets.js?v=3"></script>
-  <script src="js/customizer-renderer.js?v=3"></script>
-  <script src="js/expressions.js?v=3"></script>
+  <script src="js/character-definitions.js"></script>
+  <script src="js/customizer-renderer.js?v=4"></script>
+  <script src="js/expressions.js?v=4"></script>
+  <script src="js/character-renderer.js"></script>
   <script src="js/assets/asset-catalog.js?v=1"></script>
   <script src="js/beats/beat-helpers.js?v=2"></script>
   <script>
@@ -33,7 +35,7 @@
       return { character: saved || fallback };
     };
   </script>
-  <script src="js/beats/scene-beat.js?v=2"></script>
+  <script src="js/beats/scene-beat.js?v=3"></script>
   <script>
     renderSceneBeat(document.getElementById("episode-container"), {
       type: "scene",
@@ -54,8 +56,9 @@
         { speaker: "MC", text: "That doesn't sound right.", expression: "annoyed" }
       ]
     }, {
-      saveId: "scene-preview",
-      session: { token: "" },
+      async loadCharacter() {
+        return (await apiGet()).character;
+      },
       advance() {
         const text = document.getElementById("scene-text");
         text.textContent = "Scene preview complete. Reload to replay.";

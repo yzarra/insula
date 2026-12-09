@@ -85,6 +85,8 @@ Choices are individual files. Each definition owns its prompt, labels, reaction,
 
 Appearance configuration uses stable IDs rather than positions in arrays. The existing MC art remains layered; its catalog maps IDs for skin, hair, facial features, tattoos, expressions, and outfit items to current image paths. This makes reordering options safe and gives future characters an independent definition and asset catalog.
 
+`CharacterDefinitions` describes each character's renderer, supported layers, appearance source, assets, and supported expressions. Scene rendering resolves actors by character ID and creates a per-actor renderer/expression controller from that definition. Characters with portrait artwork declare only the `portrait` layer and no expressions; adding expression art later is a data-and-renderer capability change rather than a new MC identity check.
+
 Each character can grow into its own definition and assets as artwork becomes available. The renderer should use the character's definition rather than assume that every character has the MC's features. Static portraits remain a valid presentation for characters that do not yet have layered art. `asset-catalog.js` currently resolves stable IDs for backgrounds and cast portraits and passes through existing paths, so older content continues to load while it is migrated.
 
 ## Save Compatibility and Migration

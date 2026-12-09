@@ -33,7 +33,7 @@
 .scene-actor-center { left: 50%; transform: translateX(-50%); }
 .scene-actor-right { right: 3vw; }
 
-.scene-actor-mc #character {
+.scene-actor-layered .scene-character {
   position: relative;
   top: 10vh;
   left: auto;
@@ -44,7 +44,7 @@
   max-width: none;
 }
 
-.scene-actor-mc {
+.scene-actor-layered {
   top: 0;
   bottom: auto;
   height: 100%;
@@ -52,7 +52,7 @@
 }
 
 @media (min-width: 701px) {
-  .scene-actor-mc #character {
+  .scene-actor-layered .scene-character {
     top: calc(100vh - min(44.6vw, 624px));
     transform: scale(1);
   }
@@ -111,11 +111,11 @@
     height: min(58vh, 560px);
   }
 
-  .scene-actor-mc {
+  .scene-actor-layered {
     height: 100%;
   }
 
-  .scene-actor-mc #character {
+  .scene-actor-layered .scene-character {
     top: calc(100vh - 108.4vw);
   }
 

@@ -1,38 +1,5 @@
 // Render a scene beat with background, actors, and dialogue
 
-// Create a DOM element for an actor in the scene
-function createSceneActor(actor) {
-  const side = ["left", "center", "right"].includes(actor.side) ? actor.side : "center";
-  const wrapper = document.createElement("div");
-  wrapper.className = `scene-actor scene-actor-${side}`;
-  wrapper.dataset.actor = actor.id;
-
-  // If the actor is the main character, create a character preview with layers
-  if (actor.type === "mc" || actor.id === "MC") {
-    wrapper.classList.add("scene-actor-mc");
-    const character = document.createElement("div");
-    character.id = "character";
-    character.innerHTML = CHARACTER_LAYER_MARKUP;
-    wrapper.appendChild(character);
-  } else { // For other actors, create a portrait image TEMPORARY! Will replace once full cast assets are uploaded
-    const portrait = document.createElement("img");
-    portrait.className = "scene-portrait";
-    portrait.src = resolveAsset(actor.image);
-    portrait.alt = actor.name || actor.id;
-    wrapper.appendChild(portrait);
-  }
-
-  // If the actor has a name, create a label below the portrait
-  if (actor.name) {
-    const label = document.createElement("div");
-    label.className = "scene-actor-name";
-    label.textContent = actor.name;
-    wrapper.appendChild(label);
-  }
-
-  return wrapper;
-}
-
 // Render a scene beat with background, actors, and dialogue
 async function renderSceneBeat(container, beat, ctx) {
   applyBackground(beat.background);
@@ -51,27 +18,15 @@ async function renderSceneBeat(container, beat, ctx) {
     </div>
   `;
 
-  // Add the actors to the scene stage
+  // Resolve each actor's presentation and expression support from its definition.
   const stage = container.querySelector(".scene-stage");
-  actors.forEach(actor => stage.appendChild(createSceneActor(actor)));
-
-  // If the main character is present, load their appearance and set their expression
-  const mcActor = actors.find(actor => actor.id === "MC" || actor.type === "mc");
-    let characterState = defaultAppearance();
-  if (mcActor) {
-    try {
-      const character = await ctx.loadCharacter();
-      if (character) characterState = normalizeAppearance(character);
-    } catch (error) {
-      console.error("Couldn't load the MC appearance for this scene:", error);
-    }
-
-    // Render the main character's appearance in the scene
-    const characterElement = stage.querySelector("#character");
-    const layers = getLayerElements(characterElement);
-    reloadLayers({ ...characterState, outfitCategory: "Swimwear", outfitId: outfitOptions("Swimwear")[0].id }, layers);
-    MC.attach(characterState, layers);
-    MC.setExpression(mcActor.expression || "neutral");
+  const sceneActors = new Map();
+  for (const actor of actors) {
+    const renderedActor = CharacterRenderer.createActor(actor);
+    stage.appendChild(renderedActor.element);
+    await renderedActor.render(ctx);
+    sceneActors.set(actor.id, renderedActor);
+    if (actor.characterId) sceneActors.set(actor.characterId, renderedActor);
   }
 
   // Set up the dialogue box to show lines and advance through them on click or key press
@@ -88,11 +43,11 @@ async function renderSceneBeat(container, beat, ctx) {
       return;
     }
 
-    // Set expressions for actors based on the line's expressions, defaulting to the main character's expression if specified
+    // Apply each expression only when the corresponding character declares support for it.
     const expressions = { ...(line.expressions || {}) };
-    if (line.speaker === "MC" && line.expression) expressions.MC = line.expression;
+    if (line.speaker && line.expression) expressions[line.speaker] = line.expression;
     Object.entries(expressions).forEach(([actorId, expression]) => {
-      if (actorId === "MC") MC.setExpression(expression);
+      sceneActors.get(actorId)?.setExpression(expression);
     });
 
     speaker.textContent = line.speaker || "";
