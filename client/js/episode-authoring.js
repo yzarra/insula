@@ -37,6 +37,11 @@ const EpisodeAuthoring = (() => {
     return makeBeat("choice", id, { ...options, choiceId });
   }
 
+  // Create a type-branch beat
+  function branch(id, branchId, options = {}) {
+    return makeBeat("type-branch", id, { ...options, branchId });
+  }
+
   // Register an episode's authored beats, ensuring they have unique IDs
   function register(episodeId, beats) {
     if (!Array.isArray(beats)) throw new TypeError("Authored beats must be an array.");
@@ -53,7 +58,7 @@ const EpisodeAuthoring = (() => {
   }
 
   // Expose the public API of the EpisodeAuthoring module
-  return { dialogue, narrator, speaker, scene, choose, beat, register, getBeats };
+  return { dialogue, narrator, speaker, scene, choose, branch, beat, register, getBeats };
 })();
 
 // Expose the EpisodeAuthoring module and its functions to the global scope for use in authored episodes
@@ -64,5 +69,6 @@ Object.assign(globalThis, {
   narrator: EpisodeAuthoring.narrator,
   speaker: EpisodeAuthoring.speaker,
   scene: EpisodeAuthoring.scene,
-  choose: EpisodeAuthoring.choose
+  choose: EpisodeAuthoring.choose,
+  branch: EpisodeAuthoring.branch
 });

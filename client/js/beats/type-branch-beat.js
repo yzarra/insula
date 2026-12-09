@@ -1,6 +1,13 @@
 // Type Branch Beat Renderer
 // This beat type allows for branching dialogue based on the user's type preference.
 async function renderTypeBranchBeat(container, beat, ctx) {
+  try {
+    beat = await ctx.loadBranch(beat.branchId);
+  } catch (error) {
+    container.innerHTML = `<p>${error.message}</p>`;
+    return;
+  }
+
   applyBackground(beat.background);
   // variables
   const profile = await ctx.getProfile();

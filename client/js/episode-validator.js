@@ -4,12 +4,12 @@ const EpisodeValidator = (() => {
   const EXPRESSION_FIELDS = ["expression", "expressions"];
 
   // Validate an episode object, returning a promise that resolves if valid or rejects with an error if invalid
-  function validate(episode, { episodeId, loadChoice }) {
-    return validateEpisode(episode, { episodeId, loadChoice });
+  function validate(episode, { episodeId, loadChoice, loadBranch }) {
+    return validateEpisode(episode, { episodeId, loadChoice, loadBranch });
   }
 
   // Validate the episode's beats, choices, and assets
-  async function validateEpisode(episode, { episodeId, loadChoice }) {
+  async function validateEpisode(episode, { episodeId, loadChoice, loadBranch }) {
     const errors = [];
     const assetChecks = new Map();
     const beats = episode?.beats;
@@ -63,9 +63,26 @@ const EpisodeValidator = (() => {
           errors.push(`${location} references missing choice "${beat.choiceId}": ${error.message}`);
         }
       }
+
+      if (beat.type === "type-branch") {
+        if (typeof beat.branchId !== "string" || !/^[A-Za-z0-9_-]+$/.test(beat.branchId)) {
+          errors.push(`${location} must reference a valid branch ID.`);
+          continue;
+        }
+        try {
+          const branch = await loadBranch(beat.branchId);
+          if (!branch || branch.id !== beat.branchId) {
+            errors.push(`${location} references branch "${beat.branchId}" but its ID does not match.`);
+            continue;
+          }
+          validateTypeBranch(branch, beat.branchId, errors, assetChecks);
+        } catch (error) {
+          errors.push(`${location} references missing branch "${beat.branchId}": ${error.message}`);
+        }
+      }
     }
 
-    // Validate that all referenced assets exist by checking their paths
+    // Validate that all referenced assets exist
     await validateAssetsExist(errors, assetChecks);
     if (errors.length) {
       throw new Error(`Episode "${label}" validation failed:\n- ${errors.join("\n- ")}`);
@@ -262,6 +279,24 @@ const EpisodeValidator = (() => {
         errors.push(`Could not verify asset "${path}" referenced by ${locations.join(", ")}.`);
       }
     }));
+  }
+
+  // Validate a type-branch object, its branches, and any referenced assets
+  function validateTypeBranch(branch, branchId, errors, assetChecks) {
+    if (!branch.branches || typeof branch.branches !== "object" || Array.isArray(branch.branches)) {
+      errors.push(`Branch "${branchId}" must define a branches object.`);
+    }
+    if (branch.intro != null && !Array.isArray(branch.intro)) {
+      errors.push(`Branch "${branchId}" intro must be an array of dialogue groups.`);
+    }
+    if (branch.branches) {
+      Object.entries(branch.branches).forEach(([key, groups]) => {
+        if (!Array.isArray(groups)) {
+          errors.push(`Branch "${branchId}" branch "${key}" must be an array of dialogue groups.`);
+        }
+      });
+    }
+    validateAssets(branch, `branch "${branchId}"`, errors, assetChecks);
   }
 
   // Return the public API for the EpisodeValidator module

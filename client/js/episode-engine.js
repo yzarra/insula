@@ -55,6 +55,7 @@ const EpisodeEngine = (() => {
         return state.data;
       },
       loadChoice: (choiceId) => EpisodeLoader.loadChoice(episode.episode, choiceId),
+      loadBranch: (branchId) => EpisodeLoader.loadBranch(episode.episode, branchId),
       loadCharacter: () => persistence.loadCharacter(),
       saveCharacter: (appearance) => persistence.saveCharacter(appearance),
       loadOutfit: (category) => persistence.loadOutfit(category),

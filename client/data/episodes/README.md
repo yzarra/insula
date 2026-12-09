@@ -20,6 +20,8 @@ Every beat must have a unique, stable numeric-string `id` within its episode, su
 
 Store each choice in `episodes/<episode-id>/choices/choice_<nn>.json` and reference it with `choose("8", "choice_01")`. Choice files own their background, prompt, options, reactions, and consequences.
 
+Type branches are stored similarly in `episodes/<episode-id>/branches/branch_<nn>.json` and referenced with `branch("21", "branch_01")`. Branch files own their background, intro, profile-preference branches, and compatibility effects.
+
 Episodes are validated when loaded. The validator checks unique numeric-string beat IDs, choice files and IDs, beat destinations, scene character and actor references, supported expressions, and referenced backgrounds and images. Validation errors are shown before the episode starts.
 
 ## Expression Scene
