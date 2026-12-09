@@ -1,38 +1,56 @@
 {
   "id": "choice_02",
   "background": "images/backgrounds/thePond.jpg",
+  "actors": [
+    {
+      "id": "MC",
+      "characterId": "mc",
+      "name": "MC",
+      "side": "left",
+      "expression": "neutral",
+      "outfitCategory": "swimwear"
+    },
+    {
+      "id": "Claire",
+      "characterId": "claire",
+      "name": "Claire",
+      "side": "right",
+      "expression": "happy",
+      "outfitCategory": "swimwear"
+    }
+  ],
   "options": [
     {
       "label": "[Me too!]",
       "reaction": [
-        ["OMG me too! That's the part I've been looking forward to!!!"],
-        ["Claire: Yessss! It's soooo important to be a girls girl! Speaking of,"]
+        [{ "speaker": "MC", "text": "OMG me too! That's the part I've been looking forward to!!!", "expression": "happy" }],
+        [{ "speaker": "Claire", "text": "Yessss! It's soooo important to be a girls girl! Speaking of,", "expression": "happy" }]
       ],
       "compat": { "Claire": 2 }
     },
     {
       "label": "[I wanna see the boys]",
       "reaction": [
-        ["Really? I just can't wait till the boys finally come out!"],
-        ["Claire: Oh! Me too, I really hope they're sexy! Heeehee!"]
+        [{ "speaker": "MC", "text": "Really? I just can't wait till the boys finally come out!", "expression": "happy" }],
+        [{ "speaker": "Claire", "text": "Oh! Me too, I really hope they're sexy! Heeehee!", "expression": "flirty" }]
       ],
       "compat": { "Claire": -1 }
     },
     {
       "label": "[I just want to go in the pool]",
       "reaction": [
-        ["Honestly, I just want to skip to the part where we get to go in the pool…"],
-        ["Claire: Heehee yeah I can't wait to swim!"]
+        [{ "speaker": "MC", "text": "Honestly, I just want to skip to the part where we get to go in the pool…", "expression": "happy" }],
+        [{ "speaker": "Claire", "text": "Heehee yeah I can't wait to swim!", "expression": "happy" }]
       ],
       "compat": { "Claire": 1 }
     },
     {
       "label": "[Yeah right]",
       "reaction": [
-        ["Give it an hour."],
-        ["Claire: What?"],
-        ["…"],
-        ["Claire: Uh. Okay! Anyways!"]
+        [{ "speaker": "MC", "text": "Give it an hour.", "expression": "annoyed" }],
+        [{ "speaker": "Claire", "text": "What?", "expression": "shocked" }],
+        [{ "speaker": "MC", "text": "…", "expression": "neutral" }],
+        [{ "speaker": "Claire", "text": "Uh. Okay! Anyways!", "expression": "happy" }]
       ],
       "compat": { "Claire": -2 }
     }

@@ -1,35 +1,61 @@
 {
   "id": "choice_03",
   "background": "images/backgrounds/thePond.jpg",
+  "actors": [
+    {
+      "id": "MC",
+      "characterId": "mc",
+      "name": "MC",
+      "side": "left",
+      "expression": "neutral",
+      "outfitCategory": "swimwear"
+    },
+    {
+      "id": "Claire",
+      "characterId": "claire",
+      "name": "Claire",
+      "side": "center",
+      "expression": "happy",
+      "outfitCategory": "swimwear"
+    },
+    {
+      "id": "Sasha",
+      "characterId": "sasha",
+      "name": "Sasha",
+      "side": "right",
+      "expression": "neutral",
+      "outfitCategory": "swimwear"
+    }
+  ],
   "options": [
     {
       "label": "[Hiiiii!]",
       "reaction": [
-        ["Hiiii I'm {name}, nice to meet you!"],
-        ["Sasha: XYZ"]
+        [{ "speaker": "MC", "text": "Hiiii I'm {name}, nice to meet you!", "expression": "happy" }],
+        [{ "speaker": "Sasha", "text": "Oh- uh hey", "expression": "neutral" }]
       ],
       "compat": { "Sasha": -1, "Claire": 1 }
     },
     {
       "label": "[Fist bump]",
       "reaction": [
-        ["Sup Sasha, I'm {name} *fist bump*"],
-        ["Sasha: Suuuup. *fist bump* hell yea."]
+        [{ "speaker": "MC", "text": "Sup Sasha, I'm {name} *fist bump*", "expression": "happy" }],
+        [{ "speaker": "Sasha", "text": "Suuuup. *fist bump* hell yea.", "expression": "happy" }]
       ],
       "compat": { "Sasha": 1, "Claire": -1 }
     },
     {
       "label": "[Me neither]",
       "reaction": [
-        ["Honestly, I would've dodged it too"],
+        [{ "speaker": "MC", "text": "Honestly, I would've dodged it too", "expression": "happy" }],
         {
           "if": "clairehugged",
           "then": [
-            ["Claire: What? Oh but I thought you just-"],
-            ["Claire: I'm sorry, I didn't mean to make you uncomfortable"]
+            [{ "speaker": "Claire", "text": "What? Oh but I thought you just-", "expression": "shocked" }],
+            [{ "speaker": "Claire", "text": "I'm sorry, I didn't mean to make you uncomfortable", "expression": "sad" }]
           ]
         },
-        ["Sasha: Awh honey, don't sweat it"]
+        [{ "speaker": "Sasha", "text": "Awh honey, don't sweat it", "expression": "deadpan" }]
       ],
       "compat": { "Claire": -2, "Sasha": 1 }
     }
