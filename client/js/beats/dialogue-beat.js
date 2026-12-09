@@ -6,6 +6,7 @@ async function renderDialogueBeat(container, beat, ctx) {
   const definition = CharacterDefinitions.get(beat.characterId || beat.name);
   const hasIllustratedCharacter = definition?.renderer === "illustrated";
   const sizeClass = beat.portraitSize === "large" ? "large" : "";
+  let renderedCharacter = null;
 
   container.innerHTML = `
     <div id="beat-content" class="${hasIllustratedCharacter ? "has-illustrated-character" : ""}">
@@ -25,7 +26,7 @@ async function renderDialogueBeat(container, beat, ctx) {
 
   if (hasIllustratedCharacter) {
     const portrait = container.querySelector("#portrait-wrap");
-    const renderedCharacter = CharacterRenderer.createActor({
+    renderedCharacter = CharacterRenderer.createActor({
       id: beat.characterId || definition.id,
       characterId: definition.id,
       name: beat.name,
@@ -40,9 +41,16 @@ async function renderDialogueBeat(container, beat, ctx) {
 
   const box = container.querySelector("#dialogue-box");
   const textEl = container.querySelector("#dialogue-text");
+  const setGroupExpression = groupIndex => {
+    if (!renderedCharacter) return;
+    const expression = Array.isArray(beat.expressions)
+      ? beat.expressions[groupIndex]
+      : beat.expression;
+    if (expression) renderedCharacter.setExpression(expression);
+  };
 
   // Play through the dialogue lines, then advance to the next beat
-  playClickThroughGroups(textEl, box, beat.lines, () => ctx.advance());
+  playClickThroughGroups(textEl, box, beat.lines, () => ctx.advance(), setGroupExpression);
 }
 
 // Register the dialogue, narrator, and speaker beat renderers with the EpisodeEngine

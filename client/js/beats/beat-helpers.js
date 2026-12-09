@@ -26,7 +26,7 @@ function resolveReactionGroups(reaction, state) {
 }
 
 // Play click-through groups for the text element
-function playClickThroughGroups(textEl, clickTarget, groups, onComplete) {
+function playClickThroughGroups(textEl, clickTarget, groups, onComplete, onGroupChange) {
   let groupIndex = 0;
   let lineIndex = 0;
 
@@ -36,7 +36,12 @@ function playClickThroughGroups(textEl, clickTarget, groups, onComplete) {
     textEl.appendChild(p);
   }
 
-  appendLine(groups[groupIndex][lineIndex]);
+  function showCurrentLine() {
+    onGroupChange?.(groupIndex);
+    appendLine(groups[groupIndex][lineIndex]);
+  }
+
+  showCurrentLine();
 
   clickTarget.onclick = () => {
     const currentGroup = groups[groupIndex];
@@ -53,7 +58,7 @@ function playClickThroughGroups(textEl, clickTarget, groups, onComplete) {
         onComplete();
       } else {
         textEl.innerHTML = "";
-        appendLine(groups[groupIndex][lineIndex]);
+        showCurrentLine();
       }
     }
   };
