@@ -36,11 +36,20 @@ async function loadSaves() {
       row.innerHTML = `
         <span>Save #${save.id} — episode ${save.current_episode}, beat ${save.current_beat_id ?? "complete"}</span>
         <span class="save-row-actions">
-          <button class="text-btn small continue-btn">Continue</button>
+          <button class="text-btn small continue-btn">${save.current_beat_id == null ? "Restart" : "Continue"}</button>
           <button class="text-btn small danger delete-btn">Delete</button>
         </span>
       `;
-      row.querySelector(".continue-btn").addEventListener("click", () => goToSave(save.id, save.current_episode));
+      row.querySelector(".continue-btn").addEventListener("click", async () => {
+        try {
+          if (save.current_beat_id == null) {
+            await apiPatch(`/api/saves/${save.id}`, { current_beat_id: "1" }, session.token);
+          }
+          goToSave(save.id, save.current_episode);
+        } catch (err) {
+          alert("Couldn't restart that save: " + err.message);
+        }
+      });
       row.querySelector(".delete-btn").addEventListener("click", () => deleteSave(save.id));
       listEl.appendChild(row);
     });
