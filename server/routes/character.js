@@ -24,7 +24,7 @@ router.put("/:saveId", requireAuth, (req, res) => {
   }
   try {
     const character = repositories.characters.saveAppearance(save.id, req.body.appearance);
-    return res.json({ character: withAppearance(character) });
+    return res.json({ character });
   } catch (err) { // Catch and log if error and return a 500 response
     console.error("Save character appearance error:", err);
     return res.status(500).json({ error: "Couldn't save your character." });
