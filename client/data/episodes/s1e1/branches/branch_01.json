@@ -1,60 +1,86 @@
 {
   "id": "branch_01",
   "background": "images/backgrounds/thePond.jpg",
+  "actors": [
+    {
+      "id": "MC",
+      "characterId": "mc",
+      "name": "MC",
+      "side": "left",
+      "expression": "neutral",
+      "outfitCategory": "swimwear"
+    },
+    {
+      "id": "Claire",
+      "characterId": "claire",
+      "name": "Claire",
+      "side": "center",
+      "expression": "happy",
+      "outfitCategory": "swimwear"
+    },
+    {
+      "id": "Sasha",
+      "characterId": "sasha",
+      "name": "Sasha",
+      "side": "right",
+      "expression": "neutral",
+      "outfitCategory": "swimwear"
+    }
+  ],
   "intro": [
     [
-      "If one of them's {type_pref} then I call dibs!"
+      { "speaker": "MC", "text": "If one of them's {type_pref} then I call dibs!", "expression": "happy" }
     ]
   ],
   "branches": {
     "Funny": [
-      ["Sasha: Oooh I might have to fight you for him, hun!"],
-      ["Ha! Good luck!"],
-      ["Claire: I like funny guys too"],
-      ["Who doesn't?"],
-      ["Sasha: Hopefully that leggy girl walking towards us right now"]
+      [{ "speaker": "Sasha", "text": "Oooh I might have to fight you for him, hun!", "expression": "happy" }],
+      [{ "speaker": "MC", "text": "Ha! Good luck!", "expression": "happy" }],
+      [{ "speaker": "Claire", "text": "I like funny guys too", "expression": "flirty" }],
+      [{ "speaker": "MC", "text": "Who doesn't?", "expression": "happy" }],
+      [{ "speaker": "Sasha", "text": "Hopefully that leggy girl walking towards us right now", "expression": "deadpan" }]
     ],
     "Smart": [
-      ["Claire: ooh like a nerdy guy with glasses. Girl, I see you!"],
-      ["Sasha: On or off in bed?"],
-      ["Claire: Oh!"],
-      ["Sasha: Aww, hun, you're so cute"],
-      ["Look, there's another girl coming!"]
+      [{ "speaker": "Claire", "text": "ooh like a nerdy guy with glasses. Girl, I see you!", "expression": "flirty" }],
+      [{ "speaker": "Sasha", "text": "On or off in bed?", "expression": "flirty" }],
+      [{ "speaker": "Claire", "text": "Oh!", "expression": "shocked" }],
+      [{ "speaker": "Sasha", "text": "Aww, hun, you're so cute", "expression": "flirty" }],
+      [{ "speaker": "MC", "text": "Look, there's another girl coming!", "expression": "shocked" }]
     ],
     "Obedient": [
-      ["Sasha: Ha! I like the way you think!"],
-      ["Claire: Oh look! Another girl's coming! Yay!"]
+      [{ "speaker": "Sasha", "text": "Ha! I like the way you think!", "expression": "happy" }],
+      [{ "speaker": "Claire", "text": "Oh look! Another girl's coming! Yay!", "expression": "flirty" }]
     ],
     "Toxic": [
-      ["Sasha: Oh god, I feel you"],
-      ["Claire: Why would you want someone mean?"],
-      ["Sasha: Awh, hun, you're so cute"],
-      ["Look, there's another girl coming!"]
+      [{ "speaker": "Sasha", "text": "Oh god, I feel you", "expression": "neutral" }],
+      [{ "speaker": "Claire", "text": "Why would you want someone mean?", "expression": "shocked" }],
+      [{ "speaker": "Sasha", "text": "Awh, hun, you're so cute", "expression": "flirty" }],
+      [{ "speaker": "MC", "text": "Look, there's another girl coming!", "expression": "shocked" }]
     ],
     "Romantic": [
-      ["Claire: Awww that's cute! Husband material!"],
-      ["Sasha: Egh. I'm not really a romance girl"],
-      ["Claire: Oh really? Why?"],
-      ["Sasha: Not really my thing. I find it kind of gross"],
-      ["Nothing wrong with a bouquet from time to time"],
-      ["Sasha: Ugh. I don't like flowers"],
-      ["Claire: You don't like flowers???"],
-      ["Guys, look! There's another girl coming!"]
+      [{ "speaker": "Claire", "text": "Awww that's cute! Husband material!", "expression": "flirty" }],
+      [{ "speaker": "Sasha", "text": "Egh. I'm not really a romance girl", "expression": "annoyed" }],
+      [{ "speaker": "Claire", "text": "Oh really? Why?", "expression": "shocked" }],
+      [{ "speaker": "Sasha", "text": "Not really my thing. I find it kind of gross", "expression": "annoyed" }],
+      [{ "speaker": "MC", "text": "Nothing wrong with a bouquet from time to time", "expression": "happy" }],
+      [{ "speaker": "Sasha", "text": "Ugh. I don't like flowers", "expression": "annoyed" }],
+      [{ "speaker": "Claire", "text": "You don't like flowers???", "expression": "shocked" }],
+      [{ "speaker": "MC", "text": "Guys, look! There's another girl coming!", "expression": "shocked" }]
     ],
     "Ambitious": [
-      ["Sasha: Oooh so you want him rich?"],
-      ["The drive is the important part. The boat helps."],
-      ["Claire: Ooh okay girl! Take us on your billionaire boyfriend's yacht!"],
-      ["If all goes well"],
-      ["Claire: Oh look! Another girl's coming! Yay!"]
+      [{ "speaker": "Sasha", "text": "Oooh so you want him rich?", "expression": "flirty" }],
+      [{ "speaker": "MC", "text": "The drive is the important part. The boat helps.", "expression": "happy" }],
+      [{ "speaker": "Claire", "text": "Ooh okay girl! Take us on your billionaire boyfriend's yacht!", "expression": "happy" }],
+      [{ "speaker": "MC", "text": "If all goes well", "expression": "happy" }],
+      [{ "speaker": "Claire", "text": "Oh look! Another girl's coming! Yay!", "expression": "flirty" }]
     ],
     "Sporty": [
-      ["Claire: Oh that would be fun! You guys could go hiking together!"],
-      ["Sasha: Ugh I would like that, I love to hike"],
-      ["Claire: Wow, you don't seem like a hiking girl!"],
-      ["Sasha: What? Why?"],
-      ["Claire: Oh not in a bad way! You're just so glam! I love it though, you go girl!"],
-      ["Guys, look! There's another girl coming!"]
+      [{ "speaker": "Claire", "text": "Oh that would be fun! You guys could go hiking together!", "expression": "flirty" }],
+      [{ "speaker": "Sasha", "text": "Ugh I would like that, I love to hike", "expression": "happy" }],
+      [{ "speaker": "Claire", "text": "Wow, you don't seem like a hiking girl!", "expression": "happy" }],
+      [{ "speaker": "Sasha", "text": "What? Why?", "expression": "shocked" }],
+      [{ "speaker": "Claire", "text": "Oh not in a bad way! You're just so glam! I love it though, you go girl!", "expression": "happy" }],
+      [{ "speaker": "MC", "text": "Guys, look! There's another girl coming!", "expression": "shocked" }]
     ]
   },
   "compat": {
