@@ -44,7 +44,11 @@ const EpisodeEngine = (() => {
 
     persistence = EpisodePersistence.create(save, session);
     state = EpisodeState.create(persistence);
-    navigation = EpisodeNavigation.create(episode.beats, save.current_beat_id, persistence, renderCurrentBeat);
+    const initialBeatId = save.current_beat_id || episode.beats[0]?.id || null;
+    navigation = EpisodeNavigation.create(episode.beats, initialBeatId, persistence, renderCurrentBeat);
+    if (save.current_beat_id == null && initialBeatId != null) {
+      await persistence.saveBeatPosition(initialBeatId);
+    }
     renderCurrentBeat();
   }
 
