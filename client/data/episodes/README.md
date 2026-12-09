@@ -62,3 +62,5 @@ Supported MC expressions are `neutral`, `happy`, `sad`, `angry`, `shocked`, `ann
 The `scene` beat currently applies expression changes to MC; non-MC portrait actors are displayed as static images until expression artwork and a character appearance model are available for them.
 
 The MC's appearance and outfit options are stored using stable IDs from the asset catalog. Numeric appearance values are not supported.
+
+Choice and branch JSON files may also define `actors` to render a scene behind their dialogue. Actors use the same `characterId`, `side`, `expression`, and `outfitCategory` fields as scene beats. Reaction and branch dialogue groups may contain strings or objects such as `{ "speaker": "Claire", "text": "Hi!", "expression": "happy", "outfitCategory": "swimwear" }`. Use `expressions` or `outfits` objects to update multiple actors on one line.

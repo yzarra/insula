@@ -7,28 +7,43 @@ async function renderChoiceBeat(container, beat, ctx) {
     return;
   }
 
-  applyBackground(beat.background);
-
   const profile = await ctx.getProfile();
   const mcName = profile ? profile.name : "you";
   const sub = (text) => text.replace(/\{name\}/g, mcName);
+  const subLine = (line) => {
+    if (typeof line === "string") return sub(line);
+    if (line && typeof line === "object") return { ...line, text: sub(line.text || "") };
+    return line;
+  };
 
-  container.innerHTML = `
-    <div id="beat-content">
-      <div class="dialogue-box" id="choice-box">
-        <div id="choice-text"></div>
+  let textEl;
+  let optionsEl;
+  let scene = null;
+
+  if (Array.isArray(beat.actors) && beat.actors.length) {
+    scene = await createDialogueScene(container, beat, ctx);
+    textEl = scene.text;
+    scene.extra.innerHTML = beat.prompt ? `<p>${sub(beat.prompt)}</p><div id="choice-options" class="quiz-options"></div>`
+      : `<div id="choice-options" class="quiz-options"></div>`;
+    optionsEl = scene.extra.querySelector("#choice-options");
+  } else {
+    applyBackground(beat.background);
+    container.innerHTML = `
+      <div id="beat-content">
+        <div class="dialogue-box" id="choice-box">
+          <div id="choice-text"></div>
+        </div>
+        <div id="choice-options" class="quiz-options"></div>
       </div>
-      <div id="choice-options" class="quiz-options"></div>
-    </div>
-  `;
+    `;
+    textEl = container.querySelector("#choice-text");
+    optionsEl = container.querySelector("#choice-options");
 
-  const textEl = container.querySelector("#choice-text");
-  const optionsEl = container.querySelector("#choice-options");
-
-  if (beat.prompt) {
-    const p = document.createElement("p");
-    p.textContent = sub(beat.prompt);
-    textEl.appendChild(p);
+    if (beat.prompt) {
+      const p = document.createElement("p");
+      p.textContent = sub(beat.prompt);
+      textEl.appendChild(p);
+    }
   }
 
   beat.options.forEach(opt => {
@@ -41,7 +56,8 @@ async function renderChoiceBeat(container, beat, ctx) {
 
   // Apply the choice, show reactions, then advance or jump
   async function selectOption(opt) {
-    optionsEl.innerHTML = "";
+    if (scene) scene.extra.innerHTML = "";
+    else optionsEl.innerHTML = "";
 
     if (opt.state) await ctx.mergeState(opt.state);
     if (opt.compat) await ctx.addCompatibility(opt.compat);
@@ -52,15 +68,24 @@ async function renderChoiceBeat(container, beat, ctx) {
     };
 
     const rawGroups = resolveReactionGroups(opt.reaction, ctx.state);
-    const groups = rawGroups.map(group => group.map(sub));
+    const groups = rawGroups.map(group => group.map(subLine));
 
     if (groups.length === 0) {
       proceed();
       return;
     }
 
-    textEl.innerHTML = "";
-    playClickThroughGroups(textEl, container.querySelector("#choice-box"), groups, proceed);
+    if (scene) {
+      scene.speaker.textContent = "";
+      scene.text.textContent = "";
+      playSceneDialogueGroups(scene, groups, proceed);
+    } else {
+      textEl.innerHTML = "";
+      const plainGroups = groups.map(group => group.map(line =>
+        typeof line === "string" ? line : String(line.text || "")
+      ));
+      playClickThroughGroups(textEl, container.querySelector("#choice-box"), plainGroups, proceed);
+    }
   }
 }
 

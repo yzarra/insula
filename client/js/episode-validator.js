@@ -112,6 +112,19 @@ const EpisodeValidator = (() => {
     });
     // Validate any assets referenced by the choice or its options
     validateAssets(choice, `choice "${choiceId}"`, errors, assetChecks);
+
+    // Validate optional actors and line presentation data on the choice
+    if (Array.isArray(choice.actors)) {
+      const lines = [];
+      choice.options.forEach(option => {
+        if (Array.isArray(option.reaction)) {
+          option.reaction.forEach(item => {
+            if (Array.isArray(item)) lines.push(...item);
+          });
+        }
+      });
+      validateScene({ type: "scene", actors: choice.actors, lines }, `choice "${choiceId}"`, errors, assetChecks);
+    }
   }
 
   // Validate that a beat or option's destination fields reference valid beat IDs
@@ -295,6 +308,23 @@ const EpisodeValidator = (() => {
           errors.push(`Branch "${branchId}" branch "${key}" must be an array of dialogue groups.`);
         }
       });
+    }
+    if (Array.isArray(branch.actors)) {
+      const lines = [];
+      if (Array.isArray(branch.intro)) {
+        branch.intro.forEach(group => {
+          if (Array.isArray(group)) lines.push(...group);
+        });
+      }
+      if (branch.branches) {
+        Object.values(branch.branches).forEach(groups => {
+          if (!Array.isArray(groups)) return;
+          groups.forEach(group => {
+            if (Array.isArray(group)) lines.push(...group);
+          });
+        });
+      }
+      validateScene({ type: "scene", actors: branch.actors, lines }, `branch "${branchId}"`, errors, assetChecks);
     }
     validateAssets(branch, `branch "${branchId}"`, errors, assetChecks);
   }

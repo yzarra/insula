@@ -42,6 +42,9 @@ const CharacterRenderer = (() => {
       wrapper.appendChild(name);
     }
 
+    let renderedAppearance = null;
+    let renderedOutfitCategory = null;
+
     // Return the actor element and methods to render and set expressions
     return {
       element: wrapper,
@@ -69,6 +72,7 @@ const CharacterRenderer = (() => {
           setSource(layers.outfit, `${root}outfits/${outfitCategory}.png`);
           setSource(layers.necklace, definition.assets.necklace ? root + definition.assets.necklace : "");
           setSource(layers.hair, root + definition.assets.hair);
+          renderedOutfitCategory = outfitCategory;
           expressionController.attach({}, layers);
           expressionController.setExpression(actor.expression || definition.defaultExpression);
           return;
@@ -88,14 +92,50 @@ const CharacterRenderer = (() => {
         const character = wrapper.querySelector(".scene-character");
         const prefix = `${definition.id}-`;
         const layers = getLayerElements(character, prefix);
-        const outfitOptionsForCharacter = outfitOptions(definition.appearance.outfitCategory, definition.appearance.catalogId);
+        const categoryNames = { swimwear: "Swimwear", everyday: "Everyday", formal: "Formal", sleepwear: "Sleepwear" };
+        const requestedCategory = categoryNames[String(actor.outfitCategory || definition.appearance.outfitCategory).toLowerCase()] || definition.appearance.outfitCategory;
+        const outfitOptionsForCharacter = outfitOptions(requestedCategory, definition.appearance.catalogId);
+        const initialCategory = outfitOptionsForCharacter.length ? requestedCategory : definition.appearance.outfitCategory;
+        const initialOptions = outfitOptions(initialCategory, definition.appearance.catalogId);
         reloadLayers({
           ...appearance,
-          outfitCategory: definition.appearance.outfitCategory,
-          outfitId: outfitOptionsForCharacter[0]?.id
+          outfitCategory: initialCategory,
+          outfitId: initialOptions[0]?.id
         }, layers, definition.appearance.catalogId);
         expressionController.attach(appearance, layers);
         expressionController.setExpression(actor.expression || definition.defaultExpression);
+        renderedAppearance = appearance;
+        renderedOutfitCategory = initialCategory;
+      },
+      // Set the character's outfit category
+      setOutfit(outfitCategory) {
+        if (!outfitCategory) return;
+        const normalizedCategory = String(outfitCategory).toLowerCase();
+
+        if (definition?.renderer === "illustrated") {
+          const category = definition.outfitCategories.includes(normalizedCategory)
+            ? normalizedCategory
+            : definition.outfitCategories[0];
+          const outfit = wrapper.querySelector(`#layer-${definition.id}-outfit`);
+          if (outfit) outfit.src = `${definition.assets.root}outfits/${category}.png`;
+          renderedOutfitCategory = category;
+          return;
+        }
+
+        if (definition?.renderer === "layered" && renderedAppearance) {
+          const categoryNames = { swimwear: "Swimwear", everyday: "Everyday", formal: "Formal", sleepwear: "Sleepwear" };
+          const catalogCategory = categoryNames[normalizedCategory] || normalizedCategory;
+          const options = outfitOptions(catalogCategory, definition.appearance.catalogId);
+          const category = options.length ? catalogCategory : definition.appearance.outfitCategory;
+          const categoryOptions = outfitOptions(category, definition.appearance.catalogId);
+          const outfitId = categoryOptions[0]?.id;
+          if (!outfitId) return;
+          renderedOutfitCategory = category;
+          const character = wrapper.querySelector(".scene-character");
+          const layers = getLayerElements(character, `${definition.id}-`);
+          reloadLayers({ ...renderedAppearance, outfitCategory: category, outfitId }, layers, definition.appearance.catalogId);
+          expressionController.attach(renderedAppearance, layers);
+        }
       },
       // Set the character's expression
       setExpression(expression) {
