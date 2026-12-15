@@ -82,15 +82,6 @@ const CharacterRenderer = (() => {
       expressionController = CharacterExpressions.create(definition || { expressions: [] });
     }
 
-    // Add a name label if the actor has a name or the definition has a name
-    const label = actor.name || definition?.name;
-    if (label) {
-      const name = document.createElement("div");
-      name.className = "scene-actor-name";
-      name.textContent = label;
-      wrapper.appendChild(name);
-    }
-
     let renderedAppearance = null;
     let renderedOutfitCategory = null;
 
