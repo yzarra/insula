@@ -4,6 +4,7 @@
 async function renderSceneBeat(container, beat, ctx) {
   const scene = await createDialogueScene(container, beat, ctx);
   const lines = Array.isArray(beat.lines) ? beat.lines : [];
+  const playerName = (await ctx.getProfile())?.name || "";
   const sceneActors = scene.actors;
   const speaker = scene.speaker;
   const text = scene.text;
@@ -25,7 +26,7 @@ async function renderSceneBeat(container, beat, ctx) {
       sceneActors.get(String(actorId).toLowerCase())?.setExpression(expression);
     });
 
-    speaker.textContent = line.speaker || "";
+    speaker.textContent = resolveDialogueSpeakerName(line.speaker, playerName);
     text.textContent = line.text || "";
   }
 

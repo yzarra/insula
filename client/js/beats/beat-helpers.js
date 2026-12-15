@@ -25,6 +25,13 @@ function resolveReactionGroups(reaction, state) {
   return groups;
 }
 
+// Use the saved player name for MC labels while preserving actor IDs for lookups.
+function resolveDialogueSpeakerName(speaker, playerName, fallback = "") {
+  const definition = CharacterDefinitions.get(speaker);
+  if (definition?.id === "mc") return playerName || fallback || definition.name;
+  return fallback || speaker || definition?.name || "";
+}
+
 // Play click-through groups for the text element
 function playClickThroughGroups(textEl, clickTarget, groups, onComplete, onGroupChange) {
   let groupIndex = 0;
@@ -145,7 +152,7 @@ async function createDialogueScene(container, presentation, ctx) {
 }
 
 // Normalize and play text or object dialogue lines in a scene
-function playSceneDialogueGroups(scene, groups, onComplete) {
+function playSceneDialogueGroups(scene, groups, onComplete, playerName = "") {
   let groupIndex = 0;
   let lineIndex = 0;
 
@@ -182,7 +189,7 @@ function playSceneDialogueGroups(scene, groups, onComplete) {
       outfits = line.outfits || null;
     }
 
-    scene.speaker.textContent = speaker;
+    scene.speaker.textContent = resolveDialogueSpeakerName(speaker, playerName);
     scene.text.textContent = text;
 
     if (speaker) {

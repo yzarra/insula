@@ -31,7 +31,7 @@ async function renderTypeBranchBeat(container, beat, ctx) {
 
   if (Array.isArray(beat.actors) && beat.actors.length) {
     const scene = await createDialogueScene(container, beat, ctx);
-    playSceneDialogueGroups(scene, groups, complete);
+    playSceneDialogueGroups(scene, groups, complete, profile?.name);
   } else {
     applyBackground(beat.background);
     container.innerHTML = `

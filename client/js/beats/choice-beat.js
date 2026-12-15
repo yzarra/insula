@@ -78,7 +78,7 @@ async function renderChoiceBeat(container, beat, ctx) {
     if (scene) {
       scene.speaker.textContent = "";
       scene.text.textContent = "";
-      playSceneDialogueGroups(scene, groups, proceed);
+      playSceneDialogueGroups(scene, groups, proceed, profile?.name);
     } else {
       textEl.innerHTML = "";
       const plainGroups = groups.map(group => group.map(line =>
