@@ -103,21 +103,24 @@
 }
 
 #portrait-wrap.illustrated .speaker-character {
-  position: absolute;
+  position: fixed;
   left: 50%;
+  top: 0;
   bottom: 0;
-  width: min(48vw, 620px);
-  height: min(88vh, 1040px);
+  width: 100vw;
+  height: auto;
   transform: translateX(-50%);
+  overflow: hidden;
 }
 
 #portrait-wrap.illustrated .speaker-character .scene-character {
   position: relative;
-  top: auto;
+  top: 0;
   left: auto;
-  width: 100%;
+  width: min(69.5vh, 850px);
   height: 100%;
-  transform: none;
+  transform: translateY(var(--portrait-offset, 0)) scale(var(--portrait-scale, 1));
+  transform-origin: top center;
 }
 
 #portrait-wrap.illustrated .scene-actor-name {

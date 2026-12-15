@@ -1,24 +1,7 @@
 {
   "id": "choice_02",
   "background": "images/backgrounds/thePond.jpg",
-  "actors": [
-    {
-      "id": "MC",
-      "characterId": "mc",
-      "name": "MC",
-      "side": "left",
-      "expression": "neutral",
-      "outfitCategory": "swimwear"
-    },
-    {
-      "id": "Claire",
-      "characterId": "claire",
-      "name": "Claire",
-      "side": "right",
-      "expression": "happy",
-      "outfitCategory": "swimwear"
-    }
-  ],
+  "actors": ["mc", "claire"],
   "options": [
     {
       "label": "[Me too!]",

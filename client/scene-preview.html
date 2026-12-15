@@ -6,11 +6,29 @@
   <title>Insula — Scene Preview</title>
   <link rel="stylesheet" href="css/episode.css" />
   <link rel="stylesheet" href="css/customizer.css" />
-  <link rel="stylesheet" href="css/scene.css?v=11" />
+  <link rel="stylesheet" href="css/scene.css?v=19" />
+  <link rel="stylesheet" href="css/cast.css?v=3" />
+  <link rel="stylesheet" href="css/scene-preview.css?v=1" />
 </head>
 <body>
   <div id="episode-container"></div>
   <a class="scene-preview-link" href="expression-test.html">Character setup</a>
+  <details class="framing-controls">
+    <summary id="framing-summary">Framing preview: MC, Regular</summary>
+    <div class="framing-controls-panel">
+      <div class="framing-control-group" role="group" aria-label="Character">
+        <button type="button" data-character="mc" aria-pressed="true">MC</button>
+        <button type="button" data-character="claire" aria-pressed="false">Claire</button>
+        <button type="button" data-character="sasha" aria-pressed="false">Sasha</button>
+        <button type="button" data-character="faith" aria-pressed="false">Faith</button>
+        <button type="button" data-character="kaleigh" aria-pressed="false">Kaleigh</button>
+      </div>
+      <div class="framing-control-group" role="group" aria-label="Framing">
+        <button type="button" data-mode="regular" aria-pressed="true">Regular</button>
+        <button type="button" data-mode="confessional" aria-pressed="false">Confessional</button>
+      </div>
+    </div>
+  </details>
 
   <script src="js/customizer-assets.js?v=3"></script>
   <script src="js/character-definitions.js"></script>
@@ -36,34 +54,81 @@
     };
   </script>
   <script src="js/beats/scene-beat.js?v=3"></script>
+  <script src="js/beats/dialogue-beat.js?v=1"></script>
   <script>
-    renderSceneBeat(document.getElementById("episode-container"), {
-      type: "scene",
-      background: "background.pond",
-      actors: [
-        { id: "MC", type: "mc", side: "left", expression: "neutral" },
-        {
-          id: "Claire",
-          name: "Claire",
-          image: "character.claire",
-          side: "right"
-        }
-      ],
-      lines: [
-        { speaker: "MC", text: "Hi!", expression: "happy" },
-        { speaker: "Claire", text: "Hey, nice to meet you!" },
-        { speaker: "MC", text: "Wait, what?", expression: "shocked" },
-        { speaker: "MC", text: "That doesn't sound right.", expression: "annoyed" }
-      ]
-    }, {
+    const previewContext = {
       async loadCharacter() {
         return (await apiGet()).character;
       },
-      advance() {
-        const text = document.getElementById("scene-text");
-        text.textContent = "Scene preview complete. Reload to replay.";
+      advance() {}
+    };
+    let selectedCharacter = "mc";
+    let selectedMode = "regular";
+    let previewRendering = false;
+
+    async function renderFramingPreview() {
+      if (previewRendering) return;
+      previewRendering = true;
+      const controls = document.querySelectorAll(".framing-controls button");
+      controls.forEach(button => { button.disabled = true; });
+      const definition = CharacterDefinitions.get(selectedCharacter);
+      const actorId = selectedCharacter === "mc" ? "MC" : definition.id;
+      const container = document.getElementById("episode-container");
+      document.getElementById("framing-summary").textContent =
+        `Framing preview: ${definition.name}, ${selectedMode === "regular" ? "Regular" : "Confessional"}`;
+
+      try {
+        if (selectedMode === "regular") {
+          await renderSceneBeat(container, {
+            type: "scene",
+            background: "background.pond",
+            actors: [{
+              id: actorId,
+              characterId: definition.id,
+              name: definition.name,
+              side: "center",
+              expression: "neutral",
+              outfitCategory: definition.defaultOutfit || "swimwear"
+            }],
+            lines: [{ speaker: actorId, text: "Regular scene framing", expression: "neutral" }]
+          }, previewContext);
+          return;
+        }
+
+        await renderDialogueBeat(container, {
+          name: definition.name,
+          characterId: definition.id,
+          portraitSize: "large",
+          background: "background.pond",
+          expression: "neutral",
+          outfitCategory: definition.defaultOutfit || "swimwear",
+          lines: [["Confessional framing"]]
+        }, previewContext);
+      } finally {
+        previewRendering = false;
+        controls.forEach(button => { button.disabled = false; });
       }
+    }
+
+    document.querySelectorAll("[data-character]").forEach(button => {
+      button.addEventListener("click", () => {
+        selectedCharacter = button.dataset.character;
+        document.querySelectorAll("[data-character]").forEach(option => {
+          option.setAttribute("aria-pressed", String(option === button));
+        });
+        renderFramingPreview();
+      });
     });
+    document.querySelectorAll("[data-mode]").forEach(button => {
+      button.addEventListener("click", () => {
+        selectedMode = button.dataset.mode;
+        document.querySelectorAll("[data-mode]").forEach(option => {
+          option.setAttribute("aria-pressed", String(option === button));
+        });
+        renderFramingPreview();
+      });
+    });
+    renderFramingPreview();
   </script>
 </body>
 </html>

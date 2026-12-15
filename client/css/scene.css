@@ -32,30 +32,24 @@
 .scene-actor-left { left: 3vw; }
 .scene-actor-center { left: 50%; transform: translateX(-50%); }
 .scene-actor-right { right: 3vw; }
+.scene-actor-auto { left: var(--actor-position); transform: translateX(-50%); }
 
 .scene-actor-layered .scene-character {
   position: relative;
-  top: 10vh;
+  top: 0;
   left: auto;
-  transform: scale(2);
+  flex: none;
+  transform: translateY(var(--scene-offset, 0)) scale(var(--scene-scale, 1));
   transform-origin: top center;
-  width: 70vw;
-  height: 120vh;
+  width: 69.5vh;
+  height: 100vh;
   max-width: none;
 }
-
 .scene-actor-layered {
   top: 0;
   bottom: auto;
   height: 100%;
   align-items: flex-start;
-}
-
-@media (min-width: 701px) {
-  .scene-actor-layered .scene-character {
-    top: calc(100vh - min(44.6vw, 624px) + 12vh);
-    transform: scale(1.18);
-  }
 }
 
 .scene-portrait {
@@ -113,10 +107,6 @@
 
   .scene-actor-layered {
     height: 100%;
-  }
-
-  .scene-actor-layered .scene-character {
-    top: calc(100vh - 108.4vw + 8vh);
   }
 
   .scene-actor-left { left: -8vw; }

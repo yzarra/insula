@@ -79,14 +79,29 @@ async function createDialogueScene(container, presentation, ctx) {
     </div>
   `;
 
+  // Create and render each actor in the scene stage
   const stage = container.querySelector(".scene-stage");
   const actors = new Map();
-  for (const actor of Array.isArray(presentation.actors) ? presentation.actors : []) {
-    const renderedActor = CharacterRenderer.createActor(actor);
+  const actorList = Array.isArray(presentation.actors) ? presentation.actors : [];
+  const createdActors = [];
+  actorList.forEach((actor, index) => {
+    const renderedActor = CharacterRenderer.createActor(actor, index, actorList.length);
+    renderedActor.element.dataset.actorIndex = String(index);
     stage.appendChild(renderedActor.element);
+    createdActors.push(renderedActor);
+
+    if (renderedActor.id) {
+      actors.set(String(renderedActor.id).toLowerCase(), renderedActor);
+      actors.set(renderedActor.id, renderedActor);
+    }
+    if (renderedActor.characterId) {
+      actors.set(String(renderedActor.characterId).toLowerCase(), renderedActor);
+      actors.set(renderedActor.characterId, renderedActor);
+    }
+  });
+  stage.dataset.actorCount = String(actorList.length);
+  for (const renderedActor of createdActors) {
     await renderedActor.render(ctx);
-    actors.set(actor.id, renderedActor);
-    if (actor.characterId) actors.set(actor.characterId, renderedActor);
   }
 
   return {
@@ -140,19 +155,19 @@ function playSceneDialogueGroups(scene, groups, onComplete) {
     scene.text.textContent = text;
 
     if (speaker) {
-      const actor = scene.actors.get(speaker);
+      const actor = scene.actors.get(speaker) || scene.actors.get(String(speaker).toLowerCase());
       if (expression) actor?.setExpression(expression);
       if (outfitCategory) actor?.setOutfit(outfitCategory);
     }
 
     if (expressions) {
       Object.entries(expressions).forEach(([actorId, actorExpression]) => {
-        scene.actors.get(actorId)?.setExpression(actorExpression);
+        (scene.actors.get(actorId) || scene.actors.get(String(actorId).toLowerCase()))?.setExpression(actorExpression);
       });
     }
     if (outfits) {
       Object.entries(outfits).forEach(([actorId, actorOutfit]) => {
-        scene.actors.get(actorId)?.setOutfit(actorOutfit);
+        (scene.actors.get(actorId) || scene.actors.get(String(actorId).toLowerCase()))?.setOutfit(actorOutfit);
       });
     }
   };

@@ -21,12 +21,12 @@ async function renderSceneBeat(container, beat, ctx) {
   // Resolve each actor's presentation and expression support from its definition.
   const stage = container.querySelector(".scene-stage");
   const sceneActors = new Map();
-  for (const actor of actors) {
-    const renderedActor = CharacterRenderer.createActor(actor);
+  for (const [index, actor] of actors.entries()) {
+    const renderedActor = CharacterRenderer.createActor(actor, index, actors.length);
     stage.appendChild(renderedActor.element);
     await renderedActor.render(ctx);
-    sceneActors.set(actor.id, renderedActor);
-    if (actor.characterId) sceneActors.set(actor.characterId, renderedActor);
+    if (renderedActor.id) sceneActors.set(String(renderedActor.id).toLowerCase(), renderedActor);
+    if (renderedActor.characterId) sceneActors.set(String(renderedActor.characterId).toLowerCase(), renderedActor);
   }
 
   // Set up the dialogue box to show lines and advance through them on click or key press
@@ -47,7 +47,7 @@ async function renderSceneBeat(container, beat, ctx) {
     const expressions = { ...(line.expressions || {}) };
     if (line.speaker && line.expression) expressions[line.speaker] = line.expression;
     Object.entries(expressions).forEach(([actorId, expression]) => {
-      sceneActors.get(actorId)?.setExpression(expression);
+      sceneActors.get(String(actorId).toLowerCase())?.setExpression(expression);
     });
 
     speaker.textContent = line.speaker || "";

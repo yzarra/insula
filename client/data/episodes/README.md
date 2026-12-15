@@ -3,12 +3,15 @@
 Episodes are authored as JavaScript data with `dialogue()`, `narrator()`, `speaker()`, `scene()`, `choose()`, and `beat()` helpers. Each episode must register its ordered beat list with `EpisodeAuthoring.register()`. Helpers return plain beat objects consumed by the runtime. Keep episode files declarative and do not add runtime logic to them.
 
 ```js
+const mc = "mc";
+const claire = "claire";
+
 EpisodeAuthoring.register("s1e1", [
   dialogue("1", [["Welcome to Insula."]]),
   narrator("2", [["The day begins."]], { background: "images/backgrounds/thePond.jpg" }),
   scene("3", {
     background: "images/backgrounds/thePond.jpg",
-    actors: [{ id: "MC", type: "mc", side: "left", expression: "neutral" }],
+    actors: [mc, claire],
     lines: [{ speaker: "MC", text: "Here we go.", expression: "happy" }]
   }),
   choose("4", "choice_01"),
@@ -26,32 +29,20 @@ Episodes are validated when loaded. The validator checks unique numeric-string b
 
 ## Expression Scene
 
-Use a `scene` beat when characters appear together and expressions change during the conversation. The MC uses the appearance saved for the active game save. Other actors currently use static portrait images.
+Use an `actors` array on a `speaker` or `scene` beat to show characters together. Define a character ID once per episode, then list the characters present in each beat:
 
-```json
-{
-  "id": "1",
-  "type": "scene",
-  "background": "images/backgrounds/thePond.jpg",
-  "actors": [
-    { "id": "MC", "type": "mc", "side": "left", "expression": "neutral" },
-    {
-      "id": "Claire",
-      "name": "Claire",
-      "image": "images/characters/girlSketches/Claire.jpg",
-      "side": "right"
-    }
-  ],
-  "lines": [
-    { "speaker": "MC", "text": "Hi!", "expression": "happy" },
-    { "speaker": "Claire", "text": "Hey, nice to meet you!" },
-    { "speaker": "MC", "text": "Wait, what?", "expression": "shocked" },
-    { "speaker": "MC", "text": "That doesn't sound right.", "expression": "annoyed" }
-  ]
-}
+```js
+speaker("6", [["Hi!"]], {
+  name: "Claire",
+  background: "images/backgrounds/thePond.jpg",
+  actors: [mc, claire],
+  expression: "happy"
+});
 ```
 
-Each click advances one line. An expression stays active until another line changes it. Put `expression` on an MC line for the concise form, or use `expressions` when a line should update more than one actor:
+The MC uses the appearance saved for the active game save. Claire, Sasha, Faith, and Kaleigh use their layered artwork and supported expressions; the boys currently use portraits. Actors are positioned in the order listed. Actor objects can still specify `side`, `expression`, or `outfitCategory` when needed.
+
+For `scene` beats, each click advances one line. An expression stays active until another line changes it. Put `expression` on a line to change its speaker, or use `expressions` when a line should update more than one actor:
 
 ```json
 { "speaker": "MC", "text": "Oh no.", "expressions": { "MC": "sad" } }
@@ -59,8 +50,6 @@ Each click advances one line. An expression stays active until another line chan
 
 Supported MC expressions are `neutral`, `happy`, `sad`, `angry`, `shocked`, `annoyed`, and `embarrassed`. `side` can be `left`, `center`, or `right`. Existing `dialogue`, `narrator`, and `speaker` beats remain supported and do not need to be converted.
 
-The `scene` beat currently applies expression changes to MC; non-MC portrait actors are displayed as static images until expression artwork and a character appearance model are available for them.
-
 The MC's appearance and outfit options are stored using stable IDs from the asset catalog. Numeric appearance values are not supported.
 
-Choice and branch JSON files may also define `actors` to render a scene behind their dialogue. Actors use the same `characterId`, `side`, `expression`, and `outfitCategory` fields as scene beats. Reaction and branch dialogue groups may contain strings or objects such as `{ "speaker": "Claire", "text": "Hi!", "expression": "happy", "outfitCategory": "swimwear" }`. Use `expressions` or `outfits` objects to update multiple actors on one line.
+Choice and branch JSON files may also define `actors` to render a scene behind their dialogue. JSON uses character ID strings, for example `"actors": ["mc", "claire"]`. Reaction and branch dialogue groups may contain strings or objects such as `{ "speaker": "Claire", "text": "Hi!", "expression": "happy", "outfitCategory": "swimwear" }`. Use `expressions` or `outfits` objects to update multiple actors on one line.

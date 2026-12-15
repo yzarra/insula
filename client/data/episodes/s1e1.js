@@ -1,3 +1,13 @@
+// Episode beat definitions
+
+{
+// Character constants for easier reference, less typo 
+const mc = "mc";
+const claire = "claire";
+const sasha = "sasha";
+const faith = "faith";
+const kaleigh = "kaleigh";
+
 EpisodeAuthoring.register("s1e1", [
   dialogue("1",
     [
@@ -47,10 +57,10 @@ EpisodeAuthoring.register("s1e1", [
     ],
     {
       "name": "Claire",
-      "image": "images/characters/girlSketches/Claire.jpg",
       "background": "images/backgrounds/thePond.jpg",
       "expression": "happy",
-      "outfitCategory": "swimwear"
+      "outfitCategory": "swimwear",
+      "actors": [mc, claire]
     }
   ),
   speaker("7",
@@ -73,7 +83,6 @@ EpisodeAuthoring.register("s1e1", [
     ],
     {
       "name": "Claire",
-      "image": "images/characters/girlSketches/Claire.jpg",
       "background": "images/backgrounds/echoChamber.jpg",
       "portraitSize": "large",
       "expressions": ["happy", "shocked", "flirty", "happy", "flirty"],
@@ -90,10 +99,10 @@ EpisodeAuthoring.register("s1e1", [
     ],
     {
       "name": "Claire",
-      "image": "images/characters/girlSketches/Claire.jpg",
       "background": "images/backgrounds/thePond.jpg",
       "expression": "happy",
-      "outfitCategory": "swimwear"
+      "outfitCategory": "swimwear",
+      "actors": [mc, claire]
     }
   ),
   choose("10", "choice_02"
@@ -106,10 +115,10 @@ EpisodeAuthoring.register("s1e1", [
     ],
     {
       "name": "Claire",
-      "image": "images/characters/girlSketches/Claire.jpg",
       "background": "images/backgrounds/thePond.jpg",
       "expression": "shocked",
-      "outfitCategory": "swimwear"
+      "outfitCategory": "swimwear",
+      "actors": [mc, claire]
     }
   ),
   speaker("12",
@@ -136,7 +145,6 @@ EpisodeAuthoring.register("s1e1", [
     ],
     {
       "name": "Sasha",
-      "image": "images/characters/girlSketches/Sasha.jpg",
       "background": "images/backgrounds/echoChamber.jpg",
       "portraitSize": "large",
       "expression": ["neutral", "deadpan", "deadpan", "flirty", "flirty", "neutral"],
@@ -151,10 +159,10 @@ EpisodeAuthoring.register("s1e1", [
     ],
     {
       "name": "Sasha",
-      "image": "images/characters/girlSketches/Sasha.jpg",
       "background": "images/backgrounds/thePond.jpg",
       "expression": "flirty",
-      "outfitCategory": "swimwear"
+      "outfitCategory": "swimwear",
+      "actors": [mc, claire, sasha]
     }
   ),
   speaker("14",
@@ -165,10 +173,10 @@ EpisodeAuthoring.register("s1e1", [
     ],
     {
       "name": "Claire",
-      "image": "images/characters/girlSketches/Claire.jpg",
       "background": "images/backgrounds/thePond.jpg",
       "expression": "flirty",
-      "outfitCategory": "swimwear"
+      "outfitCategory": "swimwear",
+      "actors": [mc, claire, sasha]
     }
   ),
   speaker("15",
@@ -179,10 +187,10 @@ EpisodeAuthoring.register("s1e1", [
     ],
     {
       "name": "Sasha",
-      "image": "images/characters/girlSketches/Sasha.jpg",
       "background": "images/backgrounds/thePond.jpg",
       "expression": "annoyed",
-      "outfitCategory": "swimwear"
+      "outfitCategory": "swimwear",
+      "actors": [mc, claire, sasha]
     }
   ),
   speaker("16",
@@ -193,10 +201,10 @@ EpisodeAuthoring.register("s1e1", [
     ],
     {
       "name": "Claire",
-      "image": "images/characters/girlSketches/Claire.jpg",
       "background": "images/backgrounds/thePond.jpg",
       "expression": "shocked",
-      "outfitCategory": "swimwear"
+      "outfitCategory": "swimwear",
+      "actors": [mc, claire, sasha]
     }
   ),
   choose("17", "choice_03"
@@ -209,10 +217,10 @@ EpisodeAuthoring.register("s1e1", [
     ],
     {
       "name": "Sasha",
-      "image": "images/characters/girlSketches/Sasha.jpg",
       "background": "images/backgrounds/thePond.jpg",
       "expression": "flirty",
-      "outfitCategory": "swimwear"
+      "outfitCategory": "swimwear",
+      "actors": [mc, claire, sasha]
     }
   ),
   speaker("19",
@@ -223,10 +231,10 @@ EpisodeAuthoring.register("s1e1", [
     ],
     {
       "name": "Claire",
-      "image": "images/characters/girlSketches/Claire.jpg",
       "background": "images/backgrounds/thePond.jpg",
       "expression": "flirty",
-      "outfitCategory": "swimwear"
+      "outfitCategory": "swimwear",
+      "actors": [mc, claire, sasha]
     }
   ),
   speaker("20",
@@ -237,10 +245,10 @@ EpisodeAuthoring.register("s1e1", [
     ],
     {
       "name": "Sasha",
-      "image": "images/characters/girlSketches/Sasha.jpg",
       "background": "images/backgrounds/thePond.jpg",
       "expression": "deadpan",
-      "outfitCategory": "swimwear"
+      "outfitCategory": "swimwear",
+      "actors": [mc, claire, sasha]
     }
   ),
   branch("21", "branch_01"),
@@ -262,10 +270,10 @@ EpisodeAuthoring.register("s1e1", [
     ],
     {
       "name": "Faith",
-      "image": "images/characters/girlSketches/Faith.jpg",
       "background": "images/backgrounds/thePond.jpg", 
       "expression": "happy",
-      "outfitCategory": "swimwear"
+      "outfitCategory": "swimwear",
+      "actors": [mc, claire, sasha, faith]
     }
   ),
   speaker("24",
@@ -288,7 +296,6 @@ EpisodeAuthoring.register("s1e1", [
     ],
     {
       "name": "Faith",
-      "image": "images/characters/girlSketches/Faith.jpg",
       "background": "images/backgrounds/echoChamber.jpg",
       "portraitSize": "large",
       "expression": ["flirty", "neutral", "flirty", "happy"],
@@ -331,7 +338,6 @@ EpisodeAuthoring.register("s1e1", [
     ],
     {
       "name": "Kaleigh",
-      "image": "images/characters/girlSketches/Kaleigh.jpg",
       "background": "images/backgrounds/echoChamber.jpg",
       "portraitSize": "large",
       "expression": ["happy", "neutral", "happy", "happy", "happy", "neutral"],
@@ -486,3 +492,4 @@ EpisodeAuthoring.register("s1e1", [
   ),
   beat("34", "score-recap")
 ]);
+}

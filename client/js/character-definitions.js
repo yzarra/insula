@@ -11,7 +11,7 @@ const CharacterDefinitions = (() => {
     embarrassed: { brows: "Sad", eyes: "Happy", nose: "Neutral", mouth: "Happy" }
   };
 
-  const illustratedGirl = (id, name, expressions, outfitCategories, accessories = {}) => ({
+  const illustratedGirl = (id, name, expressions, outfitCategories, accessories = {}, sceneCrop = {}) => ({
     id,
     name,
     renderer: "illustrated",
@@ -23,6 +23,7 @@ const CharacterDefinitions = (() => {
       ...accessories
     },
     expressions: Object.fromEntries(expressions.map(expression => [expression, expression])),
+    sceneCrop,
     defaultExpression: "neutral",
     defaultOutfit: "swimwear",
     outfitCategories
@@ -39,14 +40,15 @@ const CharacterDefinitions = (() => {
       appearance: { source: "save", catalogId: "mc", outfitCategory: "Swimwear" },
       assets: { root: "images/characters/mc/" },
       expressions: mcExpressions,
+      sceneCrop: { outline: { y: 1829 } },
       defaultExpression: "neutral"
     },
 
     // Other characters
-    claire: illustratedGirl("claire", "Claire", ["angry", "annoyed", "flirty", "happy", "neutral", "sad", "shocked"], ["everyday", "formal", "sleepwear", "swimwear"], { necklace: "necklace.png" }),
-    sasha: illustratedGirl("sasha", "Sasha", ["angry", "annoyed", "deadpan", "flirty", "happy", "neutral", "sad", "shocked"], ["everyday", "formal", "sleepwear", "swimwear"], { necklace: "necklace.png", tattoo: "tat.png" }),
-    faith: illustratedGirl("faith", "Faith", ["angry", "flirty", "happy", "neutral", "sad", "shocked"], ["swimwear"], { necklace: "necklace.png" }),
-    kaleigh: illustratedGirl("kaleigh", "Kaleigh", ["angry", "happy", "neutral", "sad", "shocked"], ["swimwear"]),
+    claire: illustratedGirl("claire", "Claire", ["angry", "annoyed", "flirty", "happy", "neutral", "sad", "shocked"], ["everyday", "formal", "sleepwear", "swimwear"], { necklace: "necklace.png" }, { outline: { y: 1642 } }),
+    sasha: illustratedGirl("sasha", "Sasha", ["angry", "annoyed", "deadpan", "flirty", "happy", "neutral", "sad", "shocked"], ["everyday", "formal", "sleepwear", "swimwear"], { necklace: "necklace.png", tattoo: "tat.png" }, { outline: { y: 1575 } }),
+    faith: illustratedGirl("faith", "Faith", ["angry", "flirty", "happy", "neutral", "sad", "shocked"], ["swimwear"], { necklace: "necklace.png" }, { outline: { y: 1832 } }),
+    kaleigh: illustratedGirl("kaleigh", "Kaleigh", ["angry", "happy", "neutral", "sad", "shocked"], ["swimwear"], {}, { outline: { y: 1733 } }),
     theo: { id: "theo", name: "Théo", renderer: "portrait", layers: ["portrait"], expressions: [], portrait: "character.theo" },
     raf: { id: "raf", name: "Raf", renderer: "portrait", layers: ["portrait"], expressions: [], portrait: "character.raf" },
     eric: { id: "eric", name: "Eric", renderer: "portrait", layers: ["portrait"], expressions: [], portrait: "character.eric" },

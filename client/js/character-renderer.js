@@ -1,12 +1,61 @@
 // helper module for rendering characters in the scene
 const CharacterRenderer = (() => {
+  const illustratedSourceHeight = 2360;
+  const sceneScale = 1.4;
+  const portraitScale = 2.2;
+  const portraitBottom = 0.5;
+
+  // Normalize actor shorthand ("claire") or partial actor data into a full actor object
+  function normalizeActor(actor, index = 0) {
+    if (typeof actor === "string") {
+      const definition = CharacterDefinitions.get(actor);
+      return {
+        id: definition?.id || actor,
+        characterId: definition?.id || actor,
+        name: definition?.name || actor,
+        side: "auto",
+        expression: definition?.defaultExpression,
+        outfitCategory: definition?.defaultOutfit
+      };
+    }
+
+    if (!actor || typeof actor !== "object") return null;
+    const characterId = actor.characterId || actor.id;
+    const definition = CharacterDefinitions.get(characterId);
+    return {
+      ...actor,
+      id: actor.id || definition?.id || characterId,
+      characterId: definition?.id || characterId,
+      name: actor.name || definition?.name,
+      side: actor.side,
+      expression: actor.expression || definition?.defaultExpression,
+      outfitCategory: actor.outfitCategory || definition?.defaultOutfit
+    };
+  }
+
   // Creates a new actor element for the scene
-  function createActor(actor) {
+  function createActor(actor, index = 0, actorCount = 1) {
+    actor = normalizeActor(actor, index);
+    if (!actor) return {
+      element: document.createElement("div"),
+      async render() {},
+      setOutfit() {},
+      setExpression() {}
+    };
     const definition = CharacterDefinitions.get(actor.characterId || actor.id);
-    const side = ["left", "center", "right"].includes(actor.side) ? actor.side : "center";
+    const side = ["left", "center", "right", "auto"].includes(actor.side) ? actor.side : "center";
     const wrapper = document.createElement("div");
     wrapper.className = `scene-actor scene-actor-${side}`;
     wrapper.dataset.actor = actor.id;
+    if (side === "auto") wrapper.style.setProperty("--actor-position", `${(index + 0.5) * 100 / actorCount}%`);
+    if (definition?.sceneCrop) {
+      const { outline } = definition.sceneCrop;
+      const bottom = outline.y / illustratedSourceHeight;
+      wrapper.style.setProperty("--scene-scale", sceneScale);
+      wrapper.style.setProperty("--scene-offset", `${(1 - sceneScale * bottom) * 100}%`);
+      wrapper.style.setProperty("--portrait-scale", portraitScale);
+      wrapper.style.setProperty("--portrait-offset", `${(1 - portraitScale * portraitBottom) * 100}%`);
+    }
 
     // Create the character element based on the definition's renderer type
     let expressionController = null;
@@ -47,6 +96,8 @@ const CharacterRenderer = (() => {
 
     // Return the actor element and methods to render and set expressions
     return {
+      id: actor.id,
+      characterId: actor.characterId,
       element: wrapper,
       async render(ctx) {
         if (definition?.renderer === "illustrated") {

@@ -1,32 +1,7 @@
 {
   "id": "branch_01",
   "background": "images/backgrounds/thePond.jpg",
-  "actors": [
-    {
-      "id": "MC",
-      "characterId": "mc",
-      "name": "MC",
-      "side": "left",
-      "expression": "neutral",
-      "outfitCategory": "swimwear"
-    },
-    {
-      "id": "Claire",
-      "characterId": "claire",
-      "name": "Claire",
-      "side": "center",
-      "expression": "happy",
-      "outfitCategory": "swimwear"
-    },
-    {
-      "id": "Sasha",
-      "characterId": "sasha",
-      "name": "Sasha",
-      "side": "right",
-      "expression": "neutral",
-      "outfitCategory": "swimwear"
-    }
-  ],
+  "actors": ["mc", "claire", "sasha"],
   "intro": [
     [
       { "speaker": "MC", "text": "If one of them's {type_pref} then I call dibs!", "expression": "happy" }

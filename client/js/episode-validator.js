@@ -161,6 +161,9 @@ const EpisodeValidator = (() => {
     if (value.type === "scene" && Array.isArray(value.actors)) {
       validateScene(value, location, errors, assetChecks);
     } else {
+      if (Array.isArray(value.actors)) {
+        validateScene({ actors: value.actors, lines: [] }, location, errors, assetChecks);
+      }
       EXPRESSION_FIELDS.forEach(field => {
         if (Object.prototype.hasOwnProperty.call(value, field)) {
           validateExpression(value[field], value.characterId || value.name || value.speaker || value.id, location, errors);
@@ -190,18 +193,20 @@ const EpisodeValidator = (() => {
     scene.actors.forEach((actor, index) => {
       const actorLocation = `${location} actor ${index + 1}`;
       // Validate that the actor is an object with a valid ID
-      if (!actor || typeof actor !== "object" || typeof actor.id !== "string" || !actor.id) {
+      const actorId = typeof actor === "string" ? actor : actor?.id;
+      if (typeof actorId !== "string" || !actorId) {
         errors.push(`${actorLocation} must have an ID.`);
         return;
       }
       // Check for duplicate actor IDs
-      if (actorIds.has(actor.id)) errors.push(`${location} has duplicate actor ID "${actor.id}".`);
-      actorIds.add(actor.id);
+      const normalizedId = actorId.toLowerCase();
+      if (actorIds.has(normalizedId)) errors.push(`${location} has duplicate actor ID "${actorId}".`);
+      actorIds.add(normalizedId);
       // Validate the actor's characterId, expressions, and assets, ensuring that character IDs are known and expressions are supported
-      const characterId = actor.characterId || actor.id;
+      const characterId = actor.characterId || actorId;
       const definition = validateCharacterId(characterId, `${actorLocation} ID "${characterId}"`, errors);
-      actorsById.set(actor.id, definition);
-      if (actor.characterId) actorsById.set(actor.characterId, definition);
+      actorsById.set(normalizedId, definition);
+      if (actor.characterId) actorsById.set(actor.characterId.toLowerCase(), definition);
       if (actor.expression) validateExpression(actor.expression, characterId, actorLocation, errors);
       validateAssets(actor, actorLocation, errors, assetChecks);
     });
@@ -215,7 +220,7 @@ const EpisodeValidator = (() => {
     scene.lines.forEach((line, index) => {
       if (!line || typeof line !== "object") return;
       const lineLocation = `${location} line ${index + 1}`;
-      if (line.speaker && !actorsById.has(line.speaker)) {
+      if (line.speaker && !actorsById.has(String(line.speaker).toLowerCase())) {
         errors.push(`${lineLocation} references unknown actor "${line.speaker}".`);
       }
       if (line.expression) { // validate the line's expression if it exists
@@ -223,7 +228,7 @@ const EpisodeValidator = (() => {
       }
       if (line.expressions && typeof line.expressions === "object") {
         Object.entries(line.expressions).forEach(([actorId, expression]) => {
-          if (!actorsById.has(actorId)) errors.push(`${lineLocation} references unknown actor "${actorId}".`);
+          if (!actorsById.has(actorId.toLowerCase())) errors.push(`${lineLocation} references unknown actor "${actorId}".`);
           validateExpression(expression, actorId, lineLocation, errors);
         });
       }
