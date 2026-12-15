@@ -4,7 +4,7 @@
   "actors": ["mc", "claire"],
   "options": [
     {
-      "label": "[Go in for a hug]",
+      "label": "Go in for a hug",
       "reaction": [
         [{ "speaker": "MC", "text": "Hiiii! I'm {name}, nice to meet you too! Can I hug you!", "expression": "happy" }],
         [{ "speaker": "Claire", "text": "Um yeah of course! *hug*", "expression": "flirty" }]
@@ -13,14 +13,14 @@
       "state": { "clairehugged": true }
     },
     {
-      "label": "[What's up?]",
+      "label": "What's up?",
       "reaction": [
         [{ "speaker": "MC", "text": "What's up, I'm {name}.", "expression": "happy" }],
         [{ "speaker": "Claire", "text": "Hi, {name}!", "expression": "happy" }]
       ]
     },
     {
-      "label": "[Tell her to chill]",
+      "label": "Tell her to chill",
       "reaction": [
         [{ "speaker": "MC", "text": "Jesus, chill out. You don't even know me, you don't have to pretend to be so excited to see me..", "expression": "annoyed" }],
         [{ "speaker": "Claire", "text": "Oh! Sorry uhhh. Well…", "expression": "shocked" }]

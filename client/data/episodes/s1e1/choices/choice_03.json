@@ -4,7 +4,7 @@
   "actors": ["mc", "claire", "sasha"],
   "options": [
     {
-      "label": "[Hiiiii!]",
+      "label": "Hiiiii!",
       "reaction": [
         [{ "speaker": "MC", "text": "Hiiii I'm {name}, nice to meet you!", "expression": "happy" }],
         [{ "speaker": "Sasha", "text": "Oh- uh hey", "expression": "neutral" }]
@@ -12,7 +12,7 @@
       "compat": { "Sasha": -1, "Claire": 1 }
     },
     {
-      "label": "[Fist bump]",
+      "label": "Fist bump",
       "reaction": [
         [{ "speaker": "MC", "text": "Sup Sasha, I'm {name} *fist bump*", "expression": "happy" }],
         [{ "speaker": "Sasha", "text": "Suuuup. *fist bump* hell yea.", "expression": "happy" }]
@@ -20,7 +20,7 @@
       "compat": { "Sasha": 1, "Claire": -1 }
     },
     {
-      "label": "[Me neither]",
+      "label": "Me neither",
       "reaction": [
         [{ "speaker": "MC", "text": "Honestly, I would've dodged it too", "expression": "happy" }],
         {
