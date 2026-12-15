@@ -10,8 +10,35 @@ async function renderDialogueBeat(container, beat, ctx) {
   const sizeClass = beat.portraitSize === "large" ? "large" : "";
   let renderedCharacter = null;
 
-  // create beat's html
-  container.innerHTML = `
+  // If there is a scene cast, create and render the dialogue scene with actors and expressions
+  if (hasSceneCast) {
+    const scene = await createDialogueScene(container, beat, ctx);
+    scene.speaker.textContent = beat.name || definition?.name || "";
+    const speakerId = beat.characterId || definition?.id || beat.name;
+    playClickThroughGroups(
+      scene.text,
+      scene.box,
+      beat.lines,
+      () => ctx.advance(),
+      groupIndex => {
+        const expressions = beat.expressions ?? beat.expression;
+        const expression = Array.isArray(expressions) ? expressions[groupIndex] : expressions;
+        (scene.actors.get(speakerId) || scene.actors.get(String(speakerId).toLowerCase()))?.setExpression(expression);
+      }
+    );
+    return;
+  }
+
+  // If there is no scene cast, render the dialogue portrait and box for a single character
+  const portraitKey = JSON.stringify([beat.name, beat.characterId, beat.image, sizeClass]);
+  const previous = container.dialoguePortrait;
+  const reusePortrait = previous && previous.key === portraitKey && previous.root.parentElement === container;
+  if (reusePortrait) {
+    renderedCharacter = previous.character;
+    renderedCharacter?.setOutfit(beat.outfitCategory || definition?.defaultOutfit);
+    container.querySelector("#dialogue-text").replaceChildren();
+  } else {
+    container.innerHTML = `
     <div id="beat-content" class="${hasIllustratedCharacter ? "has-illustrated-character" : ""}">
       ${hasPortrait ? `
         <div id="portrait-wrap" class="${sizeClass}${hasIllustratedCharacter ? " illustrated" : ""}">
@@ -25,22 +52,24 @@ async function renderDialogueBeat(container, beat, ctx) {
         <span class="dialogue-continue">click to continue ▸</span>
       </div>
     </div>
-  `;
+    `;
 
-  // If the beat has a portrait and an illustrated character, render the character in the portrait area
-  if (hasIllustratedCharacter && !hasSceneCast) {
-    const portrait = container.querySelector("#portrait-wrap");
-    renderedCharacter = CharacterRenderer.createActor({
-      id: beat.characterId || definition.id,
-      characterId: definition.id,
-      name: beat.name,
-      side: "center",
-      expression: beat.expression,
-      outfitCategory: beat.outfitCategory || definition.defaultOutfit
-    });
-    renderedCharacter.element.classList.add("speaker-character");
-    portrait.appendChild(renderedCharacter.element);
-    await renderedCharacter.render(ctx);
+    // If the character has an illustrated portrait, create and render the character element within the portrait wrap
+    if (hasIllustratedCharacter && hasPortrait) {
+      const portrait = container.querySelector("#portrait-wrap");
+      renderedCharacter = CharacterRenderer.createActor({
+        id: beat.characterId || definition.id,
+        characterId: definition.id,
+        name: beat.name,
+        side: "center",
+        expression: beat.expression,
+        outfitCategory: beat.outfitCategory || definition.defaultOutfit
+      });
+      renderedCharacter.element.classList.add("speaker-character");
+      portrait.appendChild(renderedCharacter.element);
+      await renderedCharacter.render(ctx);
+    }
+    container.dialoguePortrait = { key: portraitKey, root: container.querySelector("#beat-content"), character: renderedCharacter };
   }
 
   // set one person's expression in a group scene
@@ -52,21 +81,6 @@ async function renderDialogueBeat(container, beat, ctx) {
 
   character?.setExpression(expression);
 };
-
-  // click through the dialogue lines, then advance to the next beat
-  if (hasSceneCast) {
-    const scene = await createDialogueScene(container, beat, ctx);
-    scene.speaker.textContent = beat.name || definition?.name || "";
-    const speakerId = beat.characterId || definition?.id || beat.name;
-    playClickThroughGroups(
-      scene.text,
-      scene.box,
-      beat.lines,
-      () => ctx.advance(),
-      groupIndex => setSpeakerExpression(scene.actors.get(speakerId) || scene.actors.get(String(speakerId).toLowerCase()), groupIndex)
-    );
-    return;
-  }
 
   const box = container.querySelector("#dialogue-box");
   const textEl = container.querySelector("#dialogue-text");

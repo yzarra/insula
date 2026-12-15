@@ -2,37 +2,12 @@
 
 // Render a scene beat with background, actors, and dialogue
 async function renderSceneBeat(container, beat, ctx) {
-  applyBackground(beat.background);
-
-  // Get the actors and lines from the beat, defaulting to empty arrays if not provided
-  const actors = Array.isArray(beat.actors) ? beat.actors : [];
+  const scene = await createDialogueScene(container, beat, ctx);
   const lines = Array.isArray(beat.lines) ? beat.lines : [];
-  container.innerHTML = `
-    <div class="scene">
-      <div class="scene-stage" aria-label="Scene characters"></div>
-      <div class="dialogue-box scene-dialogue-box" id="scene-dialogue-box" role="button" tabindex="0">
-        <div id="scene-speaker"></div>
-        <div id="scene-text"></div>
-        <span class="dialogue-continue">click to continue &#9656;</span>
-      </div>
-    </div>
-  `;
-
-  // Resolve each actor's presentation and expression support from its definition.
-  const stage = container.querySelector(".scene-stage");
-  const sceneActors = new Map();
-  for (const [index, actor] of actors.entries()) {
-    const renderedActor = CharacterRenderer.createActor(actor, index, actors.length);
-    stage.appendChild(renderedActor.element);
-    await renderedActor.render(ctx);
-    if (renderedActor.id) sceneActors.set(String(renderedActor.id).toLowerCase(), renderedActor);
-    if (renderedActor.characterId) sceneActors.set(String(renderedActor.characterId).toLowerCase(), renderedActor);
-  }
-
-  // Set up the dialogue box to show lines and advance through them on click or key press
-  const speaker = container.querySelector("#scene-speaker");
-  const text = container.querySelector("#scene-text");
-  const dialogueBox = container.querySelector("#scene-dialogue-box");
+  const sceneActors = scene.actors;
+  const speaker = scene.speaker;
+  const text = scene.text;
+  const dialogueBox = scene.box;
   let lineIndex = 0;
 
   // Show the current line in the dialogue box, updating the speaker and text, and setting expressions for actors
@@ -65,13 +40,13 @@ async function renderSceneBeat(container, beat, ctx) {
   }
 
   // Add event listeners to the dialogue box to advance lines on click or key press
-  dialogueBox.addEventListener("click", advanceLine);
-  dialogueBox.addEventListener("keydown", event => {
+  dialogueBox.onclick = advanceLine;
+  dialogueBox.onkeydown = event => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       advanceLine();
     }
-  });
+  };
 
   showLine();
 }

@@ -90,6 +90,17 @@ const CharacterRenderer = (() => {
       id: actor.id,
       characterId: actor.characterId,
       element: wrapper,
+      // Update the actor's position, render the actor, and manage expressions - prevents re-rendering unnecessary elements
+      updatePosition(nextActor, nextIndex, nextCount) {
+        const normalized = normalizeActor(nextActor, nextIndex);
+        const nextSide = ["left", "center", "right", "auto"].includes(normalized?.side) ? normalized.side : "center";
+        if (!wrapper.classList.contains(`scene-actor-${nextSide}`)) {
+          wrapper.classList.remove("scene-actor-left", "scene-actor-center", "scene-actor-right", "scene-actor-auto");
+          wrapper.classList.add(`scene-actor-${nextSide}`);
+        }
+        if (nextSide === "auto") wrapper.style.setProperty("--actor-position", `${(nextIndex + 0.5) * 100 / nextCount}%`);
+        else wrapper.style.removeProperty("--actor-position");
+      },
       async render(ctx) {
         if (definition?.renderer === "illustrated") {
           const character = wrapper.querySelector(".scene-character");
@@ -158,6 +169,7 @@ const CharacterRenderer = (() => {
           const category = definition.outfitCategories.includes(normalizedCategory)
             ? normalizedCategory
             : definition.outfitCategories[0];
+          if (category === renderedOutfitCategory) return;
           const outfit = wrapper.querySelector(`#layer-${definition.id}-outfit`);
           if (outfit) outfit.src = `${definition.assets.root}outfits/${category}.png`;
           renderedOutfitCategory = category;
@@ -169,6 +181,7 @@ const CharacterRenderer = (() => {
           const catalogCategory = categoryNames[normalizedCategory] || normalizedCategory;
           const options = outfitOptions(catalogCategory, definition.appearance.catalogId);
           const category = options.length ? catalogCategory : definition.appearance.outfitCategory;
+          if (category === renderedOutfitCategory) return;
           const categoryOptions = outfitOptions(category, definition.appearance.catalogId);
           const outfitId = categoryOptions[0]?.id;
           if (!outfitId) return;
@@ -187,5 +200,5 @@ const CharacterRenderer = (() => {
   }
 
   // Return the public API of the CharacterRenderer module
-  return { createActor };
+  return { createActor, normalizeActor };
 })();

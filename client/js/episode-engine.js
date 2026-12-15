@@ -109,7 +109,6 @@ const EpisodeEngine = (() => {
       return;
     }
     // Render the beat with the renderer function and a context object
-    container.innerHTML = "";
     renderFn(container, beat, makeCtx());
   }
 

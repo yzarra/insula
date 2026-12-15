@@ -9,10 +9,10 @@ const CharacterExpressions = (() => {
     function setLayerSource(layer, source) {
       if (!layer) return;
       if (!source) {
-        layer.removeAttribute("src");
+        if (layer.hasAttribute("src")) layer.removeAttribute("src");
         return;
       }
-      layer.src = source;
+      if (layer.getAttribute("src") !== source) layer.src = source;
     }
 
     function featurePath(feature, folder) {

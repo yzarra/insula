@@ -67,7 +67,10 @@ function playClickThroughGroups(textEl, clickTarget, groups, onComplete, onGroup
 // Create a scene presentation for dialogue embedded in choices or branches
 async function createDialogueScene(container, presentation, ctx) {
   applyBackground(presentation.background);
-  container.innerHTML = `
+  const actorList = Array.isArray(presentation.actors) ? presentation.actors : [];
+  const previous = container.dialogueScene;
+  if (!previous || previous.root.parentElement !== container) {
+    container.innerHTML = `
     <div class="scene">
       <div class="scene-stage" aria-label="Scene characters"></div>
       <div class="dialogue-box scene-dialogue-box" id="scene-dialogue-box" role="button" tabindex="0">
@@ -78,17 +81,49 @@ async function createDialogueScene(container, presentation, ctx) {
       </div>
     </div>
   `;
+  
+  // Initialize the dialogue scene cache with the root element and empty entries
+  container.dialogueScene = {
+      root: container.querySelector(".scene"),
+      entries: [],
+      scene: {
+        box: container.querySelector("#scene-dialogue-box"),
+        speaker: container.querySelector("#scene-speaker"),
+        text: container.querySelector("#scene-text"),
+        extra: container.querySelector("#scene-extra"),
+        actors: new Map()
+      }
+    };
+  }
 
-  // Create and render each actor in the scene stage
-  const stage = container.querySelector(".scene-stage");
+  // Prepare the scene by clearing previous actors and setting up the stage and actor map
+  const cached = container.dialogueScene;
+  const scene = cached.scene;
+  const stage = cached.root.querySelector(".scene-stage");
   const actors = new Map();
-  const actorList = Array.isArray(presentation.actors) ? presentation.actors : [];
-  const createdActors = [];
-  actorList.forEach((actor, index) => {
-    const renderedActor = CharacterRenderer.createActor(actor, index, actorList.length);
+  const available = [...cached.entries];
+  const entries = [];
+  scene.box.onclick = null;
+  scene.box.onkeydown = null;
+  scene.speaker.textContent = "";
+  scene.text.textContent = "";
+  scene.extra.replaceChildren();
+  for (const [index, actor] of actorList.entries()) {
+    const normalized = CharacterRenderer.normalizeActor(actor, index);
+    const matchIndex = available.findIndex(entry => entry.id === normalized?.id && entry.characterId === normalized?.characterId);
+    const entry = matchIndex < 0 ? null : available.splice(matchIndex, 1)[0];
+    const renderedActor = entry?.actor || CharacterRenderer.createActor(actor, index, actorList.length);
+    if (entry) {
+      renderedActor.updatePosition(actor, index, actorList.length);
+      if (typeof actor === "object" && actor) {
+        if (actor.expression) renderedActor.setExpression(actor.expression);
+        if (actor.outfitCategory) renderedActor.setOutfit(actor.outfitCategory);
+      }
+    } else {
+      await renderedActor.render(ctx);
+    }
     renderedActor.element.dataset.actorIndex = String(index);
-    stage.appendChild(renderedActor.element);
-    createdActors.push(renderedActor);
+    entries.push({ id: normalized?.id, characterId: normalized?.characterId, actor: renderedActor });
 
     if (renderedActor.id) {
       actors.set(String(renderedActor.id).toLowerCase(), renderedActor);
@@ -98,19 +133,15 @@ async function createDialogueScene(container, presentation, ctx) {
       actors.set(String(renderedActor.characterId).toLowerCase(), renderedActor);
       actors.set(renderedActor.characterId, renderedActor);
     }
+  }
+  available.forEach(entry => entry.actor.element.remove());
+  entries.forEach((entry, index) => {
+    if (stage.children[index] !== entry.actor.element) stage.insertBefore(entry.actor.element, stage.children[index] || null);
   });
   stage.dataset.actorCount = String(actorList.length);
-  for (const renderedActor of createdActors) {
-    await renderedActor.render(ctx);
-  }
-
-  return {
-    box: container.querySelector("#scene-dialogue-box"),
-    speaker: container.querySelector("#scene-speaker"),
-    text: container.querySelector("#scene-text"),
-    extra: container.querySelector("#scene-extra"),
-    actors
-  };
+  cached.entries = entries;
+  scene.actors = actors;
+  return scene;
 }
 
 // Normalize and play text or object dialogue lines in a scene
