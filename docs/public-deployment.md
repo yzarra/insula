@@ -1,9 +1,9 @@
 # Public deployment
 
-Status: production API `https://insula-api.insula-worker.workers.dev` and an
-isolated test API are deployed. The frontend is not deployed: GitHub Pages
-rejected the private repository on the current plan. Authentication is a
-prototype, not a production-ready security design.
+Status: production API `https://insula-api.insula-worker.workers.dev` and the
+frontend `https://yzarra.github.io/insula/` are deployed. An isolated test API
+is also deployed. Authentication is a prototype, not a production-ready security
+design.
 
 ## Free plans and caveats
 
@@ -107,7 +107,9 @@ npx wrangler deploy --name insula-api-test --secrets-file .dev.vars
 ```
 
 This command deploys a public test Worker. Without `--name insula-api-test`,
-the configuration targets the production Worker. The four values become Cloudflare
+the configuration targets the production Worker. The configuration's rate-limit
+namespace is currently the production namespace; use a different namespace for
+the test Worker to keep their counters separate. The four values become Cloudflare
 Worker secrets; they are not frontend settings. Alternatively use the
 Cloudflare dashboard's Worker > Settings > Variables and Secrets, choosing
 **Secret** for each. `wrangler secret put` also deploys a new Worker version;
@@ -143,6 +145,7 @@ For the ordinary local Express server, `client/js/config.js` stays blank and API
 requests remain same-origin.
 
 The production Worker passed signup, salt lookup, login, save operations and
-cross-account isolation checks. The old test database remains untouched.
-Existing local bcrypt-only accounts cannot log in with the new flow. GitHub
-Pages and the complete frontend flow remain untested.
+cross-account isolation checks. The published frontend passed browser signup,
+email login, save creation and restoration, and episode loading. The old test
+database remains untouched. Existing local bcrypt-only accounts cannot log in
+with the new flow.
