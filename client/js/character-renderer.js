@@ -1,7 +1,7 @@
 // helper module for rendering characters in the scene
 const CharacterRenderer = (() => {
   const illustratedSourceHeight = 2360;
-  const sceneScale = 1.4;
+  const sceneScale = 1.34;
   const portraitScale = 2.2;
   const portraitBottom = 0.5;
 
