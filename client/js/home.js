@@ -1,5 +1,6 @@
 // Home page script
 const session = requireSession(); // Redirect to login if not logged in
+let nextDefaultSaveNumber = 1;
 
 // If the user is logged in, show their username and load their saves
 if (session) {
@@ -10,7 +11,10 @@ if (session) {
     window.location.href = "login.html";
   });
 
-  document.getElementById("new-save-btn").addEventListener("click", startNewSave);
+  document.getElementById("new-save-form").addEventListener("submit", event => {
+    event.preventDefault();
+    startNewSave();
+  });
 
   loadSaves();
 }
@@ -23,6 +27,11 @@ async function loadSaves() {
   try { // Get the saves from the server and filter to season 1
     const { saves } = await apiGet("/api/saves", session.token);
     const season1Saves = saves.filter(s => s.season === 1);
+    const highestDefaultNumber = season1Saves.reduce((highest, save) => {
+      const match = /^Save (\d+)$/i.exec(save.name || "");
+      return match ? Math.max(highest, Number(match[1])) : highest;
+    }, 0);
+    nextDefaultSaveNumber = Math.max(season1Saves.length, highestDefaultNumber) + 1;
 
     if (season1Saves.length === 0) {
       listEl.innerHTML = "<p>No saves yet.</p>";
@@ -30,16 +39,24 @@ async function loadSaves() {
     }
 
     listEl.innerHTML = ""; // Clear the list before adding saves
-    season1Saves.forEach(save => {
+    season1Saves.forEach((save, index) => {
       const row = document.createElement("div");
       row.className = "save-row";
       row.innerHTML = `
-        <span>Save #${save.id} — episode ${save.current_episode}, beat ${save.current_beat_id ?? "complete"}</span>
+        <span class="save-name"></span>
+        <span class="save-progress"></span>
         <span class="save-row-actions">
-          <button class="text-btn small continue-btn">${save.current_beat_id == null ? "Restart" : "Continue"}</button>
+          <button class="text-btn small continue-btn"></button>
           <button class="text-btn small danger delete-btn">Delete</button>
         </span>
       `;
+      row.querySelector(".save-name").textContent = save.name || `Save ${index + 1}`;
+      const episodeId = save.current_episode || "s1e1";
+      const episodeNumber = /^s\d+e(\d+)$/i.exec(episodeId)?.[1];
+      row.querySelector(".save-progress").textContent = save.current_beat_id == null
+        ? "Episode complete"
+        : episodeNumber ? `Episode ${episodeNumber}` : `Episode ${episodeId}`;
+      row.querySelector(".continue-btn").textContent = save.current_beat_id == null ? "Restart" : "Continue";
       row.querySelector(".continue-btn").addEventListener("click", async () => {
         try {
           if (save.current_beat_id == null) {
@@ -62,11 +79,13 @@ async function loadSaves() {
 // Start a new save by creating it on the server and navigating to the first episode
 async function startNewSave() {
   const btn = document.getElementById("new-save-btn");
+  const nameInput = document.getElementById("new-save-name");
   btn.disabled = true;
   btn.textContent = "Starting…";
 
   try { // Create a new save on the server and navigate to it
-    const { save } = await apiPost("/api/saves", { season: 1 }, session.token);
+      const name = nameInput.value.trim() || `Save ${nextDefaultSaveNumber}`;
+      const { save } = await apiPost("/api/saves", { season: 1, name }, session.token);
     goToSave(save.id, save.current_episode);
   } catch (err) {
     btn.disabled = false;

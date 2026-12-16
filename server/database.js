@@ -37,6 +37,21 @@ db.pragma("foreign_keys = ON");
   );
 `);
 
+// Add the name column to the saves table if it doesn't exist
+const saveColumns = db.prepare("PRAGMA table_info(saves)").all();
+if (!saveColumns.some(column => column.name === "name")) {
+  db.exec("ALTER TABLE saves ADD COLUMN name TEXT");
+  const saves = db.prepare("SELECT id, user_id, season FROM saves ORDER BY user_id, season, id").all();
+  const updateSaveName = db.prepare("UPDATE saves SET name = ? WHERE id = ?");
+  const saveCounts = new Map();
+  saves.forEach(save => {
+    const key = `${save.user_id}:${save.season}`;
+    const number = (saveCounts.get(key) || 0) + 1;
+    saveCounts.set(key, number);
+    updateSaveName.run(`Save ${number}`, save.id);
+  });
+}
+
 // -- CHARACTERS --
 // Create the character table
  db.exec(`

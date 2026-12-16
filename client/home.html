@@ -20,7 +20,11 @@
     <div class="season-card" id="season1-card">
       <h2>Season One</h2>
       <div id="saves-list"><p>Loading…</p></div>
-      <button class="text-btn" id="new-save-btn">+ Start New Save</button>
+      <form id="new-save-form">
+        <label for="new-save-name">New save name</label>
+        <input id="new-save-name" type="text" maxlength="40" placeholder="Save name (optional)" autocomplete="off" />
+        <button class="text-btn" id="new-save-btn" type="submit">+ Start New Save</button>
+      </form>
     </div>
 
     <div class="season-card locked">

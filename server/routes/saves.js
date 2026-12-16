@@ -19,9 +19,16 @@ router.get("/", requireAuth, (req, res) => {
 
 // Create a new save for the logged-in user
 router.post("/", requireAuth, (req, res) => {
-  const { season } = req.body;
+  // Validate the input for creating a new save
+  const { season, name } = req.body;
+  if (name != null && typeof name !== "string") {
+    return res.status(400).json({ error: "Save name must be text." });
+  }
+  if (typeof name === "string" && name.trim().length > 40) {
+    return res.status(400).json({ error: "Save names must be 40 characters or fewer." });
+  }
   try {
-    const save = repositories.saves.create(req.user.id, season);
+    const save = repositories.saves.create(req.user.id, season, name);
     res.status(201).json({ save });
   } catch (err) {
     console.error("Create save error:", err);

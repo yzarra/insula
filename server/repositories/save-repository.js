@@ -20,10 +20,12 @@ class SaveRepository {
   }
 
   // Create a new save for a user with an optional season
-  create(userId, season) {
+  create(userId, season, name) {
+    const saveSeason = season || 1;
+    const saveName = typeof name === "string" && name.trim() ? name.trim() : "Save";
     const result = this.db
-      .prepare("INSERT INTO saves (user_id, season, current_episode, current_beat_id) VALUES (?, ?, ?, ?)")
-      .run(userId, season || 1, "s1e1", "1");
+      .prepare("INSERT INTO saves (user_id, season, name, current_episode, current_beat_id) VALUES (?, ?, ?, ?, ?)")
+      .run(userId, saveSeason, saveName, "s1e1", "1");
     const save = this.db.prepare("SELECT * FROM saves WHERE id = ?").get(result.lastInsertRowid);
     return this.withParsedState(save);
   }
