@@ -1,103 +1,62 @@
-// Handles account signup and login
-
-// variables
 const express = require("express");
-const bcrypt = require("bcrypt");
+const { createHmac, timingSafeEqual } = require("node:crypto");
 const jwt = require("jsonwebtoken");
 const db = require("../database");
 
 const router = express.Router();
-const SALT_ROUNDS = 10;
-const JWT_SECRET = process.env.JWT_SECRET;
+const jwtSecret = process.env.JWT_SECRET;
+const pepper = process.env.SERVER_PEPPER || createHmac("sha256", jwtSecret || "").update("insula-local-auth-v1").digest("hex");
+const hasLegacyColumn = db.prepare("PRAGMA table_info(users)").all().some(column => column.name === "password_hash");
+const hmac = value => createHmac("sha256", pepper).update(value).digest("hex");
+const findUser = identifier => db.prepare("SELECT * FROM users WHERE username = ? COLLATE NOCASE OR email = ? COLLATE NOCASE").get(identifier, identifier);
+const makeToken = user => jwt.sign({ id: user.id, username: user.username }, jwtSecret, { expiresIn: "30d" });
 
-// Create a login token for a user
-function makeToken(user) {
-  return jwt.sign(
-    { id: user.id, username: user.username },
-    JWT_SECRET,
-    { expiresIn: "30d" }
-  );
-}
+router.post("/salt", (req, res) => {
+  const { identifier } = req.body;
+  if (typeof identifier !== "string" || !identifier.trim() || identifier.length > 254) return res.status(400).json({ error: "A valid identifier is required." });
+  const normalized = identifier.trim().toLowerCase();
+  const user = findUser(normalized);
+  const fallback = hmac(normalized).slice(0, 32);
+  return res.set("Cache-Control", "no-store").json({ salt: user?.client_salt || fallback });
+});
 
-// Check that an email has a basic valid format
-function isValidEmail(email) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-
-// -- SIGNUP --
-// Create an account and return a login token
-router.post("/signup", async (req, res) => {
-  const { username, email, password } = req.body;
-
-  if (!username || !email || !password) {
-    return res.status(400).json({ error: "Username, email, and password are all required." });
-  }
-  if (username.length < 3) {
-    return res.status(400).json({ error: "Username must be at least 3 characters." });
-  }
-  if (!isValidEmail(email)) {
-    return res.status(400).json({ error: "That email doesn't look valid." });
-  }
-  if (password.length < 8) {
-    return res.status(400).json({ error: "Password must be at least 8 characters." });
-  }
-
+router.post("/signup", (req, res) => {
+  const { username, email, client_salt, verifier } = req.body;
+  if (typeof username !== "string" || typeof email !== "string" || typeof client_salt !== "string" || typeof verifier !== "string" || !/^[0-9a-f]{32}$/.test(client_salt) || !/^[0-9a-f]{64}$/.test(verifier)) return res.status(400).json({ error: "Invalid signup details." });
+  const name = username.trim();
+  const address = email.trim();
+  if (name.length < 3 || name.length > 254) return res.status(400).json({ error: "Username must be between 3 and 254 characters." });
+  if (!/^[\x20-\x7e]+$/.test(name) || !/^[\x21-\x7e]+$/.test(address)) return res.status(400).json({ error: "Username and email must use ASCII characters." });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address) || address.length > 254) return res.status(400).json({ error: "That email doesn't look valid." });
   try {
-    const existing = db
-      .prepare("SELECT id FROM users WHERE username = ? OR email = ?")
-      .get(username, email);
-
-    if (existing) {
-      return res.status(409).json({ error: "That username or email is already taken." });
-    }
-
-    const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
-
-    const result = db
-      .prepare("INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)")
-      .run(username, email, passwordHash);
-
-    const user = { id: result.lastInsertRowid, username };
-    const token = makeToken(user);
-
-    res.status(201).json({ token, user: { id: user.id, username: user.username } });
-  } catch (err) {
-    console.error("Signup error:", err);
-    res.status(500).json({ error: "Something went wrong creating your account." });
+    if (findUser(name) || findUser(address)) return res.status(409).json({ error: "That username or email is already taken." });
+    const statement = hasLegacyColumn
+      ? "INSERT INTO users (username, email, client_salt, server_hash, password_hash) VALUES (?, ?, ?, ?, '')"
+      : "INSERT INTO users (username, email, client_salt, server_hash) VALUES (?, ?, ?, ?)";
+    const result = db.prepare(statement).run(name, address, client_salt, hmac(verifier));
+    const user = { id: Number(result.lastInsertRowid), username: name };
+    return res.status(201).json({ token: makeToken(user), user });
+  } catch (error) {
+    if (String(error.code || "").includes("CONSTRAINT")) return res.status(409).json({ error: "That username or email is already taken." });
+    console.error("Signup error:", error);
+    return res.status(500).json({ error: "Something went wrong creating your account." });
   }
 });
 
-
-// -- LOGIN --
-// Verify account credentials and return a login token
-router.post("/login", async (req, res) => {
-  const { username, password } = req.body;
-
-  if (!username || !password) {
-    return res.status(400).json({ error: "Username and password are required." });
-  }
-
+router.post("/login", (req, res) => {
+  const { identifier, verifier } = req.body;
+  if (typeof identifier !== "string" || !identifier.trim() || identifier.length > 254 || typeof verifier !== "string" || !/^[0-9a-f]{64}$/.test(verifier)) return res.status(400).json({ error: "Invalid login details." });
   try {
-    const user = db
-      .prepare("SELECT * FROM users WHERE username = ? OR email = ?")
-      .get(username, username);
-
-    if (!user) {
-      return res.status(401).json({ error: "Invalid username or password." });
-    }
-
-    const passwordMatches = await bcrypt.compare(password, user.password_hash);
-    if (!passwordMatches) {
-      return res.status(401).json({ error: "Invalid username or password." });
-    }
-
-    const token = makeToken(user);
-    res.json({ token, user: { id: user.id, username: user.username } });
-  } catch (err) {
-    console.error("Login error:", err);
-    res.status(500).json({ error: "Something went wrong logging you in." });
+    const user = findUser(identifier.trim().toLowerCase());
+    const hash = user?.server_hash && /^[0-9a-f]{64}$/.test(user.server_hash) ? user.server_hash : "0".repeat(64);
+    const valid = timingSafeEqual(Buffer.from(hash, "hex"), Buffer.from(hmac(verifier), "hex"));
+    if (!user || !user.server_hash || !valid) return res.status(401).json({ error: "Invalid username or password." });
+    const publicUser = { id: user.id, username: user.username };
+    return res.json({ token: makeToken(publicUser), user: publicUser });
+  } catch (error) {
+    console.error("Login error:", error);
+    return res.status(500).json({ error: "Something went wrong logging you in." });
   }
 });
 
-// Export these routes for use in server.js
 module.exports = router;

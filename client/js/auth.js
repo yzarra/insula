@@ -23,6 +23,18 @@ function saveSession(token, user) {
   localStorage.setItem("insula_user", JSON.stringify(user));
 }
 
+function toHex(bytes) {
+  return Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function deriveVerifier(password, salt) {
+  if (!globalThis.crypto?.subtle || !/^[0-9a-f]{32}$/.test(salt)) throw new Error("Secure password processing is unavailable.");
+  const saltBytes = Uint8Array.from(salt.match(/../g), byte => parseInt(byte, 16));
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: saltBytes, iterations: 310000 }, key, 256);
+  return toHex(bits);
+}
+
 // Handle login form submission
 document.getElementById("login-btn").addEventListener("click", async () => {
   const errorEl = document.getElementById("login-error");
@@ -38,11 +50,16 @@ document.getElementById("login-btn").addEventListener("click", async () => {
 
   // Attempt to log in and save the session
   try {
-    const data = await apiPost("/api/auth/login", { username, password });
+    document.getElementById("login-btn").disabled = true;
+    const { salt } = await apiPost("/api/auth/salt", { identifier: username });
+    const verifier = await deriveVerifier(password, salt);
+    const data = await apiPost("/api/auth/login", { identifier: username, verifier });
     saveSession(data.token, data.user);
     window.location.href = "home.html";
   } catch (err) {
     errorEl.textContent = err.message;
+  } finally {
+    document.getElementById("login-btn").disabled = false;
   }
 });
 
@@ -59,14 +76,23 @@ document.getElementById("signup-btn").addEventListener("click", async () => {
     errorEl.textContent = "Please fill in every field.";
     return;
   }
+  if (password.length < 8) {
+    errorEl.textContent = "Password must be at least 8 characters.";
+    return;
+  }
 
   // Attempt to sign up and save the session
   try {
-    const data = await apiPost("/api/auth/signup", { username, email, password });
+    document.getElementById("signup-btn").disabled = true;
+    const client_salt = toHex(crypto.getRandomValues(new Uint8Array(16)));
+    const verifier = await deriveVerifier(password, client_salt);
+    const data = await apiPost("/api/auth/signup", { username, email, client_salt, verifier });
     saveSession(data.token, data.user);
     window.location.href = "home.html";
   } catch (err) {
     errorEl.textContent = err.message;
+  } finally {
+    document.getElementById("signup-btn").disabled = false;
   }
 });
 

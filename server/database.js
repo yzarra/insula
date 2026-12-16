@@ -14,12 +14,17 @@ db.pragma("foreign_keys = ON");
  db.exec(`
   CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    username TEXT UNIQUE NOT NULL,
-    email TEXT UNIQUE NOT NULL,
-    password_hash TEXT NOT NULL,
+    username TEXT COLLATE NOCASE UNIQUE NOT NULL,
+    email TEXT COLLATE NOCASE UNIQUE NOT NULL,
+    client_salt TEXT NOT NULL,
+    server_hash TEXT NOT NULL,
     created_at TEXT DEFAULT (datetime('now'))
   );
 `);
+
+const userColumns = db.prepare("PRAGMA table_info(users)").all();
+if (!userColumns.some(column => column.name === "client_salt")) db.exec("ALTER TABLE users ADD COLUMN client_salt TEXT");
+if (!userColumns.some(column => column.name === "server_hash")) db.exec("ALTER TABLE users ADD COLUMN server_hash TEXT");
 
 // -- SAVES --
 // Create the saves table

@@ -1,11 +1,18 @@
 // API utility functions for making requests to the backend
-const API_BASE = "";
+const API_BASE = globalThis.INSULA_API_BASE || "";
+
+function apiUrl(path) {
+  if (location.hostname === "yzarra.github.io" && !API_BASE) {
+    throw new Error("Insula API origin is not configured.");
+  }
+  return API_BASE.replace(/\/$/, "") + path;
+}
 
 // Make a POST request to the API
 async function apiPost(path, body, token) {
   const headers = { "Content-Type": "application/json" };
   if (token) headers["Authorization"] = "Bearer " + token;
-  const res = await fetch(API_BASE + path, { method: "POST", headers, body: JSON.stringify(body) });
+  const res = await fetch(apiUrl(path), { method: "POST", headers, body: JSON.stringify(body) });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || "Something went wrong.");
   return data;
@@ -15,7 +22,7 @@ async function apiPost(path, body, token) {
 async function apiGet(path, token) {
   const headers = {};
   if (token) headers["Authorization"] = "Bearer " + token;
-  const res = await fetch(API_BASE + path, { headers });
+  const res = await fetch(apiUrl(path), { headers });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || "Something went wrong.");
   return data;
@@ -25,7 +32,7 @@ async function apiGet(path, token) {
 async function apiPatch(path, body, token) {
   const headers = { "Content-Type": "application/json" };
   if (token) headers["Authorization"] = "Bearer " + token;
-  const res = await fetch(API_BASE + path, { method: "PATCH", headers, body: JSON.stringify(body) });
+  const res = await fetch(apiUrl(path), { method: "PATCH", headers, body: JSON.stringify(body) });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || "Something went wrong.");
   return data;
@@ -35,7 +42,7 @@ async function apiPatch(path, body, token) {
 async function apiPut(path, body, token) {
   const headers = { "Content-Type": "application/json" };
   if (token) headers["Authorization"] = "Bearer " + token;
-  const res = await fetch(API_BASE + path, { method: "PUT", headers, body: JSON.stringify(body) });
+  const res = await fetch(apiUrl(path), { method: "PUT", headers, body: JSON.stringify(body) });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || "Something went wrong.");
   return data;
@@ -45,7 +52,7 @@ async function apiPut(path, body, token) {
 async function apiDelete(path, token) {
   const headers = {};
   if (token) headers["Authorization"] = "Bearer " + token;
-  const res = await fetch(API_BASE + path, { method: "DELETE", headers });
+  const res = await fetch(apiUrl(path), { method: "DELETE", headers });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || "Something went wrong.");
   return data;

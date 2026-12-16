@@ -1,0 +1,1 @@
+globalThis.INSULA_API_BASE = "";

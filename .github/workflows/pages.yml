@@ -1,0 +1,34 @@
+name: Publish Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare site
+        env:
+          PUBLIC_API_ORIGIN: ${{ vars.PUBLIC_API_ORIGIN }}
+        run: |
+          cp -R client _site
+          node -e 'const fs = require("fs"); const value = process.env.PUBLIC_API_ORIGIN; let url; try { url = new URL(value); } catch { throw new Error("Set the PUBLIC_API_ORIGIN repository variable to your HTTPS Worker origin."); } if (url.protocol !== "https:" || url.origin !== value.replace(/\/$/, "")) throw new Error("PUBLIC_API_ORIGIN must be an HTTPS origin without a path."); fs.writeFileSync("_site/js/config.js", `globalThis.INSULA_API_BASE = ${JSON.stringify(url.origin)};\n`);'
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
