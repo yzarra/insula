@@ -66,6 +66,11 @@ body {
   object-position: top;
 }
 
+.layer:not([src]),
+.layer[src=""] {
+  display: none;
+}
+
 .panel {
   position: absolute;
   top: 80px;

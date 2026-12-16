@@ -79,6 +79,11 @@ button {
   object-position: top;
 }
 
+.layer:not([src]),
+.layer[src=""] {
+  display: none;
+}
+
 .expression-readout {
   position: absolute;
   left: 18px;
