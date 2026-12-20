@@ -69,6 +69,8 @@ const EpisodeEngine = (() => {
       jumpTo: (beatId) => navigate(() => navigation.jumpTo(beatId)),
       mergeState: (partial) => state.merge(partial),
       addCompatibility: (delta) => state.addCompatibility(delta),
+      recordChoice: (choiceId, option) => state.recordChoice(episode.episode, choiceId, option),
+      getRecordedChoice: (choiceId) => state.data.choices?.[episode.episode]?.[choiceId],
       getProfile: () => state.getProfile()
     };
   }

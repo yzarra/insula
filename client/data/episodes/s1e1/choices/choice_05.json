@@ -4,6 +4,7 @@
   "actors": ["mc", "claire", "faith", "sasha"],
   "options": [
     {
+      "id": "1",
       "label": "Shake her hand",
       "reaction": [
         [{ "speaker": "Narrator", "text": "You extend your hand to shake Faith's." }],
@@ -14,6 +15,7 @@
       "compat": { "Faith": 1 }
     },
     {
+      "id": "2",
       "label": "Hug her",
       "reaction": [
         [{ "speaker": "MC", "text": "I want a hug too! I'm feeling left out!", "expression": "happy" }],
@@ -46,6 +48,7 @@
       "compat": { "Faith": 1, "Claire": 1, "Sasha": -1 }
     },
     {
+      "id": "3",
       "label": "Nice to Meet You",
       "reaction": [
         [{ "speaker": "Narrator", "text": "You smile at her." }],

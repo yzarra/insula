@@ -22,6 +22,7 @@ const EpisodeValidator = (() => {
 
     // Validate that each beat has a unique numeric-string ID
     const beatIds = new Set();
+    const choiceIds = new Set();
     beats.forEach((beat, index) => {
       const location = `beat at index ${index}`;
       if (!beat || typeof beat !== "object") {
@@ -51,6 +52,10 @@ const EpisodeValidator = (() => {
           errors.push(`${location} must reference a valid choice ID.`);
           continue;
         }
+        if (choiceIds.has(beat.choiceId)) {
+          errors.push(`Choice ID "${beat.choiceId}" is used by more than one beat.`);
+        }
+        choiceIds.add(beat.choiceId);
         try {
           const choice = await loadChoice(beat.choiceId);
           if (!choice || choice.id !== beat.choiceId) {
@@ -100,11 +105,20 @@ const EpisodeValidator = (() => {
     }
 
     // Validate each option's structure, destinations, character references, expressions, and assets
+    const optionIds = new Set();
     choice.options.forEach((option, index) => {
       const location = `choice "${choiceId}" option ${index + 1}`;
       if (!option || typeof option !== "object") {
         errors.push(`${location} must be an object.`);
         return;
+      }
+      // Validate that the option has an ID and that it is unique within the choice
+      if (typeof option.id !== "string" || !/^\d+$/.test(option.id)) {
+        errors.push(`${location} must have a numeric-string option ID.`);
+      } else if (optionIds.has(option.id)) {
+        errors.push(`${location} has duplicate option ID "${option.id}".`);
+      } else {
+        optionIds.add(option.id);
       }
       // Validate the option's beat destinations and character/expression fields
       validateBeatDestinations(option, location, beatIds, errors);

@@ -54,13 +54,33 @@ async function renderChoiceBeat(container, beat, ctx) {
     optionsEl.appendChild(btn);
   });
 
+  const recordedId = ctx.getRecordedChoice(beat.id);
+  if (recordedId != null) {
+    const recordedOption = beat.options.find(option => option.id === recordedId);
+    if (!recordedOption) {
+      optionsEl.textContent = `Saved option "${recordedId}" no longer exists for choice "${beat.id}".`;
+      return;
+    }
+    showReaction(recordedOption);
+  }
+
   // Apply the choice, show reactions, then advance or jump
   async function selectOption(opt) {
+    const buttons = optionsEl.querySelectorAll("button");
+    buttons.forEach(button => { button.disabled = true; });
+    try {
+      await ctx.recordChoice(beat.id, opt);
+    } catch (error) {
+      buttons.forEach(button => { button.disabled = false; });
+      alert("Couldn't save choice: " + error.message);
+      return;
+    }
+    showReaction(opt);
+  }
+
+  function showReaction(opt) {
     if (scene) scene.extra.innerHTML = "";
     else optionsEl.innerHTML = "";
-
-    if (opt.state) await ctx.mergeState(opt.state);
-    if (opt.compat) await ctx.addCompatibility(opt.compat);
 
     const proceed = () => {
       if (typeof opt.next === "string") ctx.jumpTo(opt.next);

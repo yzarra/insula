@@ -12,6 +12,7 @@ const EpisodeState = (() => {
       },
       merge: (partial) => persistence.mergeState(partial), // Merge partial state into the current state
       addCompatibility: (delta) => persistence.addCompatibility(delta), // Add compatibility data   
+      recordChoice: (episodeId, choiceId, option) => persistence.recordChoice(episodeId, choiceId, option),
       // Load the profile data if it hasn't been loaded yet, and return it
       async getProfile() {
         if (!profileLoaded) {

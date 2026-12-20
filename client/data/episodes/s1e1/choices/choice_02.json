@@ -4,6 +4,7 @@
   "actors": ["mc", "claire"],
   "options": [
     {
+      "id": "1",
       "label": "Me too!",
       "reaction": [
         [{ "speaker": "MC", "text": "OMG me too! That's the part I've been looking forward to!!!", "expression": "happy" }],
@@ -12,6 +13,7 @@
       "compat": { "Claire": 2 }
     },
     {
+      "id": "2",
       "label": "I wanna see the boys",
       "reaction": [
         [{ "speaker": "MC", "text": "Really? I just can't wait till the boys finally come out!", "expression": "happy" }],
@@ -20,6 +22,7 @@
       "compat": { "Claire": -1 }
     },
     {
+      "id": "3",
       "label": "I just want to go in the pool",
       "reaction": [
         [{ "speaker": "MC", "text": "Honestly, I just want to skip to the part where we get to go in the pool…", "expression": "happy" }],
@@ -28,6 +31,7 @@
       "compat": { "Claire": 1 }
     },
     {
+      "id": "4",
       "label": "Yeah right",
       "reaction": [
         [{ "speaker": "MC", "text": "Give it an hour.", "expression": "annoyed" }],

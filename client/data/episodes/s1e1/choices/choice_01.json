@@ -4,6 +4,7 @@
   "actors": ["mc", "claire"],
   "options": [
     {
+      "id": "1",
       "label": "Go in for a hug",
       "reaction": [
         [{ "speaker": "MC", "text": "Hiiii! I'm {name}, nice to meet you too! Can I hug you!", "expression": "happy" }],
@@ -13,6 +14,7 @@
       "state": { "clairehugged": true }
     },
     {
+      "id": "2",
       "label": "What's up?",
       "reaction": [
         [{ "speaker": "MC", "text": "What's up, I'm {name}.", "expression": "happy" }],
@@ -20,6 +22,7 @@
       ]
     },
     {
+      "id": "3",
       "label": "Tell her to chill",
       "reaction": [
         [{ "speaker": "MC", "text": "Jesus, chill out. You don't even know me, you don't have to pretend to be so excited to see me..", "expression": "annoyed" }],

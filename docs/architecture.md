@@ -81,6 +81,12 @@ Scene definitions own a background ID, actors, dialogue lines, and presentation 
 
 Choices are individual files. Each definition owns its prompt, labels, reaction, effects, conditions, and destination. The episode references the choice at the narrative point where it occurs. Effects use a constrained data format so they can be validated and inspected without executing arbitrary content code.
 
+Every choice option needs a unique, stable numeric-string `id` within its choice, such as `"1"` or `"2"`. A choice ID must occur only once per episode. Do not renumber published options or change published episode or choice IDs: saves record selections as `state.choices[episodeId][choiceId] = optionId`, independent of labels and option order. Assign new options unused numbers. Future story logic can read this map; a missing entry means the choice is unknown or has not been made, not that any particular option was selected. Choice effects and the selection are saved together, and reloading during a reaction resumes the recorded option without applying its effects again.
+
+Existing saves continue working and record choices made after this feature is added. Earlier narrative selections cannot generally be recovered from existing flags or compatibility scores; they remain unknown. Profile-quiz answers are already stored separately in the save's profile.
+
+Saves made with the initial named option IDs for `s1e1` are converted to their numeric IDs when loaded, without reapplying choice effects.
+
 ## Character Appearance and Assets
 
 Appearance configuration uses stable IDs rather than positions in arrays. The existing MC art remains layered; its catalog maps IDs for skin, hair, facial features, tattoos, expressions, and outfit items to current image paths. This makes reordering options safe and gives future characters an independent definition and asset catalog.
@@ -91,4 +97,4 @@ Each character can grow into its own definition and assets as artwork becomes av
 
 ## Save Model
 
-Saves persist stable beat IDs and stable appearance catalog IDs. Story flags and affinity are stored in the save state JSON object; character appearance, outfit selections, and quiz profiles have dedicated tables. The database module declares the complete current schema and does not migrate older database layouts.
+Saves persist stable beat IDs and stable appearance catalog IDs. Story flags, narrative choices, and affinity are stored in the save state JSON object; character appearance, outfit selections, and quiz profiles have dedicated tables. The database module declares the complete current schema and does not migrate older database layouts.
