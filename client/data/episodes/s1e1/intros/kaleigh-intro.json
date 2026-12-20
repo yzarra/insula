@@ -1,0 +1,31 @@
+{
+  "id": "intro_kaleigh",
+  "name": "Kaleigh",
+  "background": "images/backgrounds/echoChamber.jpg",
+  "portraitSize": "large",
+  "outfitCategory": "swimwear",
+  "dialogues": [
+    [
+      "Hey I'm Kaleigh, I'm 23, and I'm studying speech pathology."
+    ],
+    [
+      "Like helping kids with lisps and whatever."
+    ],
+    [
+      "I'm here to hopefully find a cool guy. That I like.",
+      "That would be nice."
+    ],
+    [
+      "I'm a huge swiftie — like literally give me a second of any song, I'll guess it. And probably cry.",
+      "I love her so much."
+    ],
+    [
+      "I'm looking for a guy who's like nice, funny, and not bad on the eyes."
+    ],
+    [
+      "I'm kind of weird so I need a guy who can handle that.",
+      "And he has to be emotionally mature — like I do not want another guy I have to take care of."
+    ]
+  ],
+  "expressions": ["happy", "neutral", "happy", "happy", "happy", "neutral"]
+}

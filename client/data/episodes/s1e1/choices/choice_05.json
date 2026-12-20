@@ -1,0 +1,58 @@
+{
+  "id": "choice_05",
+  "background": "images/backgrounds/thePond.jpg",
+  "actors": ["mc", "claire", "faith", "sasha"],
+  "options": [
+    {
+      "label": "Shake her hand",
+      "reaction": [
+        [{ "speaker": "Narrator", "text": "You extend your hand to shake Faith's." }],
+        [{ "speaker": "MC", "text": "Nice to meet you", "expression": "happy" }],
+        [{ "speaker": "Sasha", "text": "Jesus, is this an interview?", "expression": "annoyed" }],
+        [{ "speaker": "Claire", "text": "I think the handshakes are nice! Very fancy!", "expression": "flirty" }]
+      ],
+      "compat": { "Faith": 1 }
+    },
+    {
+      "label": "Hug her",
+      "reaction": [
+        [{ "speaker": "MC", "text": "I want a hug too! I'm feeling left out!", "expression": "happy" }],
+        {
+          "if": "clairepriornone",
+          "then": [
+            [{ "speaker": "Claire", "text": "Awww yay! Group Hug!", "expression": "happy" }],
+            [{ "speaker": "Sasha", "text": "Yuck. Count me out.", "expression": "annoyed" }],
+            [{ "speaker": "Narrator", "text": "The three girls all hug and giggle." }]
+          ],
+          "compat": { "Faith": 1, "Claire": 1, "Sasha": -1 }
+        },
+        {
+          "if": "clairehugged",
+          "then": [
+            [{ "speaker": "Claire", "text": "Oh? What? Okay!", "expression": "shocked" }],
+            [{ "speaker": "Narrator", "text": "Faith hugs you too, giggling." }]
+          ],
+          "compat": { "Faith": 1, "Claire": -1, "Sasha": -1 }
+        },
+        {
+          "if": "clairedodge",
+          "then": [
+            [{ "speaker": "Claire", "text": "Oh, wait, you like hugs? Um—Okay!", "expression": "shocked" }],
+            [{ "speaker": "Narrator", "text": "Faith hugs you too, giggling." }]
+          ],
+          "compat": { "Faith": 1, "Claire": -1, "Sasha": -1 }
+        }
+      ],
+      "compat": { "Faith": 1, "Claire": 1, "Sasha": -1 }
+    },
+    {
+      "label": "Nice to Meet You",
+      "reaction": [
+        [{ "speaker": "Narrator", "text": "You smile at her." }],
+        [{ "speaker": "MC", "text": "It's nice to meet you too", "expression": "happy" }],
+        [{ "speaker": "Sasha", "text": "Normal levels of physical contact here", "expression": "happy" }]
+      ],
+      "compat": {}
+    }
+  ]
+}

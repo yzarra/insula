@@ -1,0 +1,24 @@
+{
+  "id": "intro_kiran",
+  "name": "Kiran",
+  "image": "images/characters/boyCelebs/Kiran.jpg",
+  "background": "images/backgrounds/echoChamber.jpg",
+  "portraitSize": "large",
+  "dialogues": [
+    [
+      "Hey, I'm Kiran, I'm 22, and I'm an Electrical Engineer."
+    ],
+    [
+      "I like to tell girls I do Aerospace though.",
+      "Sounds cooler."
+    ],
+    [
+      "I'm looking for, well, I guess I'm looking for a cute girl. I usually like the ones that have an innocent look.",
+      "But really I'm looking for any girl that likes me."
+    ],
+    [
+      "I like gambling, video games, going to the gym.",
+      "I just started mogging recently so I thought I'd try my luck here."
+    ]
+  ]
+}

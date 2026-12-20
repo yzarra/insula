@@ -1,0 +1,72 @@
+{
+  "id": "sasha-convo",
+  "actors": ["mc", "claire", "sasha"],
+  "beats": [
+    {
+      "type": "choose",
+      "id": "17",
+      "choiceFile": "choices/choice_03.json"
+    },
+    {
+      "type": "speaker",
+      "id": "18",
+      "name": "Sasha",
+      "text": "Anyway, I can't wait till the boys start getting here. They better be hot.",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "flirty",
+        "outfitCategory": "swimwear",
+        "actors": ["mc", "claire", "sasha"]
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "19",
+      "name": "Claire",
+      "text": "I'm excited to meet them too! I hope they're all nice",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "flirty",
+        "outfitCategory": "swimwear",
+        "actors": ["mc", "claire", "sasha"]
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "20",
+      "name": "Sasha",
+      "text": "Oh honey. They're men.",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "deadpan",
+        "outfitCategory": "swimwear",
+        "actors": ["mc", "claire", "sasha"]
+      }
+    },
+    {
+      "type": "branch",
+      "id": "21",
+      "branchFile": "branches/branch_01.json"
+    },
+    {
+      "type": "narrator",
+      "id": "22",
+      "text": "*Faith walks up to the girls*",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "23",
+      "name": "Faith",
+      "text": "Hello, I'm Faith! It's great to meet all of you.",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "happy",
+        "outfitCategory": "swimwear",
+        "actors": ["mc", "claire", "sasha", "faith"]
+      }
+    }
+  ]
+}

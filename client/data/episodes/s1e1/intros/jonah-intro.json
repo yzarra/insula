@@ -1,0 +1,20 @@
+{
+  "id": "intro_jonah",
+  "name": "Jonah",
+  "image": "images/characters/boyCelebs/Jonah.jpg",
+  "background": "images/backgrounds/echoChamber.jpg",
+  "portraitSize": "large",
+  "dialogues": [
+    [
+      "Hey, I'm Jonah, I'm 26, and I'm a physiotherapist."
+    ],
+    [
+      "I like to hang out with my friends, drive around, I don't know.",
+      "Go fishing."
+    ],
+    [
+      "I'm looking for a girl who's nice, good-looking, loyal.",
+      "Happy wife, happy life."
+    ]
+  ]
+}

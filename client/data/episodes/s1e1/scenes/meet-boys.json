@@ -1,0 +1,13 @@
+{
+  "id": "meet-boys",
+  "beats": [
+    {
+      "type": "narrator",
+      "id": "28",
+      "text": "*Guys enter one by one — just showing intros for now until dialogue is written*",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg"
+      }
+    }
+  ]
+}

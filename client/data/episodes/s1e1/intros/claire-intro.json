@@ -1,0 +1,25 @@
+{
+  "id": "intro_claire",
+  "name": "Claire",
+  "background": "images/backgrounds/echoChamber.jpg",
+  "portraitSize": "large",
+  "outfitCategory": "swimwear",
+  "dialogues": [
+    [
+      "Hiiii, I'm Claire! I'm 22, and I work in early childhood education!"
+    ],
+    [
+      "Can you tell? Everyone always says they can tell."
+    ],
+    [
+      "I'm looking for a guy who's funny, nice. I don't really care about appearance."
+    ],
+    [
+      "I like hiking, pilates, I honestly like pretty much anything."
+    ],
+    [
+      "I'm looking to be friends with all the girls and maybe find a boyfriend too!"
+    ]
+  ],
+  "expressions": ["happy", "shocked", "flirty", "happy", "flirty"]
+}

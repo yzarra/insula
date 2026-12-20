@@ -1,0 +1,24 @@
+{
+  "id": "intro_eric",
+  "name": "Eric",
+  "image": "images/characters/boyCelebs/Eric.jpg",
+  "background": "images/backgrounds/echoChamber.jpg",
+  "portraitSize": "large",
+  "dialogues": [
+    [
+      "What's up!!!! I'm Eric, I'm 24, I'm a gym teacher."
+    ],
+    [
+      "Some people say I have the same maturity as the kids I teach.",
+      "Nah, I don't think so — but I do like to joke around sometimes."
+    ],
+    [
+      "I like dodgeball, I like pelting the kids when they're not paying attention.",
+      "All in good fun, man, the kids love me! I swear! The other teachers… 50/50."
+    ],
+    [
+      "I'm looking for a lady to laugh at my jokes.",
+      "If she can roast me back… that's my wife."
+    ]
+  ]
+}

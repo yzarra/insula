@@ -1,0 +1,26 @@
+{
+  "id": "opening-titles",
+  "beats": [
+    {
+      "type": "dialogue",
+      "id": "1",
+      "text": [
+        [
+          "Ten hot singles.",
+          "One hot insula.",
+          "Thirty hot days."
+        ],
+        [
+          "Build connections.",
+          "Break them.",
+          "But be careful; every word leaves an echo."
+        ],
+        [
+          "Welcome to Insula.",
+          "You came here looking for love.",
+          "Everyone else says they did too."
+        ]
+      ]
+    }
+  ]
+}

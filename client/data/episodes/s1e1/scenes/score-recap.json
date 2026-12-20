@@ -1,0 +1,10 @@
+{
+  "id": "score-recap",
+  "beats": [
+    {
+      "type": "beat",
+      "id": "34",
+      "beatType": "score-recap"
+    }
+  ]
+}

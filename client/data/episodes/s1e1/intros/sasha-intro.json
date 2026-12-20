@@ -1,0 +1,29 @@
+{
+  "id": "intro_sasha",
+  "name": "Sasha",
+  "background": "images/backgrounds/echoChamber.jpg",
+  "portraitSize": "large",
+  "outfitCategory": "swimwear",
+  "dialogues": [
+    [
+      "What's up dude? I'm Sasha, I'm 24, I'm a tattoo artist, and I'm from Toronto."
+    ],
+    [
+      "I'm looking to mess this insula the fuck up."
+    ],
+    [
+      "I like to keep a bit of a roster going, so I can't wait to see what guys you have waiting for me."
+    ],
+    [
+      "I like metal and like hardcore music. Like don't even ask me about Asterisk*."
+    ],
+    [
+      "If any of these guys know Asterisk* I'll literally marry him. Guys or girls.",
+      "I'll marry any bitch who knows em."
+    ],
+    [
+      "I would say I'm pretty chill, I like a good bed rot. I don't really have a type — I think I just like men."
+    ]
+  ],
+  "expressions": ["neutral", "deadpan", "deadpan", "flirty", "flirty", "neutral"]
+}

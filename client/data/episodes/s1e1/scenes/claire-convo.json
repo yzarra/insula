@@ -1,0 +1,28 @@
+{
+  "id": "claire-convo",
+  "actors": ["mc", "claire"],
+  "beats": [
+    {
+      "type": "choose",
+      "id": "7",
+      "choiceFile": "choices/choice_01.json"
+    },
+    {
+      "type": "speaker",
+      "id": "8",
+      "name": "Claire",
+      "text": "I'm so excited to meet all the girls!",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "happy",
+        "outfitCategory": "swimwear",
+        "actors": ["mc", "claire"]
+      }
+    },
+    {
+      "type": "choose",
+      "id": "9",
+      "choiceFile": "choices/choice_02.json"
+    }
+  ]
+}

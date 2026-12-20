@@ -1,0 +1,25 @@
+{
+  "id": "intro_faith",
+  "name": "Faith",
+  "background": "images/backgrounds/echoChamber.jpg",
+  "portraitSize": "large",
+  "outfitCategory": "swimwear",
+  "dialogues": [
+    [
+      "Hi, I'm Faith, I'm 25, and I'm getting my second degree in marketing."
+    ],
+    [
+      "I'm looking for something serious — like, if you don't wanna wife me up then… you're wrong.",
+      "I'm wifey material."
+    ],
+    [
+      "I like to read, watch movies, go to restaurants.",
+      "Just let me handle the reservations, baby."
+    ],
+    [
+      "I'm looking for a smart guy that has his life together, with a lot of money. To take me to restaurants.",
+      "I really don't mind splitting though."
+    ]
+  ],
+  "expressions": ["flirty", "neutral", "flirty", "happy"]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "customization",
+  "beats": [
+    {
+      "type": "beat",
+      "id": "2",
+      "beatType": "customizer"
+    },
+    {
+      "type": "beat",
+      "id": "3",
+      "beatType": "outfit",
+      "config": {
+        "category": "Swimwear"
+      }
+    },
+    {
+      "type": "beat",
+      "id": "4",
+      "beatType": "profile-quiz"
+    }
+  ]
+}

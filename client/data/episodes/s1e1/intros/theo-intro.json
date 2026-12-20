@@ -1,0 +1,31 @@
+{
+  "id": "intro_theo",
+  "name": "Théo",
+  "image": "images/characters/boyCelebs/Theo.jpg",
+  "background": "images/backgrounds/echoChamber.jpg",
+  "portraitSize": "large",
+  "dialogues": [
+    [
+      "Hey, I'm Théo. Yes, with an accent aigu. It's short for Théophile.",
+      "Yes, I'm French."
+    ],
+    [
+      "And you know what they say about French boys.",
+      "There's a reason they call it French kissing."
+    ],
+    [
+      "I'm 26, I'm a DJ, but I'm not playing some dumb shit though — I play underground places.",
+      "Maybe I'll let you in."
+    ],
+    [
+      "I'm looking for some fun this summer. Nothing serious."
+    ],
+    [
+      "I don't really like to stick to one girl, I definitely have commitment issues.",
+      "If we click, we click, it's all chemistry."
+    ],
+    [
+      "I don't really have a type, but I'll definitely have fun trying all of them out."
+    ]
+  ]
+}

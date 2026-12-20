@@ -1,0 +1,29 @@
+{
+  "id": "choice_04",
+  "background": "images/backgrounds/thePond.jpg",
+  "actors": ["mc", "claire", "faith", "sasha"],
+  "options": [
+    {
+      "label": "That's enough",
+      "reaction": [
+        [{ "speaker": "MC", "text": "Chill Sasha, it's just a hug. She didn't try to slap you", "expression": "annoyed" }],
+        [{ "speaker": "Sasha", "text": "I would have preferred that", "expression": "annoyed" }]
+      ],
+      "compat": { "Claire": 2, "Sasha": -2 }
+    },
+    {
+      "label": "Haha",
+      "reaction": [
+        [{ "speaker": "MC", "text": "Haha good one, Sasha!", "expression": "happy" }]
+      ],
+      "compat": { "Claire": -2, "Sasha": 1 }
+    },
+    {
+      "label": "I'll use that one",
+      "reaction": [
+        [{ "speaker": "MC", "text": "Haha I should've thought of that too!", "expression": "happy" }]
+      ],
+      "compat": { "Claire": -2, "Sasha": 2 }
+    }
+  ]
+}

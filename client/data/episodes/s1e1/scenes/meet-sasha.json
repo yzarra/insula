@@ -1,0 +1,66 @@
+{
+  "id": "meet-sasha",
+  "actors": ["mc", "claire", "sasha"],
+  "beats": [
+    {
+      "type": "speaker",
+      "id": "11",
+      "name": "Claire",
+      "text": "Oh look! Another girl is coming out now!",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "shocked",
+        "outfitCategory": "swimwear",
+        "actors": ["mc", "claire"]
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "13",
+      "name": "Sasha",
+      "text": "What's up everyone!!! I'm Sasha.",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "flirty",
+        "outfitCategory": "swimwear",
+        "actors": ["mc", "claire", "sasha"]
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "14",
+      "name": "Claire",
+      "text": "Hi Sasha!!! I'm Claire, it's so nice to meet you! Can I have a hug?",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "flirty",
+        "outfitCategory": "swimwear",
+        "actors": ["mc", "claire", "sasha"]
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "15",
+      "name": "Sasha",
+      "text": "Uh… sorry man, I'm not a hugger.",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "annoyed",
+        "outfitCategory": "swimwear",
+        "actors": ["mc", "claire", "sasha"]
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "16",
+      "name": "Claire",
+      "text": "Oh. Uh.. Sorry!",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "shocked",
+        "outfitCategory": "swimwear",
+        "actors": ["mc", "claire", "sasha"]
+      }
+    }
+  ]
+}

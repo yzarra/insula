@@ -1,0 +1,30 @@
+{
+  "id": "meet-claire",
+  "actors": ["mc", "claire"],
+  "beats": [
+    {
+      "type": "narrator",
+      "id": "5",
+      "lines": [
+        "You walk into a beautiful pond",
+        "An athletic looking blonde girl is standing there alone.",
+        "She lights up when she sees you, waving and smiling as you approach."
+      ],
+      "config": {
+        "background": "images/backgrounds/thePond.jpg"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "6",
+      "name": "Claire",
+      "text": "Hiiiii! I'm Claire, it's so nice to meet you!",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "happy",
+        "outfitCategory": "swimwear",
+        "actors": ["mc", "claire"]
+      }
+    }
+  ]
+}

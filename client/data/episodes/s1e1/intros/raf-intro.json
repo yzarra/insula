@@ -1,0 +1,22 @@
+{
+  "id": "intro_raf",
+  "name": "Raf",
+  "image": "images/characters/boyCelebs/Raf.jpg",
+  "background": "images/backgrounds/echoChamber.jpg",
+  "portraitSize": "large",
+  "dialogues": [
+    [
+      "Hey, I'm Raf. I'm 25, and I work in software development."
+    ],
+    [
+      "I like watching TV. I do HEMA in my free time. It's like fighting with historical swords and… I don't know."
+    ],
+    [
+      "It's not as cool as it sounds. Actually, I don't know if it sounds that cool.",
+      "… ."
+    ],
+    [
+      "Yeah, I hope one of the girls talks to me first."
+    ]
+  ]
+}
