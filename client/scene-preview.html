@@ -30,14 +30,14 @@
     </div>
   </details>
 
-  <script src="js/customizer-assets.js?v=3"></script>
+  <script src="js/customizer-assets.js?v=4"></script>
   <script src="js/character-definitions.js"></script>
   <script src="js/customizer-renderer.js?v=5"></script>
   <script src="js/expressions.js?v=5"></script>
-  <script src="js/character-renderer.js?v=3"></script>
+  <script src="js/character-renderer.js?v=4"></script>
   <script src="js/assets/asset-catalog.js?v=1"></script>
   <script src="js/stage.js"></script>
-  <script src="js/beats/beat-helpers.js?v=7"></script>
+  <script src="js/beats/beat-helpers.js?v=8"></script>
   <script>
     window.EpisodeEngine = {
       registerBeat(type, renderer) {
@@ -55,11 +55,14 @@
     };
   </script>
   <script src="js/beats/scene-beat.js?v=6"></script>
-  <script src="js/beats/dialogue-beat.js?v=6"></script>
+  <script src="js/beats/dialogue-beat.js?v=7"></script>
   <script>
     const previewContext = {
       async loadCharacter() {
         return (await apiGet()).character;
+      },
+      async loadOutfit() {
+        return null;
       },
       async getProfile() {
         return { name: "MC" };

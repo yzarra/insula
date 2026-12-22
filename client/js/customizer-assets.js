@@ -94,8 +94,8 @@ function outfitOptions(category, characterId = "mc") {
 }
 
 // Resolve the selected outfit by its saved outfit ID
-function normalizeOutfit(category, outfit) {
-  const options = outfitOptions(category);
+function normalizeOutfit(category, outfit, characterId = "mc") {
+  const options = outfitOptions(category, characterId);
   if (outfit && options.some(option => option.id === outfit.outfit_id)) return outfit.outfit_id;
   return options[0]?.id;
 }

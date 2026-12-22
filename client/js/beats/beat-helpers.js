@@ -167,7 +167,7 @@ async function playStageDialogueGroups(scene, beat, ctx, displayName) {
       const expressions = beat.expressions ?? beat.expression;
       const expression = Array.isArray(expressions) ? expressions[groupIndex] : expressions;
       const actor = scene.actors.get(CharacterDefinitions.get(speaker)?.id);
-      actor?.setOutfit(beat.outfitCategory);
+      await actor?.setOutfit(beat.outfitCategory);
       actor?.setExpression(expression);
       const p = document.createElement("p");
       p.textContent = beat.lines[groupIndex][lineIndex];
@@ -255,7 +255,7 @@ function playSceneDialogueGroups(scene, groups, onComplete, playerName = "") {
     if (speaker) {
       const actor = scene.actors.get(CharacterDefinitions.get(speaker)?.id);
       if (expression) actor?.setExpression(expression);
-      if (outfitCategory) actor?.setOutfit(outfitCategory);
+      if (outfitCategory) await actor?.setOutfit(outfitCategory);
     }
 
     if (expressions) {
@@ -264,9 +264,9 @@ function playSceneDialogueGroups(scene, groups, onComplete, playerName = "") {
       });
     }
     if (outfits) {
-      Object.entries(outfits).forEach(([actorId, actorOutfit]) => {
-        scene.actors.get(CharacterDefinitions.get(actorId)?.id)?.setOutfit(actorOutfit);
-      });
+      await Promise.all(Object.entries(outfits).map(([actorId, actorOutfit]) =>
+        scene.actors.get(CharacterDefinitions.get(actorId)?.id)?.setOutfit(actorOutfit)
+      ));
     }
   };
 

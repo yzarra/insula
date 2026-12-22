@@ -44,7 +44,7 @@ For `scene` beats, each click advances one line. An expression stays active unti
 { "speaker": "mc", "text": "Oh no.", "expressions": { "claire": "sad" } }
 ```
 
-The MC uses the appearance saved for the active game save. Claire, Sasha, Faith, and Kaleigh use their layered artwork and supported expressions; the boys currently use portraits. Supported MC expressions are `neutral`, `happy`, `sad`, `angry`, `shocked`, `annoyed`, and `embarrassed`. The MC's appearance and outfit options use stable IDs from the asset catalog.
+The MC uses the appearance and outfit saved for the active game save and outfit category. Claire, Sasha, Faith, and Kaleigh use their layered artwork and supported expressions; the boys currently use portraits. Supported MC expressions are `neutral`, `happy`, `sad`, `angry`, `shocked`, `annoyed`, and `embarrassed`. The MC's appearance and outfit options use stable IDs from the asset catalog.
 
 Store choices in `episodes/<episode-id>/choices/choice_<nn>.json` and reference them with `choose("8", "choice_01")`. Type branches use `episodes/<episode-id>/branches/branch_<nn>.json` and `branch("21", "branch_01")`. Reaction and branch groups may contain strings or objects such as `{ "speaker": "claire", "text": "Hi!", "expression": "happy", "outfitCategory": "swimwear" }`. Use `expressions` or `outfits` to update characters currently on stage.
 

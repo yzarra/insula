@@ -84,6 +84,21 @@ const CharacterRenderer = (() => {
 
     let renderedAppearance = null;
     let renderedOutfitCategory = null;
+    let renderContext = null;
+
+    // Render the character's layered outfit based on the specified category and context
+    async function renderLayeredOutfit(category, ctx) {
+      const saved = definition.appearance.source === "save" ? await ctx.loadOutfit(category) : null;
+      const character = wrapper.querySelector(".scene-character");
+      const layers = getLayerElements(character, `${definition.id}-`);
+      reloadLayers({
+        ...renderedAppearance,
+        outfitCategory: category,
+        outfitId: normalizeOutfit(category, saved, definition.appearance.catalogId)
+      }, layers, definition.appearance.catalogId);
+      expressionController.attach(renderedAppearance, layers);
+      renderedOutfitCategory = category;
+    }
 
     // Return the actor element and methods to render and set expressions
     return {
@@ -142,26 +157,17 @@ const CharacterRenderer = (() => {
         }
 
         // Render the character's appearance and outfit layers
-        const character = wrapper.querySelector(".scene-character");
-        const prefix = `${definition.id}-`;
-        const layers = getLayerElements(character, prefix);
         const categoryNames = { swimwear: "Swimwear", everyday: "Everyday", formal: "Formal", sleepwear: "Sleepwear" };
         const requestedCategory = categoryNames[String(actor.outfitCategory || definition.appearance.outfitCategory).toLowerCase()] || definition.appearance.outfitCategory;
         const outfitOptionsForCharacter = outfitOptions(requestedCategory, definition.appearance.catalogId);
         const initialCategory = outfitOptionsForCharacter.length ? requestedCategory : definition.appearance.outfitCategory;
-        const initialOptions = outfitOptions(initialCategory, definition.appearance.catalogId);
-        reloadLayers({
-          ...appearance,
-          outfitCategory: initialCategory,
-          outfitId: initialOptions[0]?.id
-        }, layers, definition.appearance.catalogId);
-        expressionController.attach(appearance, layers);
-        expressionController.setExpression(actor.expression || definition.defaultExpression);
         renderedAppearance = appearance;
-        renderedOutfitCategory = initialCategory;
+        renderContext = ctx;
+        await renderLayeredOutfit(initialCategory, ctx);
+        expressionController.setExpression(actor.expression || definition.defaultExpression);
       },
       // Set the character's outfit category
-      setOutfit(outfitCategory) {
+      async setOutfit(outfitCategory) {
         if (!outfitCategory) return;
         const normalizedCategory = String(outfitCategory).toLowerCase();
 
@@ -182,14 +188,7 @@ const CharacterRenderer = (() => {
           const options = outfitOptions(catalogCategory, definition.appearance.catalogId);
           const category = options.length ? catalogCategory : definition.appearance.outfitCategory;
           if (category === renderedOutfitCategory) return;
-          const categoryOptions = outfitOptions(category, definition.appearance.catalogId);
-          const outfitId = categoryOptions[0]?.id;
-          if (!outfitId) return;
-          renderedOutfitCategory = category;
-          const character = wrapper.querySelector(".scene-character");
-          const layers = getLayerElements(character, `${definition.id}-`);
-          reloadLayers({ ...renderedAppearance, outfitCategory: category, outfitId }, layers, definition.appearance.catalogId);
-          expressionController.attach(renderedAppearance, layers);
+          await renderLayeredOutfit(category, renderContext);
         }
       },
       // Set the character's expression

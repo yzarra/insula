@@ -38,7 +38,7 @@ async function renderDialogueBeat(container, beat, ctx) {
   const reusePortrait = previous && previous.key === portraitKey && previous.root.parentElement === container;
   if (reusePortrait) {
     renderedCharacter = previous.character;
-    renderedCharacter?.setOutfit(beat.outfitCategory || definition?.defaultOutfit);
+    await renderedCharacter?.setOutfit(beat.outfitCategory || definition?.defaultOutfit);
     container.querySelector("#dialogue-text").replaceChildren();
   } else {
     container.innerHTML = `
