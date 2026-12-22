@@ -34,6 +34,7 @@ const EpisodeEngine = (() => {
       return;
     }
 
+    // Load the episode data for the given episode ID
     try {
       episode = await EpisodeLoader.load(episodeId);
     } catch (error) {
@@ -43,6 +44,7 @@ const EpisodeEngine = (() => {
       return;
     }
 
+    // Initialize persistence, state, and navigation for the episode
     persistence = EpisodePersistence.create(save, session);
     state = EpisodeState.create(persistence);
     const savedBeatId = save.current_beat_id;
@@ -91,6 +93,7 @@ const EpisodeEngine = (() => {
 
   // Render the save's current beat or show episode completion
   function renderCurrentBeat() {
+    // If there is no current beat, show episode completion message
     if (navigation.currentBeatId == null) {
       container.innerHTML = `
         <div class="dialogue-box">

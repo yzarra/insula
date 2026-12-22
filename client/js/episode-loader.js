@@ -42,6 +42,7 @@ const EpisodeLoader = (() => {
     });
   }
 
+  // Load a JSON file for the episode, given its directory and ID
   async function loadEpisodeFile(episodeId, directory, id) {
     if (typeof id !== "string" || !/^[A-Za-z0-9_-]+$/.test(id)) {
       throw new Error(`Invalid ${directory} file ID "${id}".`);
@@ -51,6 +52,7 @@ const EpisodeLoader = (() => {
     return response.json();
   }
 
+  // Normalize a scene beat, ensuring it has the required fields and structure
   function normalizeSceneBeat(beat, sceneId) {
     if (!beat || typeof beat !== "object" || Array.isArray(beat)) {
       throw new Error(`Scene "${sceneId}" contains an invalid beat.`);

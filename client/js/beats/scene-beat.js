@@ -28,6 +28,7 @@ async function renderSceneBeat(container, beat, ctx) {
         sceneActors.get(CharacterDefinitions.get(actorId)?.id)?.setExpression(expression);
       });
 
+      // Update the speaker and text content for the current line
       speaker.textContent = resolveDialogueSpeakerName(line.speaker, playerName);
       text.textContent = (line.text || "").replaceAll("{name}", playerName || "you");
     } catch (error) {
