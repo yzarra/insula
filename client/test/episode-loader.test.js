@@ -101,6 +101,17 @@ async function test() {
   await currentContext.advance();
   assert(rendered.join(",") === "25,35" && resets.length === 1,
     "narration within a scene does not reset the stage");
+
+  save = { id: 1, current_beat_id: "16", state: {} };
+  rendered.length = 0;
+  resets.length = 0;
+  await EpisodeEngine.init("s1e1");
+  await currentContext.advance();
+  assert(rendered.join(",") === "16,17" && resets.length === 1,
+    "a choice at the start of the next scene preserves the stage");
+  await currentContext.advance();
+  assert(rendered.at(-1) === "18" && resets.length === 1,
+    "dialogue after the choice continues the same stage");
 }
 
 test().then(() => {

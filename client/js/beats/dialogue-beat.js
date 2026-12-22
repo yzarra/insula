@@ -72,7 +72,13 @@ async function renderDialogueBeat(container, beat, ctx) {
       portrait.appendChild(renderedCharacter.element);
       await renderedCharacter.render(ctx);
     }
-    container.dialoguePortrait = { key: portraitKey, root: container.querySelector("#beat-content"), character: renderedCharacter };
+    // Store the current dialogue portrait information for potential reuse
+    container.dialoguePortrait = {
+      key: portraitKey,
+      root: container.querySelector("#beat-content"),
+      character: renderedCharacter,
+      characterId: hasPortrait ? definition?.id : null
+    };
   }
 
   const portraitName = container.querySelector("#portrait-name");

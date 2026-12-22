@@ -4,7 +4,7 @@ Episodes use `dialogue()`, `narrator()`, `speaker()`, `scene()`, `intro()`, `cho
 
 ## Scene and intro files
 
-Use `scene("file-name")` to load `scenes/file-name.json`, and `intro("7", "file-name")` to load `intros/file-name.json` as a speaker beat with stable ID `"7"`. References are expanded in registration order. Each scene file contains a matching `id` and an ordered `beats` array. The scene's beats share a stage until another scene or intro begins.
+Use `scene("file-name")` to load `scenes/file-name.json`, and `intro("7", "file-name")` to load `intros/file-name.json` as a speaker beat with stable ID `"7"`. References are expanded in registration order. Each scene file contains a matching `id` and an ordered `beats` array. The scene's beats share a stage until another scene or intro begins. A scene that starts with a choice continues the preceding stage so the characters remain visible while the player chooses.
 
 ```js
 EpisodeAuthoring.register("s1e1", [

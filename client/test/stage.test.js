@@ -130,6 +130,24 @@ async function test() {
   for (let i = 0; i < 5; i++) await Promise.resolve();
   equal(container.dialogueScene.stage.slots, ["b", "d", "c"], "choice dialogue evicts least recent speaker");
 
+  loadScript("beats/choice-beat.js");
+  resetDialogueScene(container);
+  const options = makeElement();
+  extra.querySelector = () => options;
+  const portraitRoot = { parentElement: container };
+  container.dialoguePortrait = { root: portraitRoot, characterId: "a" };
+  const choiceCtx = {
+    ...ctx,
+    async loadChoice() { return { id: "choice", options: [{ id: "1", label: "Continue" }] }; },
+    getRecordedChoice() { return null; }
+  };
+  await renderers.choice(container, { choiceId: "choice" }, choiceCtx);
+  equal(container.dialogueScene.stage.slots, [null, "a", null], "choice brings the preceding portrait onto the stage");
+  assert(options.children.length === 1, "choice buttons remain available");
+  portraitRoot.parentElement = null;
+  await renderers.choice(container, { choiceId: "choice" }, choiceCtx);
+  equal(container.dialogueScene.stage.slots, [null, "a", null], "following choices preserve the existing stage");
+
   loadScript("episode-validator.js");
   await EpisodeValidator.validate({ beats: [{
     id: "1", type: "scene", lines: [

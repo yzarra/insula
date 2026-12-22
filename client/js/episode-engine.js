@@ -116,7 +116,7 @@ const EpisodeEngine = (() => {
     }
 
     if ((beat.sceneId ?? null) !== currentSceneId) {
-      if (beat.sceneId != null) resetDialogueScene(container);
+      if (beat.sceneId != null && beat.type !== "choice") resetDialogueScene(container);
       currentSceneId = beat.sceneId ?? null;
     }
 

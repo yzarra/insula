@@ -23,8 +23,11 @@ async function renderChoiceBeat(container, beat, ctx) {
 
   // Determine if any of the choice options contain dialogue that requires a scene
   const hasSceneDialogue = beat.options.some(option => hasSceneSpeakers(option.reaction));
-  if (container.dialogueScene?.root.parentElement === container || hasSceneDialogue) {
+  const portrait = container.dialoguePortrait;
+  const portraitCharacterId = portrait?.root.parentElement === container ? portrait.characterId : null;
+  if (container.dialogueScene?.root.parentElement === container || portraitCharacterId || hasSceneDialogue) {
     scene = await createDialogueScene(container, beat, ctx);
+    if (portraitCharacterId) await scene.showSpeaker(portraitCharacterId);
     textEl = scene.text;
     scene.extra.innerHTML = beat.prompt ? `<p>${sub(beat.prompt)}</p><div id="choice-options" class="quiz-options"></div>`
       : `<div id="choice-options" class="quiz-options"></div>`;
