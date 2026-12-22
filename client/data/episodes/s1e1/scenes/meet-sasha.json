@@ -1,19 +1,6 @@
 {
   "id": "meet-sasha",
-  "actors": ["mc", "claire", "sasha"],
   "beats": [
-    {
-      "type": "speaker",
-      "id": "11",
-      "name": "Claire",
-      "text": "Oh look! Another girl is coming out now!",
-      "config": {
-        "background": "images/backgrounds/thePond.jpg",
-        "expression": "shocked",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire"]
-      }
-    },
     {
       "type": "speaker",
       "id": "13",
@@ -22,8 +9,7 @@
       "config": {
         "background": "images/backgrounds/thePond.jpg",
         "expression": "flirty",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "sasha"]
+        "outfitCategory": "swimwear"
       }
     },
     {
@@ -34,8 +20,7 @@
       "config": {
         "background": "images/backgrounds/thePond.jpg",
         "expression": "flirty",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "sasha"]
+        "outfitCategory": "swimwear"
       }
     },
     {
@@ -46,8 +31,7 @@
       "config": {
         "background": "images/backgrounds/thePond.jpg",
         "expression": "annoyed",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "sasha"]
+        "outfitCategory": "swimwear"
       }
     },
     {
@@ -58,8 +42,7 @@
       "config": {
         "background": "images/backgrounds/thePond.jpg",
         "expression": "shocked",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "sasha"]
+        "outfitCategory": "swimwear"
       }
     }
   ]

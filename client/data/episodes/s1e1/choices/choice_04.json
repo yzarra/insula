@@ -1,7 +1,6 @@
 {
   "id": "choice_04",
   "background": "images/backgrounds/thePond.jpg",
-  "actors": ["mc", "claire", "faith", "sasha"],
   "options": [
     {
       "id": "1",

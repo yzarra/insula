@@ -1,8 +1,6 @@
 // Render a scene beat with background, actors, and dialogue
-
-// Render a scene beat with background, actors, and dialogue
 async function renderSceneBeat(container, beat, ctx) {
-  const scene = await createDialogueScene(container, beat, ctx);
+  const scene = await createDialogueScene(container, beat, ctx, true);
   const lines = Array.isArray(beat.lines) ? beat.lines : [];
   const playerName = (await ctx.getProfile())?.name || "";
   const sceneActors = scene.actors;
@@ -10,28 +8,38 @@ async function renderSceneBeat(container, beat, ctx) {
   const text = scene.text;
   const dialogueBox = scene.box;
   let lineIndex = 0;
+  let busy = false;
 
   // Show the current line in the dialogue box, updating the speaker and text, and setting expressions for actors
-  function showLine() {
+  async function showLine() {
     const line = lines[lineIndex];
     if (!line) {
       ctx.advance();
       return;
     }
 
-    // Apply each expression only when the corresponding character declares support for it.
-    const expressions = { ...(line.expressions || {}) };
-    if (line.speaker && line.expression) expressions[line.speaker] = line.expression;
-    Object.entries(expressions).forEach(([actorId, expression]) => {
-      sceneActors.get(String(actorId).toLowerCase())?.setExpression(expression);
-    });
+    busy = true;
+    try {
+      await scene.showSpeaker(line.speaker ?? null);
+      // Apply each expression only when the corresponding character declares support for it.
+      const expressions = { ...(line.expressions || {}) };
+      if (line.speaker && line.expression) expressions[line.speaker] = line.expression;
+      Object.entries(expressions).forEach(([actorId, expression]) => {
+        sceneActors.get(CharacterDefinitions.get(actorId)?.id)?.setExpression(expression);
+      });
 
-    speaker.textContent = resolveDialogueSpeakerName(line.speaker, playerName);
-    text.textContent = line.text || "";
+      speaker.textContent = resolveDialogueSpeakerName(line.speaker, playerName);
+      text.textContent = (line.text || "").replaceAll("{name}", playerName || "you");
+    } catch (error) {
+      text.textContent = error.message;
+    } finally {
+      busy = false;
+    }
   }
 
   // Advance to the next line in the dialogue, or advance the beat if there are no more lines
   function advanceLine() {
+    if (busy) return;
     lineIndex++;
     if (lineIndex >= lines.length) {
       ctx.advance();
@@ -49,7 +57,7 @@ async function renderSceneBeat(container, beat, ctx) {
     }
   };
 
-  showLine();
+  await showLine();
 }
 
 // Register the scene beat with the episode engine

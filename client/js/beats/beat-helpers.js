@@ -29,7 +29,7 @@ function resolveReactionGroups(reaction, state) {
 function resolveDialogueSpeakerName(speaker, playerName, fallback = "") {
   const definition = CharacterDefinitions.get(speaker);
   if (definition?.id === "mc") return playerName || fallback || definition.name;
-  return fallback || speaker || definition?.name || "";
+  return fallback || definition?.name || speaker || "";
 }
 
 // Play click-through groups for the text element
@@ -71,10 +71,19 @@ function playClickThroughGroups(textEl, clickTarget, groups, onComplete, onGroup
   };
 }
 
-// Create a scene presentation for dialogue embedded in choices or branches
-async function createDialogueScene(container, presentation, ctx) {
+// Reset the cached stage and its rendered actors when a new scene starts
+function resetDialogueScene(container) {
+  const cached = container.dialogueScene;
+  if (!cached) return;
+  resetStage(cached.stage);
+  cached.root.querySelector(".scene-stage").replaceChildren();
+  cached.entries.fill(null);
+  cached.scene.actors.clear();
+}
+
+// Create or reuse a scene presentation for dialogue, choices, or branches
+async function createDialogueScene(container, presentation, ctx, newScene = false) {
   applyBackground(presentation.background);
-  const actorList = Array.isArray(presentation.actors) ? presentation.actors : [];
   const previous = container.dialogueScene;
   if (!previous || previous.root.parentElement !== container) {
     container.innerHTML = `
@@ -89,10 +98,11 @@ async function createDialogueScene(container, presentation, ctx) {
     </div>
   `;
   
-  // Initialize the dialogue scene cache with the root element and empty entries
-  container.dialogueScene = {
+    // Initialize the dialogue scene cache with the root element and empty entries
+    container.dialogueScene = {
       root: container.querySelector(".scene"),
-      entries: [],
+      stage: createStage(),
+      entries: Array(3).fill(null),
       scene: {
         box: container.querySelector("#scene-dialogue-box"),
         speaker: container.querySelector("#scene-speaker"),
@@ -103,52 +113,100 @@ async function createDialogueScene(container, presentation, ctx) {
     };
   }
 
-  // Prepare the scene by clearing previous actors and setting up the stage and actor map
+  // Prepare the scene and stage, clearing previous actors only for a new scene
   const cached = container.dialogueScene;
   const scene = cached.scene;
-  const stage = cached.root.querySelector(".scene-stage");
-  const actors = new Map();
-  const available = [...cached.entries];
-  const entries = [];
+  const stageElement = cached.root.querySelector(".scene-stage");
+  if (newScene) resetDialogueScene(container);
   scene.box.onclick = null;
   scene.box.onkeydown = null;
   scene.speaker.textContent = "";
   scene.text.textContent = "";
   scene.extra.replaceChildren();
-  for (const [index, actor] of actorList.entries()) {
-    const normalized = CharacterRenderer.normalizeActor(actor, index);
-    const matchIndex = available.findIndex(entry => entry.id === normalized?.id && entry.characterId === normalized?.characterId);
-    const entry = matchIndex < 0 ? null : available.splice(matchIndex, 1)[0];
-    const renderedActor = entry?.actor || CharacterRenderer.createActor(actor, index, actorList.length);
-    if (entry) {
-      renderedActor.updatePosition(actor, index, actorList.length);
-      if (typeof actor === "object" && actor) {
-        if (actor.expression) renderedActor.setExpression(actor.expression);
-        if (actor.outfitCategory) renderedActor.setOutfit(actor.outfitCategory);
-      }
-    } else {
-      await renderedActor.render(ctx);
-    }
-    renderedActor.element.dataset.actorIndex = String(index);
-    entries.push({ id: normalized?.id, characterId: normalized?.characterId, actor: renderedActor });
+  // Add new speakers to the stage while preserving the positions of existing actors
+  scene.showSpeaker = async speaker => {
+    const definition = speaker == null || speaker === "" ? null : CharacterDefinitions.get(speaker);
+    if (speaker && !definition) throw new Error(`Unknown scene speaker "${speaker}".`);
+    const speakerId = definition?.id ?? null;
+    updateStage(cached.stage, speakerId);
+    if (speakerId == null) return;
+    const index = cached.stage.slots.indexOf(speakerId);
+    const previousActor = cached.entries[index];
+    if (previousActor?.id === speakerId) return;
 
-    if (renderedActor.id) {
-      actors.set(String(renderedActor.id).toLowerCase(), renderedActor);
-      actors.set(renderedActor.id, renderedActor);
+    // Render the new actor before fading out the actor being replaced
+    const actor = CharacterRenderer.createActor({
+      id: speakerId, characterId: speakerId, side: ["left", "center", "right"][index]
+    });
+    await actor.render(ctx);
+    if (previousActor) {
+      scene.actors.delete(previousActor.id);
+      previousActor.element.classList.add("scene-actor-exit");
+      previousActor.element.addEventListener("animationend", () => previousActor.element.remove(), { once: true });
     }
-    if (renderedActor.characterId) {
-      actors.set(String(renderedActor.characterId).toLowerCase(), renderedActor);
-      actors.set(renderedActor.characterId, renderedActor);
+    cached.entries[index] = actor;
+    scene.actors.set(speakerId, actor);
+    actor.element.classList.add("scene-actor-enter");
+    stageElement.appendChild(actor.element);
+  };
+  return scene;
+}
+
+// Play grouped dialogue while updating the stage and speaker expression for each line
+async function playStageDialogueGroups(scene, beat, ctx, displayName) {
+  let groupIndex = 0;
+  let lineIndex = 0;
+  let busy = false;
+  const speaker = beat.type === "narrator" ? null : (beat.characterId || beat.name || null);
+
+  async function showLine() {
+    busy = true;
+    try {
+      await scene.showSpeaker(speaker);
+      scene.speaker.textContent = speaker == null ? "" : displayName;
+      const expressions = beat.expressions ?? beat.expression;
+      const expression = Array.isArray(expressions) ? expressions[groupIndex] : expressions;
+      const actor = scene.actors.get(CharacterDefinitions.get(speaker)?.id);
+      actor?.setOutfit(beat.outfitCategory);
+      actor?.setExpression(expression);
+      const p = document.createElement("p");
+      p.textContent = beat.lines[groupIndex][lineIndex];
+      scene.text.appendChild(p);
+    } catch (error) {
+      scene.text.textContent = error.message;
+    } finally {
+      busy = false;
     }
   }
-  available.forEach(entry => entry.actor.element.remove());
-  entries.forEach((entry, index) => {
-    if (stage.children[index] !== entry.actor.element) stage.insertBefore(entry.actor.element, stage.children[index] || null);
-  });
-  stage.dataset.actorCount = String(actorList.length);
-  cached.entries = entries;
-  scene.actors = actors;
-  return scene;
+
+  scene.box.onclick = () => {
+    if (busy) return;
+    if (lineIndex < beat.lines[groupIndex].length - 1) {
+      lineIndex++;
+    } else {
+      groupIndex++;
+      lineIndex = 0;
+      if (groupIndex >= beat.lines.length) {
+        scene.box.onclick = null;
+        ctx.advance();
+        return;
+      }
+      scene.text.replaceChildren();
+    }
+    showLine();
+  };
+  await showLine();
+}
+
+// Check whether dialogue or conditional reaction groups contain a character speaker
+function hasSceneSpeakers(value) {
+  if (Array.isArray(value)) return value.some(hasSceneSpeakers);
+  if (typeof value === "string") {
+    const match = /^([^:]+):\s*/.exec(value);
+    return !!(match && CharacterDefinitions.get(match[1].trim()));
+  }
+  if (!value || typeof value !== "object") return false;
+  return !!value.speaker || (value.then != null && hasSceneSpeakers(value.then));
 }
 
 // Normalize and play text or object dialogue lines in a scene
@@ -156,7 +214,8 @@ function playSceneDialogueGroups(scene, groups, onComplete, playerName = "") {
   let groupIndex = 0;
   let lineIndex = 0;
 
-  const showLine = () => {
+  let busy = false;
+  const showLine = async () => {
     scene.extra.innerHTML = "";
     const group = groups[groupIndex] || [];
     const line = group[lineIndex];
@@ -174,7 +233,7 @@ function playSceneDialogueGroups(scene, groups, onComplete, playerName = "") {
 
     if (typeof line === "string") {
       const match = /^([^:]+):\s*(.*)$/.exec(line);
-      if (match) {
+      if (match && CharacterDefinitions.get(match[1].trim())) {
         speaker = match[1].trim();
         text = match[2];
       } else {
@@ -189,36 +248,46 @@ function playSceneDialogueGroups(scene, groups, onComplete, playerName = "") {
       outfits = line.outfits || null;
     }
 
+    await scene.showSpeaker(speaker || null);
     scene.speaker.textContent = resolveDialogueSpeakerName(speaker, playerName);
-    scene.text.textContent = text;
+    scene.text.textContent = text.replaceAll("{name}", playerName || "you");
 
     if (speaker) {
-      const actor = scene.actors.get(speaker) || scene.actors.get(String(speaker).toLowerCase());
+      const actor = scene.actors.get(CharacterDefinitions.get(speaker)?.id);
       if (expression) actor?.setExpression(expression);
       if (outfitCategory) actor?.setOutfit(outfitCategory);
     }
 
     if (expressions) {
       Object.entries(expressions).forEach(([actorId, actorExpression]) => {
-        (scene.actors.get(actorId) || scene.actors.get(String(actorId).toLowerCase()))?.setExpression(actorExpression);
+        scene.actors.get(CharacterDefinitions.get(actorId)?.id)?.setExpression(actorExpression);
       });
     }
     if (outfits) {
       Object.entries(outfits).forEach(([actorId, actorOutfit]) => {
-        (scene.actors.get(actorId) || scene.actors.get(String(actorId).toLowerCase()))?.setOutfit(actorOutfit);
+        scene.actors.get(CharacterDefinitions.get(actorId)?.id)?.setOutfit(actorOutfit);
       });
     }
   };
 
   scene.text.textContent = "";
   scene.speaker.textContent = "";
-  showLine();
+  async function renderLine() {
+    busy = true;
+    try {
+      await showLine();
+    } finally {
+      busy = false;
+    }
+  }
+  renderLine().catch(error => { scene.text.textContent = error.message; });
 
   function advance() {
+    if (busy) return;
     const group = groups[groupIndex] || [];
     if (lineIndex < group.length - 1) {
       lineIndex++;
-      showLine();
+      renderLine().catch(error => { scene.text.textContent = error.message; });
       return;
     }
     groupIndex++;
@@ -230,7 +299,7 @@ function playSceneDialogueGroups(scene, groups, onComplete, playerName = "") {
     }
     scene.text.textContent = "";
     scene.speaker.textContent = "";
-    showLine();
+    renderLine().catch(error => { scene.text.textContent = error.message; });
   }
 
   scene.box.onclick = advance;

@@ -1,6 +1,5 @@
 {
   "id": "sasha-convo",
-  "actors": ["mc", "claire", "sasha"],
   "beats": [
     {
       "type": "choose",
@@ -15,8 +14,7 @@
       "config": {
         "background": "images/backgrounds/thePond.jpg",
         "expression": "flirty",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "sasha"]
+        "outfitCategory": "swimwear"
       }
     },
     {
@@ -27,8 +25,7 @@
       "config": {
         "background": "images/backgrounds/thePond.jpg",
         "expression": "flirty",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "sasha"]
+        "outfitCategory": "swimwear"
       }
     },
     {
@@ -39,8 +36,7 @@
       "config": {
         "background": "images/backgrounds/thePond.jpg",
         "expression": "deadpan",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "sasha"]
+        "outfitCategory": "swimwear"
       }
     },
     {
@@ -64,8 +60,7 @@
       "config": {
         "background": "images/backgrounds/thePond.jpg",
         "expression": "happy",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "sasha", "faith"]
+        "outfitCategory": "swimwear"
       }
     }
   ]

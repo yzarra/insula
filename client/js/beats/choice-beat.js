@@ -7,6 +7,7 @@ async function renderChoiceBeat(container, beat, ctx) {
     return;
   }
 
+  // Load the player's profile and determine the main character's name for placeholder substitution
   const profile = await ctx.getProfile();
   const mcName = profile ? profile.name : "you";
   const sub = (text) => text.replace(/\{name\}/g, mcName);
@@ -20,7 +21,9 @@ async function renderChoiceBeat(container, beat, ctx) {
   let optionsEl;
   let scene = null;
 
-  if (Array.isArray(beat.actors) && beat.actors.length) {
+  // Determine if any of the choice options contain dialogue that requires a scene
+  const hasSceneDialogue = beat.options.some(option => hasSceneSpeakers(option.reaction));
+  if (container.dialogueScene?.root.parentElement === container || hasSceneDialogue) {
     scene = await createDialogueScene(container, beat, ctx);
     textEl = scene.text;
     scene.extra.innerHTML = beat.prompt ? `<p>${sub(beat.prompt)}</p><div id="choice-options" class="quiz-options"></div>`
@@ -46,6 +49,7 @@ async function renderChoiceBeat(container, beat, ctx) {
     }
   }
 
+  // Render the choice options as buttons and handle selection
   beat.options.forEach(opt => {
     const btn = document.createElement("button");
     btn.className = "option-btn";
@@ -54,6 +58,7 @@ async function renderChoiceBeat(container, beat, ctx) {
     optionsEl.appendChild(btn);
   });
 
+  // Check if a choice has already been recorded and show its reaction if so
   const recordedId = ctx.getRecordedChoice(beat.id);
   if (recordedId != null) {
     const recordedOption = beat.options.find(option => option.id === recordedId);
@@ -64,7 +69,7 @@ async function renderChoiceBeat(container, beat, ctx) {
     showReaction(recordedOption);
   }
 
-  // Apply the choice, show reactions, then advance or jump
+  // Apply the choice, show reactions, then advance or jump to the next beat
   async function selectOption(opt) {
     const buttons = optionsEl.querySelectorAll("button");
     buttons.forEach(button => { button.disabled = true; });
@@ -78,6 +83,7 @@ async function renderChoiceBeat(container, beat, ctx) {
     showReaction(opt);
   }
 
+  // Show the reaction for the selected choice option
   function showReaction(opt) {
     if (scene) scene.extra.innerHTML = "";
     else optionsEl.innerHTML = "";
@@ -87,6 +93,7 @@ async function renderChoiceBeat(container, beat, ctx) {
       else ctx.advance();
     };
 
+    // Resolve and prepare the reaction dialogue groups for display
     const rawGroups = resolveReactionGroups(opt.reaction, ctx.state);
     const groups = rawGroups.map(group => group.map(subLine));
 
@@ -95,6 +102,7 @@ async function renderChoiceBeat(container, beat, ctx) {
       return;
     }
 
+    // If there are no dialogue groups to display, proceed immediately
     if (scene) {
       scene.speaker.textContent = "";
       scene.text.textContent = "";

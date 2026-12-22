@@ -1,7 +1,6 @@
 {
   "id": "branch_01",
   "background": "images/backgrounds/thePond.jpg",
-  "actors": ["mc", "claire", "sasha"],
   "intro": [
     [
       { "speaker": "MC", "text": "If one of them's {type_pref} then I call dibs!", "expression": "happy" }

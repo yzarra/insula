@@ -38,6 +38,13 @@ const EpisodeValidator = (() => {
       }
     });
 
+    // Validate resume aliases to ensure they reference existing beats and do not conflict with beat IDs
+    for (const [source, target] of Object.entries(episode.resumeAliases || {})) {
+      if (!BEAT_ID_PATTERN.test(source) || beatIds.has(source) || !beatIds.has(target)) {
+        errors.push(`Invalid resume alias "${source}" → "${target}".`);
+      }
+    }
+
     // Validate each beat's structure, character references, expressions, and assets
     for (const [index, beat] of beats.entries()) {
       if (!beat || typeof beat !== "object") continue;
@@ -68,7 +75,7 @@ const EpisodeValidator = (() => {
           errors.push(`${location} references missing choice "${beat.choiceId}": ${error.message}`);
         }
       }
-
+      // if the beat is a type-branch, validate that the referenced branch exists and is valid
       if (beat.type === "type-branch") {
         if (typeof beat.branchId !== "string" || !/^[A-Za-z0-9_-]+$/.test(beat.branchId)) {
           errors.push(`${location} must reference a valid branch ID.`);
@@ -122,23 +129,11 @@ const EpisodeValidator = (() => {
       }
       // Validate the option's beat destinations and character/expression fields
       validateBeatDestinations(option, location, beatIds, errors);
+      // Validate line presentation data nested in choice reactions
       validateCharacterAndExpressionFields(option, location, errors, assetChecks);
     });
     // Validate any assets referenced by the choice or its options
     validateAssets(choice, `choice "${choiceId}"`, errors, assetChecks);
-
-    // Validate optional actors and line presentation data on the choice
-    if (Array.isArray(choice.actors)) {
-      const lines = [];
-      choice.options.forEach(option => {
-        if (Array.isArray(option.reaction)) {
-          option.reaction.forEach(item => {
-            if (Array.isArray(item)) lines.push(...item);
-          });
-        }
-      });
-      validateScene({ type: "scene", actors: choice.actors, lines }, `choice "${choiceId}"`, errors, assetChecks);
-    }
   }
 
   // Validate that a beat or option's destination fields reference valid beat IDs
@@ -171,80 +166,33 @@ const EpisodeValidator = (() => {
       validateCharacterId(value.name, `${location} speaker`, errors);
     }
 
-    // If the value is a scene, validate its actors and lines; otherwise, validate expression fields
-    if (value.type === "scene" && Array.isArray(value.actors)) {
-      validateScene(value, location, errors, assetChecks);
-    } else {
-      if (Array.isArray(value.actors)) {
-        validateScene({ actors: value.actors, lines: [] }, location, errors, assetChecks);
-      }
-      EXPRESSION_FIELDS.forEach(field => {
-        if (Object.prototype.hasOwnProperty.call(value, field)) {
-          validateExpression(value[field], value.characterId || value.name || value.speaker || value.id, location, errors);
-        }
-      });
+    // Validate each line's speaker against the known character definitions
+    if (value.speaker != null && value.speaker !== "") {
+      validateCharacterId(value.speaker, `${location} speaker`, errors);
     }
-
-    // Recursively validate child objects, skipping actors and lines since they are handled separately
-    Object.entries(value).forEach(([key, child]) => {
-      if (key !== "actors" && key !== "lines") {
-        validateCharacterAndExpressionFields(child, `${location}.${key}`, errors, assetChecks);
-      }
-    });
-  }
-
-  // Validate a scene's actors, lines, and assets, ensuring that actors have valid character IDs and expressions, and that lines reference known actors
-  function validateScene(scene, location, errors, assetChecks) {
-    if (!Array.isArray(scene.actors) || scene.actors.length === 0) {
-      errors.push(`${location} must define at least one scene actor.`);
-      return;
-    }
-
-    // Validate each actor's ID, characterId, expressions, and assets, ensuring that IDs are unique and character IDs are known
-    const actorIds = new Set();
-    const actorsById = new Map();
-    // Validate each actor's ID, characterId, expressions, and assets, ensuring that IDs are unique and character IDs are known
-    scene.actors.forEach((actor, index) => {
-      const actorLocation = `${location} actor ${index + 1}`;
-      // Validate that the actor is an object with a valid ID
-      const actorId = typeof actor === "string" ? actor : actor?.id;
-      if (typeof actorId !== "string" || !actorId) {
-        errors.push(`${actorLocation} must have an ID.`);
-        return;
-      }
-      // Check for duplicate actor IDs
-      const normalizedId = actorId.toLowerCase();
-      if (actorIds.has(normalizedId)) errors.push(`${location} has duplicate actor ID "${actorId}".`);
-      actorIds.add(normalizedId);
-      // Validate the actor's characterId, expressions, and assets, ensuring that character IDs are known and expressions are supported
-      const characterId = actor.characterId || actorId;
-      const definition = validateCharacterId(characterId, `${actorLocation} ID "${characterId}"`, errors);
-      actorsById.set(normalizedId, definition);
-      if (actor.characterId) actorsById.set(actor.characterId.toLowerCase(), definition);
-      if (actor.expression) validateExpression(actor.expression, characterId, actorLocation, errors);
-      validateAssets(actor, actorLocation, errors, assetChecks);
-    });
-
-    // Validate each line's speaker, expression, and expressions fields, ensuring that speakers reference known actors and expressions are supported
-    if (!Array.isArray(scene.lines)) {
+    // Validate scene lines and expression fields without requiring a per-scene actor list
+    if (value.type === "scene" && !Array.isArray(value.lines)) {
       errors.push(`${location} lines must be an array.`);
-      return;
     }
-    // Validate each line's speaker, expression, and expressions fields, ensuring that speakers reference known actors and expressions are supported
-    scene.lines.forEach((line, index) => {
-      if (!line || typeof line !== "object") return;
-      const lineLocation = `${location} line ${index + 1}`;
-      if (line.speaker && !actorsById.has(String(line.speaker).toLowerCase())) {
-        errors.push(`${lineLocation} references unknown actor "${line.speaker}".`);
-      }
-      if (line.expression) { // validate the line's expression if it exists
-        validateExpression(line.expression, line.speaker, lineLocation, errors);
-      }
-      if (line.expressions && typeof line.expressions === "object") {
-        Object.entries(line.expressions).forEach(([actorId, expression]) => {
-          if (!actorsById.has(actorId.toLowerCase())) errors.push(`${lineLocation} references unknown actor "${actorId}".`);
-          validateExpression(expression, actorId, lineLocation, errors);
+    if (value.expression != null) {
+      validateExpression(value.expression, value.characterId || value.name || value.speaker || value.id, location, errors);
+    }
+    if (value.expressions != null) {
+      if (Array.isArray(value.expressions) || typeof value.expressions === "string") {
+        validateExpression(value.expressions, value.characterId || value.name || value.speaker || value.id, location, errors);
+      } else if (typeof value.expressions === "object") {
+        Object.entries(value.expressions).forEach(([id, expression]) => {
+          validateCharacterId(id, `${location} expression`, errors);
+          validateExpression(expression, id, location, errors);
         });
+      } else {
+        errors.push(`${location} has invalid expressions.`);
+      }
+    }
+    // Recursively validate child objects and lines; expression fields are handled above
+    Object.entries(value).forEach(([key, child]) => {
+      if (!EXPRESSION_FIELDS.includes(key)) {
+        validateCharacterAndExpressionFields(child, `${location}.${key}`, errors, assetChecks);
       }
     });
   }
@@ -294,7 +242,7 @@ const EpisodeValidator = (() => {
       assetChecks.get(path).push(`${location}.${field} (${reference})`);
     });
     Object.entries(value).forEach(([key, child]) => {
-      if (key !== "actors" && key !== "lines") validateAssets(child, `${location}.${key}`, errors, assetChecks);
+      validateAssets(child, `${location}.${key}`, errors, assetChecks);
     });
   }
 
@@ -332,23 +280,7 @@ const EpisodeValidator = (() => {
         }
       });
     }
-    if (Array.isArray(branch.actors)) {
-      const lines = [];
-      if (Array.isArray(branch.intro)) {
-        branch.intro.forEach(group => {
-          if (Array.isArray(group)) lines.push(...group);
-        });
-      }
-      if (branch.branches) {
-        Object.values(branch.branches).forEach(groups => {
-          if (!Array.isArray(groups)) return;
-          groups.forEach(group => {
-            if (Array.isArray(group)) lines.push(...group);
-          });
-        });
-      }
-      validateScene({ type: "scene", actors: branch.actors, lines }, `branch "${branchId}"`, errors, assetChecks);
-    }
+    validateCharacterAndExpressionFields(branch, `branch "${branchId}"`, errors, assetChecks);
     validateAssets(branch, `branch "${branchId}"`, errors, assetChecks);
   }
 

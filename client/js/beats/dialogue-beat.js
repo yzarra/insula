@@ -5,33 +5,34 @@ async function renderDialogueBeat(container, beat, ctx) {
   // variables
   const hasPortrait = !!beat.name;
   const definition = CharacterDefinitions.get(beat.characterId || beat.name);
-  const playerName = definition?.id === "mc" ? (await ctx.getProfile())?.name : "";
-  const displayName = resolveDialogueSpeakerName(beat.characterId || beat.name, playerName, beat.name || definition?.name);
   const hasIllustratedCharacter = ["layered", "illustrated"].includes(definition?.renderer);
-  const hasSceneCast = Array.isArray(beat.actors) && beat.actors.length > 0;
   const sizeClass = beat.portraitSize === "large" ? "large" : "";
   let renderedCharacter = null;
 
-  // If there is a scene cast, create and render the dialogue scene with actors and expressions
-  if (hasSceneCast) {
+  // Load the player's name when the MC speaks or dialogue contains a name placeholder
+  const needsPlayerName = definition?.id === "mc" ||
+    beat.lines?.some(group => group.some(line => typeof line === "string" && line.includes("{name}")));
+  const playerName = needsPlayerName ? (await ctx.getProfile())?.name : "";
+  const displayName = resolveDialogueSpeakerName(beat.characterId || beat.name, playerName, beat.name || definition?.name);
+
+  // Replace name placeholders in the dialogue with the player's saved name
+  if (needsPlayerName) {
+    beat = {
+      ...beat,
+      lines: beat.lines.map(group => group.map(line => line.replaceAll("{name}", playerName || "you")))
+    };
+  }
+
+  // Create or reuse the dialogue scene for speakers and narration in an active scene
+  const activeScene = container.dialogueScene?.root.parentElement === container;
+  const hasSpeaker = beat.type !== "narrator" && !!(beat.characterId || beat.name);
+  if ((activeScene && !hasSpeaker) || (!sizeClass && (hasSpeaker || activeScene || beat.type === "speaker"))) {
     const scene = await createDialogueScene(container, beat, ctx);
-    scene.speaker.textContent = displayName;
-    const speakerId = beat.characterId || definition?.id || beat.name;
-    playClickThroughGroups(
-      scene.text,
-      scene.box,
-      beat.lines,
-      () => ctx.advance(),
-      groupIndex => {
-        const expressions = beat.expressions ?? beat.expression;
-        const expression = Array.isArray(expressions) ? expressions[groupIndex] : expressions;
-        (scene.actors.get(speakerId) || scene.actors.get(String(speakerId).toLowerCase()))?.setExpression(expression);
-      }
-    );
+    await playStageDialogueGroups(scene, beat, ctx, displayName);
     return;
   }
 
-  // If there is no scene cast, render the dialogue portrait and box for a single character
+  // Otherwise, render the dialogue portrait and box for a single character
   const portraitKey = JSON.stringify([beat.name, beat.characterId, beat.image, sizeClass]);
   const previous = container.dialoguePortrait;
   const reusePortrait = previous && previous.key === portraitKey && previous.root.parentElement === container;

@@ -1,6 +1,5 @@
 {
   "id": "meet-claire",
-  "actors": ["mc", "claire"],
   "beats": [
     {
       "type": "narrator",
@@ -22,8 +21,7 @@
       "config": {
         "background": "images/backgrounds/thePond.jpg",
         "expression": "happy",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire"]
+        "outfitCategory": "swimwear"
       }
     }
   ]

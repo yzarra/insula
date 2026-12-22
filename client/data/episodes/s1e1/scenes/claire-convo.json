@@ -1,28 +1,37 @@
 {
   "id": "claire-convo",
-  "actors": ["mc", "claire"],
   "beats": [
     {
       "type": "choose",
-      "id": "7",
+      "id": "8",
       "choiceFile": "choices/choice_01.json"
     },
     {
       "type": "speaker",
-      "id": "8",
+      "id": "9",
       "name": "Claire",
       "text": "I'm so excited to meet all the girls!",
       "config": {
         "background": "images/backgrounds/thePond.jpg",
         "expression": "happy",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire"]
+        "outfitCategory": "swimwear"
       }
     },
     {
       "type": "choose",
-      "id": "9",
+      "id": "10",
       "choiceFile": "choices/choice_02.json"
+    },
+    {
+      "type": "speaker",
+      "id": "11",
+      "name": "Claire",
+      "text": "Oh look! Another girl is coming out now!",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "shocked",
+        "outfitCategory": "swimwear"
+      }
     }
   ]
 }

@@ -6,7 +6,7 @@
   <title>Insula — Scene Preview</title>
   <link rel="stylesheet" href="css/episode.css" />
   <link rel="stylesheet" href="css/customizer.css?v=2" />
-  <link rel="stylesheet" href="css/scene.css?v=19" />
+  <link rel="stylesheet" href="css/scene.css?v=20" />
   <link rel="stylesheet" href="css/cast.css?v=3" />
   <link rel="stylesheet" href="css/scene-preview.css?v=1" />
 </head>
@@ -36,7 +36,8 @@
   <script src="js/expressions.js?v=5"></script>
   <script src="js/character-renderer.js?v=3"></script>
   <script src="js/assets/asset-catalog.js?v=1"></script>
-  <script src="js/beats/beat-helpers.js?v=4"></script>
+  <script src="js/stage.js"></script>
+  <script src="js/beats/beat-helpers.js?v=7"></script>
   <script>
     window.EpisodeEngine = {
       registerBeat(type, renderer) {
@@ -53,8 +54,8 @@
       return { character: saved || fallback };
     };
   </script>
-  <script src="js/beats/scene-beat.js?v=4"></script>
-  <script src="js/beats/dialogue-beat.js?v=3"></script>
+  <script src="js/beats/scene-beat.js?v=6"></script>
+  <script src="js/beats/dialogue-beat.js?v=5"></script>
   <script>
     const previewContext = {
       async loadCharacter() {
@@ -85,14 +86,6 @@
           await renderSceneBeat(container, {
             type: "scene",
             background: "background.pond",
-            actors: [{
-              id: actorId,
-              characterId: definition.id,
-              name: definition.name,
-              side: "center",
-              expression: "neutral",
-              outfitCategory: definition.defaultOutfit || "swimwear"
-            }],
             lines: [{ speaker: actorId, text: "Regular scene framing", expression: "neutral" }]
           }, previewContext);
           return;

@@ -1,22 +1,20 @@
 {
   "id": "faith-convo",
-  "actors": ["mc", "claire", "sasha", "faith"],
   "beats": [
     {
       "type": "speaker",
-      "id": "24",
+      "id": "25",
       "name": "Claire",
       "text": "Hiii! It's nice to meet you! I'm Claire!",
       "config": {
         "background": "images/backgrounds/thePond.jpg",
         "expression": "flirty",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "faith", "sasha"]
+        "outfitCategory": "swimwear"
       }
     },
     {
       "type": "narrator",
-      "id": "25",
+      "id": "35",
       "text": "The girls stick out their hands, and Claire quickly shakes Faith's back.",
       "config": {
         "background": "images/backgrounds/thePond.jpg"
@@ -24,144 +22,133 @@
     },
     {
       "type": "speaker",
-      "id": "26",
+      "id": "36",
       "name": "Faith",
       "text": "I'm Faith, nice to meet you, Claire.",
       "config": {
         "background": "images/backgrounds/thePond.jpg",
         "expression": "flirty",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "faith", "sasha"]
-      }
-    },
-    {
-      "type": "speaker",
-      "id": "27",
-      "name": "Sasha",
-      "text": "Ooh handshake, smart way to dodge the hug",
-      "config": {
-        "background": "images/backgrounds/thePond.jpg",
-        "expression": "happy",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "faith", "sasha"]
-      }
-    },
-    {
-      "type": "choose",
-      "id": "28",
-      "choiceFile": "choices/choice_04.json"
-    },
-    {
-      "type": "speaker",
-      "id": "29",
-      "name": "Claire",
-      "text": "Oh! I'm really sorry! I didn't know! I feel really bad!",
-      "config": {
-        "background": "images/backgrounds/thePond.jpg",
-        "expression": "shocked",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "faith", "sasha"]
-      }
-    },
-    {
-      "type": "speaker",
-      "id": "30",
-      "name": "MC",
-      "text": "I'm sorry Faith, there's a bit of drama over the hugging stuff",
-      "config": {
-        "background": "images/backgrounds/thePond.jpg",
-        "expression": "embarrassed",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "faith", "sasha"]
-      }
-    },
-    {
-      "type": "speaker",
-      "id": "31",
-      "name": "Faith",
-      "text": "Oh really? I don't know, I'm a hugger",
-      "config": {
-        "background": "images/backgrounds/thePond.jpg",
-        "expression": "happy",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "faith", "sasha"]
-      }
-    },
-    {
-      "type": "speaker",
-      "id": "32",
-      "name": "Sasha",
-      "text": "Handshake and all?",
-      "config": {
-        "background": "images/backgrounds/thePond.jpg",
-        "expression": "deadpan",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "faith", "sasha"]
-      }
-    },
-    {
-      "type": "speaker",
-      "id": "33",
-      "name": "Faith",
-      "text": "Well I don't know, I think a handshake is normal when you first meet people",
-      "config": {
-        "background": "images/backgrounds/thePond.jpg",
-        "expression": "flirty",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "faith", "sasha"]
-      }
-    },
-    {
-      "type": "speaker",
-      "id": "34",
-      "name": "Sasha",
-      "text": "If you're the First Lady, maybe",
-      "config": {
-        "background": "images/backgrounds/thePond.jpg",
-        "expression": "deadpan",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "faith", "sasha"]
-      }
-    },
-    {
-      "type": "speaker",
-      "id": "35",
-      "name": "Claire",
-      "text": "I hug everyone!",
-      "config": {
-        "background": "images/backgrounds/thePond.jpg",
-        "expression": "sad",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "faith", "sasha"]
-      }
-    },
-    {
-      "type": "speaker",
-      "id": "36",
-      "name": "Faith",
-      "text": "You can hug me!",
-      "config": {
-        "background": "images/backgrounds/thePond.jpg",
-        "expression": "happy",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "faith", "sasha"]
+        "outfitCategory": "swimwear"
       }
     },
     {
       "type": "speaker",
       "id": "37",
+      "name": "Sasha",
+      "text": "Ooh handshake, smart way to dodge the hug",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "happy",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "choose",
+      "id": "38",
+      "choiceFile": "choices/choice_04.json"
+    },
+    {
+      "type": "speaker",
+      "id": "39",
+      "name": "Claire",
+      "text": "Oh! I'm really sorry! I didn't know! I feel really bad!",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "shocked",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "40",
+      "name": "MC",
+      "text": "I'm sorry Faith, there's a bit of drama over the hugging stuff",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "embarrassed",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "41",
+      "name": "Faith",
+      "text": "Oh really? I don't know, I'm a hugger",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "happy",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "42",
+      "name": "Sasha",
+      "text": "Handshake and all?",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "deadpan",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "43",
+      "name": "Faith",
+      "text": "Well I don't know, I think a handshake is normal when you first meet people",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "flirty",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "44",
+      "name": "Sasha",
+      "text": "If you're the First Lady, maybe",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "deadpan",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "45",
+      "name": "Claire",
+      "text": "I hug everyone!",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "sad",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "46",
+      "name": "Faith",
+      "text": "You can hug me!",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "happy",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "47",
       "name": "Claire",
       "text": "Oh, okay!",
       "config": {
         "background": "images/backgrounds/thePond.jpg",
         "expression": "happy",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "faith", "sasha"]
+        "outfitCategory": "swimwear"
       }
     },
     {
       "type": "narrator",
-      "id": "38",
+      "id": "48",
       "text": "The two girls laugh and then hug briefly.",
       "config": {
         "background": "images/backgrounds/thePond.jpg"
@@ -169,36 +156,34 @@
     },
     {
       "type": "speaker",
-      "id": "39",
+      "id": "49",
       "name": "MC",
       "text": "I'm {name}, by the way",
       "config": {
         "background": "images/backgrounds/thePond.jpg",
         "expression": "happy",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "faith", "sasha"]
+        "outfitCategory": "swimwear"
       }
     },
     {
       "type": "speaker",
-      "id": "40",
+      "id": "50",
       "name": "Faith",
       "text": "Nice to meet you too, {name}",
       "config": {
         "background": "images/backgrounds/thePond.jpg",
         "expression": "flirty",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "faith", "sasha"]
+        "outfitCategory": "swimwear"
       }
     },
     {
       "type": "choose",
-      "id": "41",
+      "id": "51",
       "choiceFile": "choices/choice_05.json"
     },
     {
       "type": "narrator",
-      "id": "42",
+      "id": "52",
       "text": "*Kaleigh enters*",
       "config": {
         "background": "images/backgrounds/thePond.jpg"
@@ -206,14 +191,13 @@
     },
     {
       "type": "speaker",
-      "id": "43",
+      "id": "53",
       "name": "Kaleigh",
       "text": "Hey! I'm Kaleigh!",
       "config": {
         "background": "images/backgrounds/thePond.jpg",
         "expression": "happy",
-        "outfitCategory": "swimwear",
-        "actors": ["mc", "claire", "sasha", "faith", "kaleigh"]
+        "outfitCategory": "swimwear"
       }
     }
   ]

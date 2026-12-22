@@ -1,54 +1,51 @@
 # Episode Authoring
 
-Episodes are authored as JavaScript data with `dialogue()`, `narrator()`, `speaker()`, `scene()`, `choose()`, and `beat()` helpers. Each episode must register its ordered beat list with `EpisodeAuthoring.register()`. Helpers return plain beat objects consumed by the runtime. Keep episode files declarative and do not add runtime logic to them.
+Episodes use `dialogue()`, `narrator()`, `speaker()`, `scene()`, `intro()`, `choose()`, and `beat()` helpers. Register the ordered beats with `EpisodeAuthoring.register()`. Keep episode files declarative.
+
+## Scene and intro files
+
+Use `scene("file-name")` to load `scenes/file-name.json`, and `intro("7", "file-name")` to load `intros/file-name.json` as a speaker beat with stable ID `"7"`. References are expanded in registration order. Each scene file contains a matching `id` and an ordered `beats` array. The scene's beats share a stage until another scene or intro begins.
 
 ```js
-const mc = "mc";
-const claire = "claire";
-
 EpisodeAuthoring.register("s1e1", [
-  dialogue("1", [["Welcome to Insula."]]),
-  narrator("2", [["The day begins."]], { background: "images/backgrounds/thePond.jpg" }),
-  scene("3", {
-    background: "images/backgrounds/thePond.jpg",
-    actors: [mc, claire],
-    lines: [{ speaker: "MC", text: "Here we go.", expression: "happy" }]
-  }),
-  choose("4", "choice_01"),
-  beat("5", "customizer")
+  scene("meet-claire"),
+  intro("7", "claire-intro"),
+  scene("claire-convo")
 ]);
 ```
 
-Every beat must have a unique, stable numeric-string `id` within its episode, such as `"1"` or `"2"`. Saves store the current beat ID, so keep IDs unchanged when adding, rearranging, or editing beats; assign new beats an unused number. Use `ctx.jumpTo("12")` for direct jumps; ordinary progression uses the next beat in the episode file.
+In scene files, dialogue beats use `text` or `lines`, with presentation properties in `config`. Use `type: "choose"` and `choiceFile: "choices/choice_01.json"` for a choice, `type: "branch"` and `branchFile` for a type branch, or `type: "beat"` and `beatType` for another renderer. Intro files contain `name`, `dialogues` (groups of strings), and optional presentation properties such as `background`, `portraitSize`, and `expressions`. `{name}` in dialogue is replaced with the saved player name.
 
-Store each choice in `episodes/<episode-id>/choices/choice_<nn>.json` and reference it with `choose("8", "choice_01")`. Choice files own their background, prompt, options, reactions, and consequences.
-Type branches are stored similarly in `episodes/<episode-id>/branches/branch_<nn>.json` and referenced with `branch("21", "branch_01")`. Branch files own their background, intro, profile-preference branches, and compatibility effects.
-
-Episodes are validated when loaded. The validator checks unique numeric-string beat IDs, choice files and IDs, beat destinations, scene character and actor references, supported expressions, and referenced backgrounds and images. Validation errors are shown before the episode starts.
-
-## Expression Scene
-
-Use an `actors` array on a `speaker` or `scene` beat to show characters together. Define a character ID once per episode, then list the characters present in each beat:
+For an inline scene beat, pass its options as the second argument:
 
 ```js
-speaker("6", [["Hi!"]], {
-  name: "Claire",
-  background: "images/backgrounds/thePond.jpg",
-  actors: [mc, claire],
-  expression: "happy"
-});
+EpisodeAuthoring.register("s1e1", [
+  scene("1", {
+    background: "images/backgrounds/thePond.jpg",
+    lines: [
+      { speaker: "mc", text: "Here we go.", expression: "happy" },
+      { speaker: null, text: "Claire waves." },
+      { speaker: "claire", text: "Hello!" }
+    ]
+  }),
+  choose("2", "choice_01")
+]);
 ```
 
-The MC uses the appearance saved for the active game save. Claire, Sasha, Faith, and Kaleigh use their layered artwork and supported expressions; the boys currently use portraits. Actors are positioned in the order listed. Actor objects can still specify `side`, `expression`, or `outfitCategory` when needed.
+Every expanded beat and intro must have a unique, stable numeric-string `id` within its episode. Saves store the current beat ID, so keep IDs unchanged when adding, rearranging, or editing beats. Use `ctx.jumpTo("12")` for direct jumps. If an obsolete beat must be removed, an episode may register a `resumeAliases` map from its old ID to an existing replacement ID.
 
-For `scene` beats, each click advances one line. An expression stays active until another line changes it. Put `expression` on a line to change its speaker, or use `expressions` when a line should update more than one actor:
+## Dialogue stage
+
+Characters enter automatically when they speak. The three fixed slots fill center, left, then right. Once full, a new speaker replaces the character who spoke least recently; the other characters stay in place. Narration does not change the stage. A new `scene` beat starts with an empty stage. Speaker beats and choice or branch dialogue can continue the current stage without an actors list.
+
+For `scene` beats, each click advances one line. An expression stays active until another line changes it. Put `expression` on a line to change its speaker, or use `expressions` to update other characters currently on stage:
 
 ```json
-{ "speaker": "MC", "text": "Oh no.", "expressions": { "MC": "sad" } }
+{ "speaker": "mc", "text": "Oh no.", "expressions": { "claire": "sad" } }
 ```
 
-Supported MC expressions are `neutral`, `happy`, `sad`, `angry`, `shocked`, `annoyed`, and `embarrassed`. `side` can be `left`, `center`, or `right`. Existing `dialogue`, `narrator`, and `speaker` beats remain supported and do not need to be converted.
+The MC uses the appearance saved for the active game save. Claire, Sasha, Faith, and Kaleigh use their layered artwork and supported expressions; the boys currently use portraits. Supported MC expressions are `neutral`, `happy`, `sad`, `angry`, `shocked`, `annoyed`, and `embarrassed`. The MC's appearance and outfit options use stable IDs from the asset catalog.
 
-The MC's appearance and outfit options are stored using stable IDs from the asset catalog. Numeric appearance values are not supported.
+Store choices in `episodes/<episode-id>/choices/choice_<nn>.json` and reference them with `choose("8", "choice_01")`. Type branches use `episodes/<episode-id>/branches/branch_<nn>.json` and `branch("21", "branch_01")`. Reaction and branch groups may contain strings or objects such as `{ "speaker": "claire", "text": "Hi!", "expression": "happy", "outfitCategory": "swimwear" }`. Use `expressions` or `outfits` to update characters currently on stage.
 
-Choice and branch JSON files may also define `actors` to render a scene behind their dialogue. JSON uses character ID strings, for example `"actors": ["mc", "claire"]`. Reaction and branch dialogue groups may contain strings or objects such as `{ "speaker": "Claire", "text": "Hi!", "expression": "happy", "outfitCategory": "swimwear" }`. Use `expressions` or `outfits` objects to update multiple actors on one line.
+Episodes are validated when loaded. Validation checks beat and choice IDs, destinations, character references, supported expressions, and referenced backgrounds and images. Errors are shown before the episode starts.

@@ -7,6 +7,7 @@ const EpisodeEngine = (() => {
   let persistence = null;
   let state = null;
   let navigation = null;
+  let currentSceneId = null;
 
   // Register a renderer for one beat type
   function registerBeat(type, renderFn) {
@@ -44,10 +45,17 @@ const EpisodeEngine = (() => {
 
     persistence = EpisodePersistence.create(save, session);
     state = EpisodeState.create(persistence);
-    const initialBeatId = save.current_beat_id || episode.beats[0]?.id || null;
+    const savedBeatId = save.current_beat_id;
+    const initialBeatId = episode.resumeAliases?.[savedBeatId] ?? savedBeatId ?? episode.beats[0]?.id ?? null;
+    currentSceneId = null;
     navigation = EpisodeNavigation.create(episode.beats, initialBeatId, persistence, renderCurrentBeat);
-    if (save.current_beat_id == null && initialBeatId != null) {
-      await persistence.saveBeatPosition(initialBeatId);
+    if (initialBeatId != null && initialBeatId !== savedBeatId) {
+      try {
+        await persistence.saveBeatPosition(initialBeatId);
+      } catch (error) {
+        container.textContent = `Error saving progress: ${error.message}`;
+        return;
+      }
     }
     renderCurrentBeat();
   }
@@ -104,6 +112,11 @@ const EpisodeEngine = (() => {
       return;
     }
 
+    if ((beat.sceneId ?? null) !== currentSceneId) {
+      if (beat.sceneId != null) resetDialogueScene(container);
+      currentSceneId = beat.sceneId ?? null;
+    }
+
     // Find the renderer for this beat type and call it
     const renderFn = renderers[beat.type];
     if (!renderFn) {
@@ -111,7 +124,13 @@ const EpisodeEngine = (() => {
       return;
     }
     // Render the beat with the renderer function and a context object
-    renderFn(container, beat, makeCtx());
+    try {
+      Promise.resolve(renderFn(container, beat, makeCtx())).catch(error => {
+        container.textContent = `Error rendering beat "${beat.id}": ${error.message}`;
+      });
+    } catch (error) {
+      container.textContent = `Error rendering beat "${beat.id}": ${error.message}`;
+    }
   }
 
   return { registerBeat, init };

@@ -10,31 +10,32 @@ EpisodeAuthoring.register("s1e1", [
 
   // #3 - Meet Claire
   scene("meet-claire"),
-  intro("claire-intro"),
+  intro("7", "claire-intro"),
   scene("claire-convo"),
 
   // #4 - Meet Sasha
+  intro("12", "sasha-intro"),
   scene("meet-sasha"),
-  intro("sasha-intro"),
   scene("sasha-convo"),
 
   // #5 - Meet Faith
+  intro("24", "faith-intro"),
   scene("faith-convo"),
-  intro("faith-intro"),
 
   // #6 - Meet Kaleigh
-  intro("kaleigh-intro"),
+  intro("26", "kaleigh-intro"),
   scene("kaleigh-convo"),
 
   // #7 - Meet The Boys
   scene("meet-boys"),
-  intro("theo-intro"),
-  intro("raf-intro"),
-  intro("eric-intro"),
-  intro("jonah-intro"),
-  intro("kiran-intro"),
+  intro("29", "theo-intro"),
+  intro("30", "raf-intro"),
+  intro("31", "eric-intro"),
+  intro("32", "jonah-intro"),
+  intro("33", "kiran-intro"),
 
   // #8 - Score Recap
   scene("score-recap")
-]);
+// End of Episode 1
+], { resumeAliases: { "27": "28" } });
 }

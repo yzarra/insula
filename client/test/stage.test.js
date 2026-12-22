@@ -1,0 +1,160 @@
+// Runs with Node or JavaScriptCore, without third-party test dependencies.
+function loadScript(file) {
+  if (typeof require === "function") {
+    const fs = require("node:fs");
+    const vm = require("node:vm");
+    vm.runInThisContext(fs.readFileSync(`${__dirname}/../js/${file}`, "utf8"), { filename: file });
+  } else {
+    load(`client/js/${file}`);
+  }
+}
+loadScript("stage.js");
+loadScript("beats/beat-helpers.js");
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+function equal(actual, expected, message) {
+  assert(JSON.stringify(actual) === JSON.stringify(expected),
+    `${message}: ${JSON.stringify(actual)} !== ${JSON.stringify(expected)}`);
+}
+
+function makeElement() {
+  const classes = new Set();
+  return {
+    children: [],
+    textContent: "",
+    classList: { add: name => classes.add(name), contains: name => classes.has(name) },
+    appendChild(child) { this.children.push(child); child.parentElement = this; },
+    replaceChildren() { this.children = []; this.textContent = ""; },
+    addEventListener(type, handler) { this[type] = handler; },
+    remove() { this.removed = true; }
+  };
+}
+
+async function test() {
+  const stage = createStage();
+  equal(stage, { slots: [null, null, null], lastSpoke: {}, tick: 0 }, "initial stage");
+  updateStage(stage, "a");
+  updateStage(stage, "b");
+  updateStage(stage, "c");
+  equal(stage.slots, ["b", "a", "c"], "center-left-right order");
+  updateStage(stage, "a");
+  const beforeNarration = JSON.stringify(stage);
+  updateStage(stage, null);
+  assert(JSON.stringify(stage) === beforeNarration, "narration must not change stage or tick");
+  updateStage(stage, "d");
+  equal(stage.slots, ["d", "a", "c"], "least recent speaker is evicted");
+  updateStage(stage, "b");
+  equal(stage.slots, ["d", "a", "b"], "evicted speaker re-enters in least recent slot");
+  resetStage(stage);
+  equal(stage, { slots: [null, null, null], lastSpoke: {}, tick: 0 }, "reset");
+  updateStage(stage, "__proto__");
+  assert(stage.lastSpoke.__proto__ === 1, "speaker IDs must be own keys");
+  equal(createStage(1).slots, [null], "custom size");
+
+  const definitions = Object.fromEntries(["a", "b", "c", "d"].map(id => [id, {
+    id, name: id, expressions: ["happy"]
+  }]));
+  globalThis.CharacterDefinitions = { get: id => definitions[String(id || "").toLowerCase()] };
+  globalThis.document = { body: { style: {} }, createElement: makeElement };
+  globalThis.CharacterRenderer = {
+    createActor(spec) {
+      return {
+        id: spec.id, side: spec.side, element: makeElement(),
+        async render() {},
+        setExpression(value) { this.expression = value; },
+        setOutfit(value) { this.outfit = value; }
+      };
+    }
+  };
+  globalThis.resolveAsset = path => path;
+  const stageElement = makeElement();
+  const box = makeElement();
+  const speaker = makeElement();
+  const text = makeElement();
+  const extra = makeElement();
+  const container = {};
+  const root = { parentElement: container, querySelector: () => stageElement };
+  const scene = { box, speaker, text, extra, actors: new Map() };
+  container.dialogueScene = { root, scene, stage: createStage(), entries: Array(3).fill(null) };
+  const ctx = { async getProfile() { return { name: "Player" }; }, advance() {} };
+  await createDialogueScene(container, {}, ctx);
+  await scene.showSpeaker("A");
+  const first = scene.actors.get("a");
+  assert(first.side === "center", "first speaker renders in center");
+  await scene.showSpeaker("b");
+  await scene.showSpeaker("c");
+  await scene.showSpeaker("a");
+  await scene.showSpeaker(null);
+  assert(scene.actors.get("a") === first, "narration and repeat speakers preserve sprites");
+  await scene.showSpeaker("d");
+  equal(container.dialogueScene.stage.slots, ["d", "a", "c"], "renderer follows LRU stage");
+  assert(scene.actors.get("d").side === "left", "replacement keeps evicted slot");
+  assert(stageElement.children[1].classList.contains("scene-actor-exit"), "replacement fades out");
+  assert(stageElement.children[3].classList.contains("scene-actor-enter"), "replacement fades in");
+  await createDialogueScene(container, {}, ctx);
+  equal(container.dialogueScene.stage.slots, ["d", "a", "c"], "next dialogue preserves stage");
+  await createDialogueScene(container, {}, ctx, true);
+  equal(container.dialogueScene.stage.slots, [null, null, null], "new scene resets stage");
+  assert(stageElement.children.length === 0, "new scene clears rendered sprites");
+
+  const renderers = {};
+  globalThis.EpisodeEngine = { registerBeat(type, renderer) { renderers[type] = renderer; } };
+  loadScript("beats/scene-beat.js");
+  loadScript("beats/dialogue-beat.js");
+  await renderers.scene(container, {
+    lines: [
+      { speaker: "a", text: "Hello", expression: "happy" },
+      { speaker: null, text: "Narration" },
+      { speaker: "b", text: "Hi" }
+    ]
+  }, ctx);
+  equal(container.dialogueScene.stage.slots, [null, "a", null], "scene first line");
+  assert(scene.actors.get("a").expression === "happy", "scene applies speaker expression");
+  box.onclick();
+  for (let i = 0; i < 5; i++) await Promise.resolve();
+  equal(container.dialogueScene.stage.slots, [null, "a", null], "scene narration keeps speaker");
+  box.onclick();
+  for (let i = 0; i < 5; i++) await Promise.resolve();
+  equal(container.dialogueScene.stage.slots, ["b", "a", null], "scene adds next speaker");
+
+  await renderers.narrator(container, { type: "narrator", name: "a", portraitSize: "large", lines: [["Narration"]] }, ctx);
+  equal(container.dialogueScene.stage.slots, ["b", "a", null], "narrator beat preserves stage");
+  await renderers.speaker(container, { type: "speaker", name: "c", lines: [["Hello"]] }, ctx);
+  equal(container.dialogueScene.stage.slots, ["b", "a", "c"], "speaker beat continues stage");
+  await renderers.speaker(container, { type: "speaker", name: "c", lines: [["Hello {name}"]] }, ctx);
+  assert(text.children[text.children.length - 1].textContent === "Hello Player", "dialogue substitutes the player's name");
+  playSceneDialogueGroups(scene, [[{ speaker: "d", text: "Hi" }]], () => {});
+  for (let i = 0; i < 5; i++) await Promise.resolve();
+  equal(container.dialogueScene.stage.slots, ["b", "d", "c"], "choice dialogue evicts least recent speaker");
+
+  loadScript("episode-validator.js");
+  await EpisodeValidator.validate({ beats: [{
+    id: "1", type: "scene", lines: [
+      { speaker: "a", expression: "happy", text: "Hello" },
+      { speaker: null, expressions: { b: "happy" }, text: "Narration" }
+    ]
+  }] }, { episodeId: "test" });
+  let validationError = "";
+  try {
+    await EpisodeValidator.validate({ beats: [{
+      id: "1", type: "scene", lines: [{ speaker: "missing", text: "Hello" }]
+    }] }, { episodeId: "test" });
+  } catch (error) {
+    validationError = error.message;
+  }
+  assert(validationError.includes("unknown character ID"), "unknown scene speakers are rejected");
+}
+
+test().then(() => {
+  if (typeof print === "function") print("Test262:AsyncTestComplete");
+}).catch(error => {
+  if (typeof print === "function") {
+    print(String(error));
+    print(error.stack || "");
+    quit(1);
+  }
+  throw error;
+});
