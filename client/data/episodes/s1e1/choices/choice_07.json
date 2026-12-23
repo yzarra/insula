@@ -1,0 +1,50 @@
+{
+  "id": "choice_07",
+  "background": "images/backgrounds/thePond.jpg",
+  "options": [
+    {
+      "id": "1",
+      "label": "It's creepy",
+      "reaction": [
+        [
+          { "speaker": "MC", "text": "Ugh, it's kind of creepy.", "expression": "embarrassed" }
+        ],
+        [
+          { "speaker": "Faith", "text": "I definitely agree.", "expression": "neutral" }
+        ],
+        [
+          { "speaker": "Kaleigh", "text": "Yeah, it's definitely weird.", "expression": "neutral" }
+        ]
+      ]
+    },
+    {
+      "id": "2",
+      "label": "It's sexy",
+      "reaction": [
+        [
+          { "speaker": "MC", "text": "Woah... it sounds kind of sexy.", "expression": "happy" }
+        ],
+        [
+          { "speaker": "Kaleigh", "text": "You're so weird.", "expression": "neutral" }
+        ],
+        [
+          { "speaker": "Sasha", "text": "I kinda agree.", "expression": "flirty" }
+        ]
+      ],
+      "compat": { "Faith": -1, "Sasha": 1, "Kaleigh": -1, "Claire": -1 }
+    },
+    {
+      "id": "3",
+      "label": "It's so dramatic",
+      "reaction": [
+        [
+          { "speaker": "MC", "text": "Yeah right, this is so overly dramatic.", "expression": "annoyed" }
+        ],
+        [
+          { "speaker": "Sasha", "text": "Totally.", "expression": "neutral" }
+        ]
+      ],
+      "compat": { "Sasha": 1, "Claire": -1 }
+    }
+  ]
+}

@@ -1,4 +1,240 @@
 {
   "id": "kaleigh-convo",
-  "beats": []
+  "beats": [
+    {
+      "type": "speaker",
+      "id": "53",
+      "name": "Claire",
+      "text": "Hiiii! I'm Claire!",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "happy",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "narrator",
+      "id": "54",
+      "text": "Claire awkwardly holds her hands together.",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "55",
+      "name": "Sasha",
+      "text": "What's up, I'm Sasha.",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "happy",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "narrator",
+      "id": "56",
+      "text": "Faith reaches her hand out.",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "57",
+      "name": "Faith",
+      "text": "Hi, I'm Faith.",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "happy",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "narrator",
+      "id": "58",
+      "text": "Kaleigh shakes Faith's hand.",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "59",
+      "name": "Kaleigh",
+      "text": "Oh uh, nice to meet you, Faith.",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "happy",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "60",
+      "name": "MC",
+      "text": "And I'm {name}, nice to meet you.",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "happy",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "61",
+      "name": "Kaleigh",
+      "text": "Well heeeey, nice to meet you guys!",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "happy",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "62",
+      "name": "Kaleigh",
+      "text": "Am I the last one?",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "neutral",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "63",
+      "name": "MC",
+      "text": "Looks like it!",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "neutral",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "64",
+      "name": "Kaleigh",
+      "text": "Best for last! Hahahaha, just kidding.",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "happy",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "65",
+      "name": "Sasha",
+      "text": "...",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "deadpan",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "66",
+      "name": "Claire",
+      "text": "Oh uh, heehee!",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "happy",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "choose",
+      "id": "67",
+      "choiceFile": "choices/choice_06.json"
+    },
+    {
+      "type": "narrator",
+      "id": "68",
+      "text": "A calm voice booms across the pond, seemingly from all directions.",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg"
+      }
+    },
+    {
+      "type": "narrator",
+      "id": "69",
+      "text": "Echo: Welcome, girls, to Insula! I see you are all acquainted now.",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "70",
+      "name": "Kaleigh",
+      "text": "What the heck is that?!",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "angry",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "narrator",
+      "id": "71",
+      "text": "Echo: The boys will be joining you soon from across the pond.",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "72",
+      "name": "Sasha",
+      "text": "Woah, it sounds cool.",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg",
+        "expression": "happy",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "choose",
+      "id": "73",
+      "choiceFile": "choices/choice_07.json"
+    },
+    {
+      "type": "narrator",
+      "id": "74",
+      "text": "Five boys walk down from the other side of the pond, all lining up across the water.",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg"
+      }
+    },
+    {
+      "type": "narrator",
+      "id": "75",
+      "text": "Echo: Introduce yourselves.",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "76",
+      "name": "Eric",
+      "text": "Woah, hurts my ears.",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "77",
+      "name": "Théo",
+      "text": "I'll start, I'm Theophile.",
+      "config": {
+        "background": "images/backgrounds/thePond.jpg"
+      }
+    }
+  ]
 }

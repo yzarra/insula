@@ -1,0 +1,43 @@
+{
+  "id": "choice_06",
+  "background": "images/backgrounds/thePond.jpg",
+  "options": [
+    {
+      "id": "1",
+      "label": "Fake laugh",
+      "reaction": [
+        [
+          { "speaker": "MC", "text": "Haha! Good one.", "expression": "embarrassed" }
+        ],
+        [
+          { "speaker": "Kaleigh", "text": "Hah, thanks.", "expression": "happy" }
+        ]
+      ],
+      "compat": { "Claire": 1, "Kaleigh": 1, "Sasha": -2 }
+    },
+    {
+      "id": "2",
+      "label": "That wasn't funny",
+      "reaction": [
+        [
+          { "speaker": "MC", "text": "It wasn't that funny, Claire.", "expression": "annoyed" }
+        ],
+        [
+          { "speaker": "Kaleigh", "text": "Hey—", "expression": "angry" }
+        ],
+        [
+          { "speaker": "Claire", "text": "I thought it was funny!", "expression": "shocked" }
+        ],
+        [
+          { "speaker": "Sasha", "text": "No you didn't, hun.", "expression": "deadpan" }
+        ]
+      ],
+      "compat": { "Claire": -2, "Kaleigh": -2, "Sasha": 2 }
+    },
+    {
+      "id": "3",
+      "label": "Don't say anything",
+      "reaction": []
+    }
+  ]
+}

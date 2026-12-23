@@ -9,15 +9,18 @@ function loadScript(file) {
   }
 }
 
+// Simple assertion function for testing conditions.
 function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
+// Main test function that sets up the environment and runs assertions.
 async function test() {
   loadScript("customizer-assets.js");
   loadScript("character-definitions.js");
   loadScript("episode-persistence.js");
 
+  // Set up mock API and persistence for character outfits
   const savedOutfits = {};
   globalThis.apiPut = async (path, body) => {
     savedOutfits[path.split("/").pop()] = { outfit_id: body.outfit_id };
@@ -30,6 +33,7 @@ async function test() {
   await persistence.saveOutfit("Swimwear", "leopard");
   await persistence.saveOutfit("Formal", "cream");
 
+  // Mock the document object for DOM manipulation within the character renderer
   globalThis.document = {
     createElement() {
       return {
@@ -43,10 +47,13 @@ async function test() {
   globalThis.CharacterExpressions = { create: () => ({ attach() {}, setExpression() {} }) };
   globalThis.CHARACTER_LAYER_MARKUP = "";
   globalThis.getLayerElements = () => ({});
+
+  // Track the rendered state for assertions
   let rendered;
   globalThis.reloadLayers = state => { rendered = state; };
   loadScript("character-renderer.js");
 
+  // Create an actor and render it with the initial persistence state
   const actor = CharacterRenderer.createActor({ id: "mc" });
   await actor.render(persistence);
   assert(rendered.outfitCategory === "Swimwear" && rendered.outfitId === "leopard",
@@ -60,6 +67,7 @@ async function test() {
   await actor.setOutfit("swimwear");
   assert(rendered.outfitId === "leopard", "returning to swimwear restores the saved selection");
 
+  // Test handling of outfit loading errors
   const failingActor = CharacterRenderer.createActor({ id: "mc" });
   let error;
   try {
@@ -70,6 +78,7 @@ async function test() {
   assert(error?.message === "outfit unavailable", "outfit loading errors are surfaced");
 }
 
+// End of test function for character renderer behavior
 test().then(() => {
   if (typeof print === "function") print("Test262:AsyncTestComplete");
 }).catch(error => {

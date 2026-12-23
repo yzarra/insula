@@ -11,15 +11,18 @@ function loadScript(file) {
 loadScript("stage.js");
 loadScript("beats/beat-helpers.js");
 
+// Simple assertion and equality functions for testing conditions
 function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
+// Helper function to create mock DOM elements for testing stage behavior
 function equal(actual, expected, message) {
   assert(JSON.stringify(actual) === JSON.stringify(expected),
     `${message}: ${JSON.stringify(actual)} !== ${JSON.stringify(expected)}`);
 }
 
+// Creates a mock DOM element with basic properties and methods for testing stage interactions
 function makeElement() {
   const classes = new Set();
   return {
@@ -33,6 +36,7 @@ function makeElement() {
   };
 }
 
+// Main test function for stage behavior and dialogue scene interactions
 async function test() {
   const stage = createStage();
   equal(stage, { slots: [null, null, null], lastSpoke: {}, tick: 0 }, "initial stage");
@@ -54,9 +58,11 @@ async function test() {
   assert(stage.lastSpoke.__proto__ === 1, "speaker IDs must be own keys");
   equal(createStage(1).slots, [null], "custom size");
 
+  // Set up character definitions, mock DOM, and character renderer for dialogue scene tests
   const definitions = Object.fromEntries(["a", "b", "c", "d"].map(id => [id, {
     id, name: id, expressions: ["happy"]
   }]));
+  // Mock the document and character renderer to simulate the environment for dialogue scenes
   globalThis.CharacterDefinitions = { get: id => definitions[String(id || "").toLowerCase()] };
   globalThis.document = { body: { style: {} }, createElement: makeElement };
   globalThis.CharacterRenderer = {
@@ -69,6 +75,7 @@ async function test() {
       };
     }
   };
+  // Set up mock asset resolver and stage elements for dialogue scene rendering
   globalThis.resolveAsset = path => path;
   const stageElement = makeElement();
   const box = makeElement();
@@ -83,15 +90,21 @@ async function test() {
   await createDialogueScene(container, {}, ctx);
   await scene.showSpeaker("A");
   const first = scene.actors.get("a");
+
+  // Verify that the first speaker is correctly assigned to the center stage slot
   assert(first.side === "center", "first speaker renders in center");
   await scene.showSpeaker("b");
   await scene.showSpeaker("c");
   await scene.showSpeaker("a");
   await scene.showSpeaker(null);
+
+  // Verify that repeated speakers and narration do not replace existing stage actors
   assert(scene.actors.get("a") === first, "narration and repeat speakers preserve sprites");
   await scene.showSpeaker("d");
   equal(container.dialogueScene.stage.slots, ["d", "a", "c"], "renderer follows LRU stage");
   assert(scene.actors.get("d").side === "left", "replacement keeps evicted slot");
+
+  // Verify that the stage correctly applies exit and enter animations for replaced actors
   assert(stageElement.children[1].classList.contains("scene-actor-exit"), "replacement fades out");
   assert(stageElement.children[3].classList.contains("scene-actor-enter"), "replacement fades in");
   await createDialogueScene(container, {}, ctx);
@@ -100,6 +113,7 @@ async function test() {
   equal(container.dialogueScene.stage.slots, [null, null, null], "new scene resets stage");
   assert(stageElement.children.length === 0, "new scene clears rendered sprites");
 
+  // Set up episode engine and register beat renderers for testing scene and dialogue beats
   const renderers = {};
   globalThis.EpisodeEngine = { registerBeat(type, renderer) { renderers[type] = renderer; } };
   loadScript("beats/scene-beat.js");
@@ -111,6 +125,7 @@ async function test() {
       { speaker: "b", text: "Hi" }
     ]
   }, ctx);
+  // Verify that the initial scene rendering places the first speaker correctly on the stage
   equal(container.dialogueScene.stage.slots, [null, "a", null], "scene first line");
   assert(scene.actors.get("a").expression === "happy", "scene applies speaker expression");
   box.onclick();
@@ -120,6 +135,7 @@ async function test() {
   for (let i = 0; i < 5; i++) await Promise.resolve();
   equal(container.dialogueScene.stage.slots, ["b", "a", null], "scene adds next speaker");
 
+  // Test rendering of narrator and speaker beats and their impact on the stage
   await renderers.narrator(container, { type: "narrator", name: "a", portraitSize: "large", lines: [["Narration"]] }, ctx);
   equal(container.dialogueScene.stage.slots, ["b", "a", null], "narrator beat preserves stage");
   await renderers.speaker(container, { type: "speaker", name: "c", lines: [["Hello"]] }, ctx);
@@ -130,6 +146,7 @@ async function test() {
   for (let i = 0; i < 5; i++) await Promise.resolve();
   equal(container.dialogueScene.stage.slots, ["b", "d", "c"], "choice dialogue evicts least recent speaker");
 
+  // Test rendering of choice beats and stage behavior with preceding portraits
   loadScript("beats/choice-beat.js");
   resetDialogueScene(container);
   const options = makeElement();
@@ -141,6 +158,8 @@ async function test() {
     async loadChoice() { return { id: "choice", options: [{ id: "1", label: "Continue" }] }; },
     getRecordedChoice() { return null; }
   };
+
+  // Render a choice beat and verify that the preceding portrait is correctly placed on the stage
   await renderers.choice(container, { choiceId: "choice" }, choiceCtx);
   equal(container.dialogueScene.stage.slots, [null, "a", null], "choice brings the preceding portrait onto the stage");
   assert(options.children.length === 1, "choice buttons remain available");
@@ -148,6 +167,7 @@ async function test() {
   await renderers.choice(container, { choiceId: "choice" }, choiceCtx);
   equal(container.dialogueScene.stage.slots, [null, "a", null], "following choices preserve the existing stage");
 
+  // Validate that the episode validator correctly identifies unknown scene speakers
   loadScript("episode-validator.js");
   await EpisodeValidator.validate({ beats: [{
     id: "1", type: "scene", lines: [
@@ -166,6 +186,7 @@ async function test() {
   assert(validationError.includes("unknown character ID"), "unknown scene speakers are rejected");
 }
 
+// End of test function for stage behavior and dialogue scene interactions
 test().then(() => {
   if (typeof print === "function") print("Test262:AsyncTestComplete");
 }).catch(error => {

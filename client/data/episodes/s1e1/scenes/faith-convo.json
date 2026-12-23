@@ -182,18 +182,10 @@
       "choiceFile": "choices/choice_05.json"
     },
     {
-      "type": "narrator",
-      "id": "52",
-      "text": "*Kaleigh enters*",
-      "config": {
-        "background": "images/backgrounds/thePond.jpg"
-      }
-    },
-    {
       "type": "speaker",
-      "id": "53",
+      "id": "52",
       "name": "Kaleigh",
-      "text": "Hey! I'm Kaleigh!",
+      "text": "Heyyyy guys! I'm Kaleigh!",
       "config": {
         "background": "images/backgrounds/thePond.jpg",
         "expression": "happy",
