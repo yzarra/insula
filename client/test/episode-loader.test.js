@@ -24,7 +24,10 @@ function assert(condition, message) {
 async function test() {
   globalThis.window = globalThis;
   globalThis.fetch = async (path, options = {}) => {
-    if (options.method === "HEAD") return { ok: true };
+    if (options.method === "HEAD") {
+      if (typeof require !== "function") return { ok: true };
+      return { ok: require("node:fs").existsSync(`${__dirname}/../${path}`) };
+    }
     if (path.includes("/missing/")) return { ok: false };
     try {
       const contents = readText(`client/${path}`);
@@ -34,6 +37,7 @@ async function test() {
       throw error;
     }
   };
+  loadScript("client/js/assets/asset-catalog.js");
   loadScript("client/js/character-definitions.js");
   loadScript("client/js/episode-authoring.js");
   loadScript("client/js/episode-validator.js");
@@ -42,6 +46,14 @@ async function test() {
 
   // Ensure episode is loaded correctly before running assertions
   const episode = await EpisodeLoader.load("s1e1");
+  assert(resolveAsset("background.pond") === "images/backgrounds/ThePond_Day.png" &&
+    resolveAsset("background.pond-night") === "images/backgrounds/ThePond_Night.png" &&
+    resolveAsset("background.echo-chamber") === "images/backgrounds/EchoChamber.png",
+    "background catalog resolves the uploaded images");
+  if (typeof require === "function") {
+    assert((await fetch(resolveAsset("background.pond-night"), { method: "HEAD" })).ok,
+      "the night pond background exists");
+  }
   const ids = episode.beats.map(beat => beat.id);
   const byId = id => episode.beats.find(beat => beat.id === id);
   assert(ids.length === 76 && new Set(ids).size === ids.length, "all episode beats have unique IDs");

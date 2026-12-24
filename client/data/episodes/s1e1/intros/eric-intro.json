@@ -2,7 +2,7 @@
   "id": "intro_eric",
   "name": "Eric",
   "image": "images/characters/boyCelebs/Eric.jpg",
-  "background": "images/backgrounds/echoChamber.jpg",
+  "background": "images/backgrounds/EchoChamber.png",
   "portraitSize": "large",
   "dialogues": [
     [

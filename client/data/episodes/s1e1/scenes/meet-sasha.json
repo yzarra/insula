@@ -7,7 +7,7 @@
       "name": "Sasha",
       "text": "What's up everyone!!! I'm Sasha.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "flirty",
         "outfitCategory": "swimwear"
       }
@@ -18,7 +18,7 @@
       "name": "Claire",
       "text": "Hi Sasha!!! I'm Claire, it's so nice to meet you! Can I have a hug?",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "flirty",
         "outfitCategory": "swimwear"
       }
@@ -29,7 +29,7 @@
       "name": "Sasha",
       "text": "Uh… sorry man, I'm not a hugger.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "annoyed",
         "outfitCategory": "swimwear"
       }
@@ -40,7 +40,7 @@
       "name": "Claire",
       "text": "Oh. Uh.. Sorry!",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "shocked",
         "outfitCategory": "swimwear"
       }

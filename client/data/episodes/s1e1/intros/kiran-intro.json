@@ -2,7 +2,7 @@
   "id": "intro_kiran",
   "name": "Kiran",
   "image": "images/characters/boyCelebs/Kiran.jpg",
-  "background": "images/backgrounds/echoChamber.jpg",
+  "background": "images/backgrounds/EchoChamber.png",
   "portraitSize": "large",
   "dialogues": [
     [

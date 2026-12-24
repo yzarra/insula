@@ -2,7 +2,7 @@
   "id": "intro_theo",
   "name": "Théo",
   "image": "images/characters/boyCelebs/Theo.jpg",
-  "background": "images/backgrounds/echoChamber.jpg",
+  "background": "images/backgrounds/EchoChamber.png",
   "portraitSize": "large",
   "dialogues": [
     [

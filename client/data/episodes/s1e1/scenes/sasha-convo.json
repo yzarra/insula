@@ -12,7 +12,7 @@
       "name": "Sasha",
       "text": "Anyway, I can't wait till the boys start getting here. They better be hot.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "flirty",
         "outfitCategory": "swimwear"
       }
@@ -23,7 +23,7 @@
       "name": "Claire",
       "text": "I'm excited to meet them too! I hope they're all nice",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "flirty",
         "outfitCategory": "swimwear"
       }
@@ -34,7 +34,7 @@
       "name": "Sasha",
       "text": "Oh honey. They're men.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "deadpan",
         "outfitCategory": "swimwear"
       }
@@ -49,7 +49,7 @@
       "id": "22",
       "text": "*Faith walks up to the girls*",
       "config": {
-        "background": "images/backgrounds/thePond.jpg"
+        "background": "images/backgrounds/ThePond_Day.png"
       }
     },
     {
@@ -58,7 +58,7 @@
       "name": "Faith",
       "text": "Hello, I'm Faith! It's great to meet all of you.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "happy",
         "outfitCategory": "swimwear"
       }

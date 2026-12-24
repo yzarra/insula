@@ -7,7 +7,7 @@
       "name": "Claire",
       "text": "Hiii! It's nice to meet you! I'm Claire!",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "flirty",
         "outfitCategory": "swimwear"
       }
@@ -17,7 +17,7 @@
       "id": "35",
       "text": "The girls stick out their hands, and Claire quickly shakes Faith's back.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg"
+        "background": "images/backgrounds/ThePond_Day.png"
       }
     },
     {
@@ -26,7 +26,7 @@
       "name": "Faith",
       "text": "I'm Faith, nice to meet you, Claire.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "flirty",
         "outfitCategory": "swimwear"
       }
@@ -37,7 +37,7 @@
       "name": "Sasha",
       "text": "Ooh handshake, smart way to dodge the hug",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "happy",
         "outfitCategory": "swimwear"
       }
@@ -53,7 +53,7 @@
       "name": "Claire",
       "text": "Oh! I'm really sorry! I didn't know! I feel really bad!",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "shocked",
         "outfitCategory": "swimwear"
       }
@@ -64,7 +64,7 @@
       "name": "MC",
       "text": "I'm sorry Faith, there's a bit of drama over the hugging stuff",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "embarrassed",
         "outfitCategory": "swimwear"
       }
@@ -75,7 +75,7 @@
       "name": "Faith",
       "text": "Oh really? I don't know, I'm a hugger",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "happy",
         "outfitCategory": "swimwear"
       }
@@ -86,7 +86,7 @@
       "name": "Sasha",
       "text": "Handshake and all?",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "deadpan",
         "outfitCategory": "swimwear"
       }
@@ -97,7 +97,7 @@
       "name": "Faith",
       "text": "Well I don't know, I think a handshake is normal when you first meet people",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "flirty",
         "outfitCategory": "swimwear"
       }
@@ -108,7 +108,7 @@
       "name": "Sasha",
       "text": "If you're the First Lady, maybe",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "deadpan",
         "outfitCategory": "swimwear"
       }
@@ -119,7 +119,7 @@
       "name": "Claire",
       "text": "I hug everyone!",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "sad",
         "outfitCategory": "swimwear"
       }
@@ -130,7 +130,7 @@
       "name": "Faith",
       "text": "You can hug me!",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "happy",
         "outfitCategory": "swimwear"
       }
@@ -141,7 +141,7 @@
       "name": "Claire",
       "text": "Oh, okay!",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "happy",
         "outfitCategory": "swimwear"
       }
@@ -151,7 +151,7 @@
       "id": "48",
       "text": "The two girls laugh and then hug briefly.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg"
+        "background": "images/backgrounds/ThePond_Day.png"
       }
     },
     {
@@ -160,7 +160,7 @@
       "name": "MC",
       "text": "I'm {name}, by the way",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "happy",
         "outfitCategory": "swimwear"
       }
@@ -171,7 +171,7 @@
       "name": "Faith",
       "text": "Nice to meet you too, {name}",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "flirty",
         "outfitCategory": "swimwear"
       }
@@ -187,7 +187,7 @@
       "name": "Kaleigh",
       "text": "Heyyyy guys! I'm Kaleigh!",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "happy",
         "outfitCategory": "swimwear"
       }

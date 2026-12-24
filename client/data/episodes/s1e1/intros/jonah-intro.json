@@ -2,7 +2,7 @@
   "id": "intro_jonah",
   "name": "Jonah",
   "image": "images/characters/boyCelebs/Jonah.jpg",
-  "background": "images/backgrounds/echoChamber.jpg",
+  "background": "images/backgrounds/EchoChamber.png",
   "portraitSize": "large",
   "dialogues": [
     [

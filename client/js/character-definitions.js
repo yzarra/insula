@@ -48,7 +48,7 @@ const CharacterDefinitions = (() => {
     claire: illustratedGirl("claire", "Claire", ["angry", "annoyed", "flirty", "happy", "neutral", "sad", "shocked"], ["everyday", "formal", "sleepwear", "swimwear"], { necklace: "necklace.png" }, { outline: { y: 1818 } }),
     sasha: illustratedGirl("sasha", "Sasha", ["angry", "annoyed", "deadpan", "flirty", "happy", "neutral", "sad", "shocked"], ["everyday", "formal", "sleepwear", "swimwear"], { necklace: "necklace.png", tattoo: "tat.png" }, { outline: { y: 1803 } }),
     faith: illustratedGirl("faith", "Faith", ["angry", "flirty", "happy", "neutral", "sad", "shocked"], ["swimwear"], { necklace: "necklace.png" }, { outline: { y: 1832 } }),
-    kaleigh: illustratedGirl("kaleigh", "Kaleigh", ["angry", "happy", "neutral", "sad", "shocked"], ["swimwear"], {}, { outline: { y: 1844 } }),
+    kaleigh: illustratedGirl("kaleigh", "Kaleigh", ["angry", "happy", "neutral", "sad", "shocked"], ["everyday", "formal", "sleepwear", "swimwear"], {}, { outline: { y: 1844 } }),
     theo: { id: "theo", name: "Théo", renderer: "portrait", layers: ["portrait"], expressions: [], portrait: "character.theo" },
     raf: { id: "raf", name: "Raf", renderer: "portrait", layers: ["portrait"], expressions: [], portrait: "character.raf" },
     eric: { id: "eric", name: "Eric", renderer: "portrait", layers: ["portrait"], expressions: [], portrait: "character.eric" },

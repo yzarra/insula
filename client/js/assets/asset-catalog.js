@@ -1,7 +1,8 @@
 // TEMPORARY! catalog of reusable asset names; add more as backgrounds, UI, and character assets expand
 const ASSET_CATALOG = {
-  "background.pond": "images/backgrounds/thePond.jpg",
-  "background.echo-chamber": "images/backgrounds/echoChamber.jpg",
+  "background.pond": "images/backgrounds/ThePond_Day.png",
+  "background.pond-night": "images/backgrounds/ThePond_Night.png",
+  "background.echo-chamber": "images/backgrounds/EchoChamber.png",
   "background.dressing-room": "images/backgrounds/DressingRoom.png",
   "character.claire": "images/characters/girls/Claire/base.png",
   "character.faith": "images/characters/girls/Faith/base.png",

@@ -7,7 +7,7 @@
       "name": "Claire",
       "text": "Hiiii! I'm Claire!",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "happy",
         "outfitCategory": "swimwear"
       }
@@ -17,7 +17,7 @@
       "id": "54",
       "text": "Claire awkwardly holds her hands together.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg"
+        "background": "images/backgrounds/ThePond_Day.png"
       }
     },
     {
@@ -26,7 +26,7 @@
       "name": "Sasha",
       "text": "What's up, I'm Sasha.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "happy",
         "outfitCategory": "swimwear"
       }
@@ -36,7 +36,7 @@
       "id": "56",
       "text": "Faith reaches her hand out.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg"
+        "background": "images/backgrounds/ThePond_Day.png"
       }
     },
     {
@@ -45,7 +45,7 @@
       "name": "Faith",
       "text": "Hi, I'm Faith.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "happy",
         "outfitCategory": "swimwear"
       }
@@ -55,7 +55,7 @@
       "id": "58",
       "text": "Kaleigh shakes Faith's hand.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg"
+        "background": "images/backgrounds/ThePond_Day.png"
       }
     },
     {
@@ -64,7 +64,7 @@
       "name": "Kaleigh",
       "text": "Oh uh, nice to meet you, Faith.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "happy",
         "outfitCategory": "swimwear"
       }
@@ -75,7 +75,7 @@
       "name": "MC",
       "text": "And I'm {name}, nice to meet you.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "happy",
         "outfitCategory": "swimwear"
       }
@@ -86,7 +86,7 @@
       "name": "Kaleigh",
       "text": "Well heeeey, nice to meet you guys!",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "happy",
         "outfitCategory": "swimwear"
       }
@@ -97,7 +97,7 @@
       "name": "Kaleigh",
       "text": "Am I the last one?",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "neutral",
         "outfitCategory": "swimwear"
       }
@@ -108,7 +108,7 @@
       "name": "MC",
       "text": "Looks like it!",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "neutral",
         "outfitCategory": "swimwear"
       }
@@ -119,7 +119,7 @@
       "name": "Kaleigh",
       "text": "Best for last! Hahahaha, just kidding.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "happy",
         "outfitCategory": "swimwear"
       }
@@ -130,7 +130,7 @@
       "name": "Sasha",
       "text": "...",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "deadpan",
         "outfitCategory": "swimwear"
       }
@@ -141,7 +141,7 @@
       "name": "Claire",
       "text": "Oh uh, heehee!",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "happy",
         "outfitCategory": "swimwear"
       }
@@ -156,7 +156,7 @@
       "id": "68",
       "text": "A calm voice booms across the pond, seemingly from all directions.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg"
+        "background": "images/backgrounds/ThePond_Day.png"
       }
     },
     {
@@ -164,7 +164,7 @@
       "id": "69",
       "text": "Echo: Welcome, girls, to Insula! I see you are all acquainted now.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg"
+        "background": "images/backgrounds/ThePond_Day.png"
       }
     },
     {
@@ -173,7 +173,7 @@
       "name": "Kaleigh",
       "text": "What the heck is that?!",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "angry",
         "outfitCategory": "swimwear"
       }
@@ -183,7 +183,7 @@
       "id": "71",
       "text": "Echo: The boys will be joining you soon from across the pond.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg"
+        "background": "images/backgrounds/ThePond_Day.png"
       }
     },
     {
@@ -192,7 +192,7 @@
       "name": "Sasha",
       "text": "Woah, it sounds cool.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "happy",
         "outfitCategory": "swimwear"
       }
@@ -207,7 +207,7 @@
       "id": "74",
       "text": "Five boys walk down from the other side of the pond, all lining up across the water.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg"
+        "background": "images/backgrounds/ThePond_Day.png"
       }
     },
     {
@@ -215,7 +215,7 @@
       "id": "75",
       "text": "Echo: Introduce yourselves.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg"
+        "background": "images/backgrounds/ThePond_Day.png"
       }
     },
     {
@@ -224,7 +224,7 @@
       "name": "Eric",
       "text": "Woah, hurts my ears.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg"
+        "background": "images/backgrounds/ThePond_Day.png"
       }
     },
     {
@@ -233,7 +233,7 @@
       "name": "Théo",
       "text": "I'll start, I'm Theophile.",
       "config": {
-        "background": "images/backgrounds/thePond.jpg"
+        "background": "images/backgrounds/ThePond_Day.png"
       }
     }
   ]

@@ -12,7 +12,7 @@
       "name": "Claire",
       "text": "I'm so excited to meet all the girls!",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "happy",
         "outfitCategory": "swimwear"
       }
@@ -28,7 +28,7 @@
       "name": "Claire",
       "text": "Oh look! Another girl is coming out now!",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "shocked",
         "outfitCategory": "swimwear"
       }

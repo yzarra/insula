@@ -1,7 +1,7 @@
 {
   "id": "intro_claire",
   "name": "Claire",
-  "background": "images/backgrounds/echoChamber.jpg",
+  "background": "images/backgrounds/EchoChamber.png",
   "portraitSize": "large",
   "outfitCategory": "swimwear",
   "dialogues": [

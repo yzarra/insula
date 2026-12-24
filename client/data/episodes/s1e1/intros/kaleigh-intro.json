@@ -1,7 +1,7 @@
 {
   "id": "intro_kaleigh",
   "name": "Kaleigh",
-  "background": "images/backgrounds/echoChamber.jpg",
+  "background": "images/backgrounds/EchoChamber.png",
   "portraitSize": "large",
   "outfitCategory": "swimwear",
   "dialogues": [

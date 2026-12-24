@@ -16,12 +16,14 @@ EpisodeAuthoring.register("s1e1", [
 
 In scene files, dialogue beats use `text` or `lines`, with presentation properties in `config`. Use `type: "choose"` and `choiceFile: "choices/choice_01.json"` for a choice, `type: "branch"` and `branchFile` for a type branch, or `type: "beat"` and `beatType` for another renderer. Intro files contain `name`, `dialogues` (groups of strings), and optional presentation properties such as `background`, `portraitSize`, and `expressions`. `{name}` in dialogue is replaced with the saved player name.
 
+Backgrounds can also use catalog names: `background.pond` for daytime, `background.pond-night` for nighttime, and `background.echo-chamber` for the Echo Chamber.
+
 For an inline scene beat, pass its options as the second argument:
 
 ```js
 EpisodeAuthoring.register("s1e1", [
   scene("1", {
-    background: "images/backgrounds/thePond.jpg",
+    background: "images/backgrounds/ThePond_Day.png",
     lines: [
       { speaker: "mc", text: "Here we go.", expression: "happy" },
       { speaker: null, text: "Claire waves." },

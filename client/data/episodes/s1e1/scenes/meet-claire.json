@@ -10,7 +10,7 @@
         "She lights up when she sees you, waving and smiling as you approach."
       ],
       "config": {
-        "background": "images/backgrounds/thePond.jpg"
+        "background": "images/backgrounds/ThePond_Day.png"
       }
     },
     {
@@ -19,7 +19,7 @@
       "name": "Claire",
       "text": "Hiiiii! I'm Claire, it's so nice to meet you!",
       "config": {
-        "background": "images/backgrounds/thePond.jpg",
+        "background": "images/backgrounds/ThePond_Day.png",
         "expression": "happy",
         "outfitCategory": "swimwear"
       }
