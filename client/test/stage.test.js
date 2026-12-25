@@ -9,6 +9,7 @@ function loadScript(file) {
   }
 }
 loadScript("stage.js");
+loadScript("episode-rules.js");
 loadScript("beats/beat-helpers.js");
 
 // Simple assertion and equality functions for testing conditions

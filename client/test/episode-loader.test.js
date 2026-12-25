@@ -85,6 +85,7 @@ async function test() {
     "the Echo choice applies the authored compatibility changes");
 
   // The boys' dialogue reacts to the saved job and Théo choice.
+  loadScript("client/js/episode-rules.js");
   loadScript("client/js/beats/beat-helpers.js");
   const theoChoice = await EpisodeLoader.loadChoice("s1e1", "choice_08");
   const ericChoice = await EpisodeLoader.loadChoice("s1e1", "choice_09");
@@ -101,6 +102,7 @@ async function test() {
   const choices = option => ({ choices: { s1e1: { choice_08: option } } });
   const texts = (reaction, state, profile) =>
     resolveReactionGroups(reaction, state, profile).flat().map(line => line.text);
+  // Test the hug reaction based on prior choices and Claire's hugged state
   const hugReaction = (await EpisodeLoader.loadChoice("s1e1", "choice_05")).options[1].reaction;
   for (const priorChoices of [
     { choice_03: "3", choice_04: "2" },

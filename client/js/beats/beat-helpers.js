@@ -11,25 +11,6 @@ function applyBackground(imagePath) {
   }
 }
 
-// Resolve reaction groups based on the current state
-function resolveReactionGroups(reaction, state, profile) {
-  if (!reaction) return [];
-  const groups = [];
-  reaction.forEach(item => {
-    if (Array.isArray(item)) {
-      groups.push(item);
-    } else if (item && item.if) {
-      const condition = item.if;
-      const matches = typeof condition === "string" ? !!state?.[condition] :
-        (condition.job == null || profile?.job === condition.job) &&
-        (condition.choice == null ||
-          state?.choices?.[condition.choice.episode]?.[condition.choice.id] === condition.choice.option);
-      groups.push(...resolveReactionGroups(matches ? item.then : item.else, state, profile));
-    }
-  });
-  return groups;
-}
-
 // Use the saved player name for MC labels while preserving actor IDs for lookups.
 function resolveDialogueSpeakerName(speaker, playerName, fallback = "") {
   const definition = CharacterDefinitions.get(speaker);

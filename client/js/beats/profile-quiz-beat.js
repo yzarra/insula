@@ -171,19 +171,10 @@ async function renderProfileQuizBeat(container, beat, ctx) {
   function prefixFirst(prefix, lineParts) { return [prefix + lineParts[0], ...lineParts.slice(1)]; }
 
   // Add quiz points for the selected answer
-  function addPoints(pointsObj) {
-    if (!pointsObj) return;
-    Object.keys(pointsObj).forEach(key => { points[key] = (points[key] || 0) + pointsObj[key]; });
-  }
+  function addPoints(pointsObj) { addQuizPoints(points, pointsObj); }
 
   // Add compatibility changes for the selected answer
-  function mergeCompat(compatObj) {
-    if (!compatObj) return;
-    Object.keys(compatObj).forEach(key => {
-      if (compat[key] === undefined) return;
-      compat[key] += compatObj[key];
-    });
-  }
+  function mergeCompat(compatObj) { applyCompatDelta(compat, compatObj); }
 
   // Render the text description for a compatibility score
   function compatibilityText(name, score) {
@@ -243,19 +234,9 @@ async function renderProfileQuizBeat(container, beat, ctx) {
     return btn;
   }
 
-  // Pick the personality type with the highest point total
-  function pickFinalType() {
-    let best = null, bestScore = -1;
-    quiz.tieBreakOrder.forEach(key => {
-      const score = points[key] || 0;
-      if (score > bestScore) { bestScore = score; best = key; }
-    });
-    return best;
-  }
-
   // Show the final type and first impressions
   function finish() {
-    const finalKey = pickFinalType();
+    const finalKey = pickFinalKey(points, quiz.tieBreakOrder);
     const finalType = quiz.finalTypes[finalKey];
 
     clearBox();

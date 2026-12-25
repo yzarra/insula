@@ -11,7 +11,7 @@ async function renderTypeBranchBeat(container, beat, ctx) {
   // Load the player's profile and determine their type preference for branching
   const profile = await ctx.getProfile();
   const typePref = profile ? profile.type_pref : null;
-  const branchKey = (typePref && beat.branches[typePref]) ? typePref : Object.keys(beat.branches)[0];
+  const branchKey = selectTypeBranchKey(beat.branches, typePref);
   const subLine = (line) => {
     if (typeof line === "string") return line.replace(/\{type_pref\}/g, typePref || "");
     if (line && typeof line === "object") {
