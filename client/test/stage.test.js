@@ -146,6 +146,27 @@ async function test() {
   for (let i = 0; i < 5; i++) await Promise.resolve();
   equal(container.dialogueScene.stage.slots, ["b", "d", "c"], "choice dialogue evicts least recent speaker");
 
+  // Conditional dialogue plays on the stage or advances when the condition is false.
+  let conditionalAdvances = 0;
+  const conditionalCtx = {
+    state: { choices: { s1e1: { choice_08: "2" } } },
+    async getProfile() { return { name: "Player", job: "Software Developer" }; },
+    advance() { conditionalAdvances++; }
+  };
+  const conditionalBeat = { reaction: [{
+    if: { job: "Software Developer", choice: { episode: "s1e1", id: "choice_08", option: "2" } },
+    then: [[{ speaker: "a", text: "Hi {name}" }]]
+  }] };
+  await renderers["conditional-dialogue"](container, conditionalBeat, conditionalCtx);
+  for (let i = 0; i < 5; i++) await Promise.resolve();
+  assert(scene.text.textContent === "Hi Player", "conditional dialogue renders and substitutes the player's name");
+  box.onclick();
+  assert(conditionalAdvances === 1, "conditional dialogue advances when finished");
+  await renderers["conditional-dialogue"](container, conditionalBeat, {
+    ...conditionalCtx, async getProfile() { return { job: "Vet" }; }
+  });
+  assert(conditionalAdvances === 2, "unmatched conditional dialogue advances without showing a line");
+
   // Test rendering of choice beats and stage behavior with preceding portraits
   loadScript("beats/choice-beat.js");
   resetDialogueScene(container);

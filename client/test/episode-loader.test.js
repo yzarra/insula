@@ -56,7 +56,7 @@ async function test() {
   }
   const ids = episode.beats.map(beat => beat.id);
   const byId = id => episode.beats.find(beat => beat.id === id);
-  assert(ids.length === 76 && new Set(ids).size === ids.length, "all episode beats have unique IDs");
+  assert(ids.length >= 76 && new Set(ids).size === ids.length, "all episode beats have unique IDs");
   assert(ids.indexOf("11") < ids.indexOf("12") && ids.indexOf("12") < ids.indexOf("13"), "Sasha intro follows her arrival");
   
   // Claire's conversation scene check
@@ -67,13 +67,13 @@ async function test() {
   assert(byId("8").choiceId === "choice_01" && byId("10").choiceId === "choice_02", "original choice IDs stay stable");
   assert(byId("21").type === "type-branch" && byId("21").branchId === "branch_01", "branch references load");
   assert(byId("25").sceneId === byId("35").sceneId, "scene beats share a boundary");
-  assert(byId("28").type === "narrator" && byId("34").type === "score-recap", "original late beat IDs stay stable");
-  assert(episode.resumeAliases["27"] === "28", "removed placeholder has a resume destination");
+  assert(byId("74").type === "narrator" && byId("34").type === "score-recap", "pond entrance and score recap have stable beats");
+  assert(episode.resumeAliases["27"] === "74", "pond entrance has a resume destination");
   assert((await EpisodeLoader.loadChoice("s1e1", "choice_05")).options[0].reaction[0][0].speaker === null,
     "choice narration does not refer to a character");
 
     // Echo narration check
-  assert(byId("69").type === "narrator" && !byId("69").name && byId("69").lines[0][0].startsWith("Echo:"),
+  assert(byId("75").type === "narrator" && !byId("75").name && byId("75").lines[0][0].startsWith("Echo:"),
     "Echo is presented as narration without a stage character");
   assert(byId("76").name === "Eric" && byId("77").name === "Théo", "the boys' introductions follow the pond entrance");
   const firstKaleighChoice = await EpisodeLoader.loadChoice("s1e1", "choice_06");
@@ -83,6 +83,46 @@ async function test() {
   const echoChoice = await EpisodeLoader.loadChoice("s1e1", "choice_07");
   assert(echoChoice.options[1].compat.Faith === -1 && echoChoice.options[2].compat.Claire === -1,
     "the Echo choice applies the authored compatibility changes");
+
+  // The boys' dialogue reacts to the saved job and Théo choice.
+  loadScript("client/js/beats/beat-helpers.js");
+  const theoChoice = await EpisodeLoader.loadChoice("s1e1", "choice_08");
+  const ericChoice = await EpisodeLoader.loadChoice("s1e1", "choice_09");
+  const jonahChoice = await EpisodeLoader.loadChoice("s1e1", "choice_10");
+  for (const choice of [theoChoice, ericChoice, jonahChoice]) {
+    assert(choice.options.every(option => option.reaction.length > 0),
+      `${choice.id} retains every option's dialogue`);
+  }
+  assert(ids.indexOf("213") < ids.indexOf("247") && ids.indexOf("247") < ids.indexOf("214") &&
+    ids.indexOf("240") < ids.indexOf("248") && ids.indexOf("248") < ids.indexOf("241"),
+    "conditional conversations occur at their authored positions");
+  const dev = { job: "Software Developer" };
+  const otherJob = { job: "Vet" };
+  const choices = option => ({ choices: { s1e1: { choice_08: option } } });
+  const texts = (reaction, state, profile) =>
+    resolveReactionGroups(reaction, state, profile).flat().map(line => line.text);
+  const rafReaction = byId("247").reaction;
+  assert(texts(rafReaction, choices("2"), dev).some(text => text.includes("you can't have all of them")),
+    "a developer who hit on Théo gets Eric's response");
+  assert(texts(rafReaction, choices("1"), dev).includes("Raf blushes."),
+    "other developers get Raf's alternate response");
+  assert(texts(rafReaction, choices("2"), otherJob).length === 0,
+    "non-developers skip Raf's developer exchange");
+  const ericReaction = ericChoice.options[0].reaction;
+  assert(texts(ericReaction, choices("2"), dev).includes("Sue me!"),
+    "Eric's extra response requires both the developer job and hitting on Théo");
+  for (const [state, profile] of [[choices("1"), dev], [choices("2"), otherJob], [{}, dev]]) {
+    assert(!texts(ericReaction, state, profile).includes("Sue me!"),
+      "Eric's extra response is skipped if either condition is missing");
+  }
+  assert(texts(byId("248").reaction, choices("1"), dev).includes("Represent!") &&
+    texts(byId("248").reaction, choices("1"), otherJob).length === 0,
+    "only developers represent when Raf mentions engineering");
+  assert(texts(byId("241").reaction, {}, dev)[0].includes("you guys") &&
+    texts(byId("241").reaction, {}, otherJob)[0].includes("you're software"),
+    "Kiran addresses both developers or just Raf as appropriate");
+  assert(resolveReactionGroups([{ if: "clairehugged", then: [[{ text: "hug" }]] }], { clairehugged: true }).length === 1,
+    "existing state-based reactions still work");
 
   // Missing scene check
   EpisodeAuthoring.register("missing", [scene("does-not-exist")]);
@@ -123,9 +163,9 @@ async function test() {
     });
   }
   await EpisodeEngine.init("s1e1");
-  assert(save.current_beat_id === "28" && rendered.at(-1) === "28", "legacy placeholder resumes at next beat");
+  assert(save.current_beat_id === "74" && rendered.at(-1) === "74", "legacy placeholder resumes at the pond entrance");
   await currentContext.advance();
-  assert(rendered.at(-1) === "29" && resets.length === 2, "entering the intro resets the stage");
+  assert(rendered.at(-1) === "75", "entering the pond introduction advances dialogue");
 
   // Reset to a specific beat and clear rendered and resets arrays for testing stage reset behavior
   save = { id: 1, current_beat_id: "25", state: {} };

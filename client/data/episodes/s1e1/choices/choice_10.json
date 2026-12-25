@@ -1,0 +1,48 @@
+{
+  "id": "choice_10",
+  "background": "images/backgrounds/ThePond_Day.png",
+  "options": [
+    {
+      "id": "1",
+      "label": "We need a search party.",
+      "reaction": [
+        [{ "speaker": "MC", "text": "We need a search party immediately! Everyone pull out the life rafts and flashlights!" }],
+        [{ "speaker": null, "text": "Eric smiles." }],
+        [{ "speaker": "Jonah", "text": "Ha ha. Very funny." }],
+        [{ "speaker": "Eric", "text": "This is not the time to laugh, a woman is lost here!" }],
+        [{ "speaker": "Faith", "text": "I thought it was sweet, Jonah." }],
+        [{ "speaker": "Sasha", "text": "You did?" }],
+        [{ "speaker": "Claire", "text": "Yeah it's very cute!" }],
+        [{ "speaker": "Jonah", "text": "Thanks, ladies." }]
+      ],
+      "compat": { "Eric": 2, "Jonah": -1 }
+    },
+    {
+      "id": "2",
+      "label": "That's sweet.",
+      "reaction": [
+        [{ "speaker": "MC", "text": "That's sweet, Jonah." }],
+        [{ "speaker": "Sasha", "text": "Oh god, you're into this, {name}?" }],
+        [{ "speaker": "Claire", "text": "I think it's cute!" }],
+        [{ "speaker": "Faith", "text": "I mean, I date for marriage, I think Jonah sounds like a good guy." }],
+        [{ "speaker": "Jonah", "text": "That's amazing Faith, I'm glad we understand each other." }],
+        [{ "speaker": "Sasha", "text": "Jesus, all of you??" }]
+      ],
+      "compat": { "Jonah": 2, "Claire": 2, "Faith": 1, "Sasha": -2 }
+    },
+    {
+      "id": "3",
+      "label": "Oh god.",
+      "reaction": [
+        [{ "speaker": "MC", "text": "Oh god." }],
+        [{ "speaker": "Sasha", "text": "My eyes rolled so far into my head." }],
+        [{ "speaker": "Faith", "text": "Hey, I mean, I date for marriage, I think Jonah sounds like a good guy." }],
+        [{ "speaker": "Claire", "text": "I think he sounds cute!" }],
+        [{ "speaker": "Jonah", "text": "Thank you ladies, I'm glad some of us understand each other, no disrespect to the rest of you ladies." }],
+        [{ "speaker": "Sasha", "text": "Can he stop saying ladies?" }],
+        [{ "speaker": "MC", "text": "Seriously." }]
+      ],
+      "compat": { "Jonah": -2, "Claire": -2, "Faith": -1, "Sasha": 3 }
+    }
+  ]
+}

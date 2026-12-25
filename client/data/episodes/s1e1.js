@@ -28,14 +28,9 @@ EpisodeAuthoring.register("s1e1", [
 
   // #7 - Meet The Boys
   scene("meet-boys"),
-  intro("29", "theo-intro"),
-  intro("30", "raf-intro"),
-  intro("31", "eric-intro"),
-  intro("32", "jonah-intro"),
-  intro("33", "kiran-intro"),
 
   // #8 - Score Recap
   scene("score-recap")
 // End of Episode 1
-], { resumeAliases: { "27": "28" } });
+], { resumeAliases: { "27": "74" } });
 }

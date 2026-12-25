@@ -201,40 +201,6 @@
       "type": "choose",
       "id": "73",
       "choiceFile": "choices/choice_07.json"
-    },
-    {
-      "type": "narrator",
-      "id": "74",
-      "text": "Five boys walk down from the other side of the pond, all lining up across the water.",
-      "config": {
-        "background": "images/backgrounds/ThePond_Day.png"
-      }
-    },
-    {
-      "type": "narrator",
-      "id": "75",
-      "text": "Echo: Introduce yourselves.",
-      "config": {
-        "background": "images/backgrounds/ThePond_Day.png"
-      }
-    },
-    {
-      "type": "speaker",
-      "id": "76",
-      "name": "Eric",
-      "text": "Woah, hurts my ears.",
-      "config": {
-        "background": "images/backgrounds/ThePond_Day.png"
-      }
-    },
-    {
-      "type": "speaker",
-      "id": "77",
-      "name": "Théo",
-      "text": "I'll start, I'm Theophile.",
-      "config": {
-        "background": "images/backgrounds/ThePond_Day.png"
-      }
     }
   ]
 }

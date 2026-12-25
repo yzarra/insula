@@ -108,3 +108,17 @@ async function renderDialogueBeat(container, beat, ctx) {
 EpisodeEngine.registerBeat("dialogue", renderDialogueBeat);
 EpisodeEngine.registerBeat("narrator", renderDialogueBeat);
 EpisodeEngine.registerBeat("speaker", renderDialogueBeat);
+
+// Render dialogue that depends on the player's profile or earlier choices.
+async function renderConditionalDialogueBeat(container, beat, ctx) {
+  const profile = await ctx.getProfile();
+  const groups = resolveReactionGroups(beat.reaction, ctx.state, profile);
+  if (!groups.length) {
+    ctx.advance();
+    return;
+  }
+  const scene = await createDialogueScene(container, beat, ctx);
+  playSceneDialogueGroups(scene, groups, () => ctx.advance(), profile?.name);
+}
+
+EpisodeEngine.registerBeat("conditional-dialogue", renderConditionalDialogueBeat);

@@ -1,0 +1,41 @@
+{
+  "id": "choice_08",
+  "background": "images/backgrounds/ThePond_Day.png",
+  "options": [
+    {
+      "id": "1",
+      "label": "Yeah, calm it.",
+      "reaction": [
+        [{ "speaker": "MC", "text": "Honestly, you guys need to calm it." }],
+        [{ "speaker": "Faith", "text": "I'm just talking!" }],
+        [{ "speaker": "Sasha", "text": "Yea, right." }]
+      ],
+      "compat": { "Faith": -1, "Théo": -1, "Sasha": 1, "Claire": -2 }
+    },
+    {
+      "id": "2",
+      "label": "Give me a chance.",
+      "reaction": [
+        [{ "speaker": "MC", "text": "Yea, specifically give me a chance." }],
+        [{ "speaker": "Théo", "text": "Ladies, ladies!" }],
+        [{ "speaker": "Sasha", "text": "Wow I so don't get this one." }],
+        [{ "speaker": "Faith", "text": "Really?" }],
+        [{ "speaker": "Claire", "text": "He's kinda cuteeee, like get it girl!" }],
+        [{ "speaker": "Eric", "text": "I can't believe this." }]
+      ],
+      "compat": { "Théo": 1, "Eric": 1, "Claire": -2 }
+    },
+    {
+      "id": "3",
+      "label": "They're cute.",
+      "reaction": [
+        [{ "speaker": "MC", "text": "I don't know guys they're already kinda cute." }],
+        [{ "speaker": "Faith", "text": "Hahaha like is that my husband already or what?" }],
+        [{ "speaker": "Sasha", "text": "Oh god." }],
+        [{ "speaker": "Théo", "text": "I can't help my charm." }],
+        [{ "speaker": "Eric", "text": "Let's move on! Raf, please go already." }]
+      ],
+      "compat": { "Faith": 1, "Théo": 2, "Claire": 1 }
+    }
+  ]
+}

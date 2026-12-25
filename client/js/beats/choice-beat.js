@@ -97,7 +97,7 @@ async function renderChoiceBeat(container, beat, ctx) {
     };
 
     // Resolve and prepare the reaction dialogue groups for display
-    const rawGroups = resolveReactionGroups(opt.reaction, ctx.state);
+    const rawGroups = resolveReactionGroups(opt.reaction, ctx.state, profile);
     const groups = rawGroups.map(group => group.map(subLine));
 
     if (groups.length === 0) {

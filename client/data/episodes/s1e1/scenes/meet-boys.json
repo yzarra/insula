@@ -3,10 +3,505 @@
   "beats": [
     {
       "type": "narrator",
-      "id": "28",
-      "text": "*Guys enter one by one — just showing intros for now until dialogue is written*",
+      "id": "74",
+      "text": "Five boys walk down from the other side of the pond, all lining up across the water.",
       "config": {
         "background": "images/backgrounds/ThePond_Day.png"
+      }
+    },
+    {
+      "type": "narrator",
+      "id": "75",
+      "text": "Echo: Introduce yourselves.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "76",
+      "name": "Eric",
+      "text": "Hurts my ears.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "77",
+      "name": "Théo",
+      "text": "I'll start.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "intro",
+      "id": "200",
+      "intro": "theo-intro"
+    },
+    {
+      "type": "speaker",
+      "id": "201",
+      "name": "Théo",
+      "text": "I'm Théo, I'm 26, and I'm a DJ.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "202",
+      "name": "Faith",
+      "text": "No way, I'm a DJ too!",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "203",
+      "name": "Théo",
+      "text": "Woah, very cool!",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "204",
+      "name": "Faith",
+      "text": "I'm Faith, by the way!",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "205",
+      "name": "Théo",
+      "text": "I would kiss your hand if I could reach you.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "206",
+      "name": "Sasha",
+      "text": "Okay, lovebirds.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "207",
+      "name": "Eric",
+      "text": "Yeah, give the rest of us a chance, Théo!",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "choose",
+      "id": "208",
+      "choiceFile": "choices/choice_08.json"
+    },
+    {
+      "type": "speaker",
+      "id": "209",
+      "name": "Raf",
+      "text": "Um, anyway, I'm Raf.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "intro",
+      "id": "210",
+      "intro": "raf-intro"
+    },
+    {
+      "type": "speaker",
+      "id": "211",
+      "name": "Raf",
+      "text": "It's uh, nice to meet you girls.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "212",
+      "name": "Claire",
+      "text": "Nice to meet you, Raf!",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "213",
+      "name": "Raf",
+      "text": "Oh, and I'm a Software Developer.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "conditional-dialogue",
+      "id": "247",
+      "background": "images/backgrounds/ThePond_Day.png",
+      "reaction": [
+        {
+          "if": { "job": "Software Developer" },
+          "then": [
+            [{ "speaker": "MC", "text": "No way, me too!" }],
+            [{ "speaker": "Raf", "text": "Oh wow, I wouldn't have expected that!" }],
+            [{ "speaker": "MC", "text": "I'll take that as a compliment." }],
+            {
+              "if": { "choice": { "episode": "s1e1", "id": "choice_08", "option": "2" } },
+              "then": [
+                [{ "speaker": "Eric", "text": "Jesus {name}, you can't have all of them!" }],
+                [{ "speaker": "MC", "text": "Yes I can!" }]
+              ],
+              "else": [
+                [{ "speaker": "Eric", "text": "Jesus, you guys get a room too!" }],
+                [{ "speaker": null, "text": "Raf blushes." }]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "speaker",
+      "id": "214",
+      "name": "Eric",
+      "text": "Everyone give it up for Raf!",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "215",
+      "name": "Claire",
+      "text": "Woohoo!",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "216",
+      "name": "Eric",
+      "text": "And more importantly, everyone give it up for me!",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "217",
+      "name": "Sasha",
+      "text": "Hah.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "218",
+      "name": "Eric",
+      "text": "Hey, I'm Eric, I'm a gym teacher.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "intro",
+      "id": "219",
+      "intro": "eric-intro"
+    },
+    {
+      "type": "speaker",
+      "id": "220",
+      "name": "Claire",
+      "text": "Nice to meet you, Eric!",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "narrator",
+      "id": "221",
+      "text": "Sasha cups her hands around her mouth.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "222",
+      "name": "Sasha",
+      "text": "Do a lap for us, teach!",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "223",
+      "name": "Eric",
+      "text": "That's Mr. Eric to you!",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "choose",
+      "id": "224",
+      "choiceFile": "choices/choice_09.json"
+    },
+    {
+      "type": "speaker",
+      "id": "225",
+      "name": "Jonah",
+      "text": "I think I'm next.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "226",
+      "name": "Jonah",
+      "text": "Hi ladies, I'm Jonah.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "intro",
+      "id": "227",
+      "intro": "jonah-intro"
+    },
+    {
+      "type": "speaker",
+      "id": "228",
+      "name": "Jonah",
+      "text": "I'm a physiotherapist, and I'm looking for my wife.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "229",
+      "name": "Eric",
+      "text": "Woah, how did you lose her?",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "choose",
+      "id": "230",
+      "choiceFile": "choices/choice_10.json"
+    },
+    {
+      "type": "speaker",
+      "id": "231",
+      "name": "Kiran",
+      "text": "Hey, I'm Kiran. I'm in Aerospace.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "232",
+      "name": "Sasha",
+      "text": "Woah that's sick.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "intro",
+      "id": "233",
+      "intro": "kiran-intro"
+    },
+    {
+      "type": "speaker",
+      "id": "234",
+      "name": "Claire",
+      "text": "Wow, like spaceships?",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "235",
+      "name": "Kiran",
+      "text": "Yeah, pretty cool haha.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "236",
+      "name": "Claire",
+      "text": "I think it's cool!",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "237",
+      "name": "Kiran",
+      "text": "You think so? Like cool enough to date?",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "238",
+      "name": "Claire",
+      "text": "Oh um, yeah I guess! Heehee.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "239",
+      "name": "Kiran",
+      "text": "Awesome.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "240",
+      "name": "Raf",
+      "text": "Oh, so you're also in engineering?",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "conditional-dialogue",
+      "id": "248",
+      "background": "images/backgrounds/ThePond_Day.png",
+      "reaction": [
+        {
+          "if": { "job": "Software Developer" },
+          "then": [[{ "speaker": "MC", "text": "Represent!" }]]
+        }
+      ]
+    },
+    {
+      "type": "conditional-dialogue",
+      "id": "241",
+      "background": "images/backgrounds/ThePond_Day.png",
+      "reaction": [
+        {
+          "if": { "job": "Software Developer" },
+          "then": [[{ "speaker": "Kiran", "text": "Well, you guys are software soooo." }]],
+          "else": [[{ "speaker": "Kiran", "text": "Well, you're software soooo." }]]
+        }
+      ]
+    },
+    {
+      "type": "speaker",
+      "id": "242",
+      "name": "Raf",
+      "text": "Oh, I just meant like, same faculty type thing.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "243",
+      "name": "Kiran",
+      "text": "Do you have an iron ring?",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "244",
+      "name": "Raf",
+      "text": "Fair.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "245",
+      "name": "Eric",
+      "text": "Okay, spaceman.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
+      }
+    },
+    {
+      "type": "speaker",
+      "id": "246",
+      "name": "Sasha",
+      "text": "Hah.",
+      "config": {
+        "background": "images/backgrounds/ThePond_Day.png",
+        "outfitCategory": "swimwear"
       }
     }
   ]

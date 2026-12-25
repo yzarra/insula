@@ -47,7 +47,7 @@
     {
       "type": "narrator",
       "id": "22",
-      "text": "*Faith walks up to the girls*",
+      "text": "The tall girl approaches you",
       "config": {
         "background": "images/backgrounds/ThePond_Day.png"
       }

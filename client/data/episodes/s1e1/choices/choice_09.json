@@ -1,0 +1,49 @@
+{
+  "id": "choice_09",
+  "background": "images/backgrounds/ThePond_Day.png",
+  "options": [
+    {
+      "id": "1",
+      "label": "Hot muscles",
+      "reaction": [
+        [{ "speaker": "MC", "text": "Woah, hot muscles, Eric!" }],
+        [{ "speaker": null, "text": "Eric starts flexing." }],
+        [{ "speaker": "Eric", "text": "You get me!" }],
+        [{ "speaker": null, "text": "Sasha wolf whistles." }],
+        {
+          "if": { "job": "Software Developer", "choice": { "episode": "s1e1", "id": "choice_08", "option": "2" } },
+          "then": [
+            [{ "speaker": "Eric", "text": "Woah {name}, you really can't help yourself!" }],
+            [{ "speaker": "MC", "text": "Sue me!" }]
+          ]
+        }
+      ],
+      "compat": { "Eric": 1, "Jonah": -1, "Sasha": 1 }
+    },
+    {
+      "id": "2",
+      "label": "Some pushups too",
+      "reaction": [
+        [{ "speaker": "MC", "text": "Throw in some pushups too!" }],
+        [{ "speaker": "Eric", "text": "I'm gonna need both you girls as my personal trainers!" }],
+        [{ "speaker": "Sasha", "text": "As long as you're shirtless." }],
+        [{ "speaker": "Eric", "text": "Deal!" }]
+      ],
+      "compat": { "Eric": 2, "Sasha": 1 }
+    },
+    {
+      "id": "3",
+      "label": "Is your salary low?",
+      "reaction": [
+        [{ "speaker": "MC", "text": "Is your salary pretty low, then?" }],
+        [{ "speaker": "Kaleigh", "text": "What the heck, {name}?" }],
+        [{ "speaker": "Claire", "text": "Oh- uh, haha." }],
+        [{ "speaker": "Eric", "text": "Hah, let's just say I'm looking forward to the cash prize at the end of this thing." }],
+        [{ "speaker": "Théo", "text": "Pretty confident you're making it to the end?" }],
+        [{ "speaker": "Eric", "text": "Don't worry about it, pretty boy." }],
+        [{ "speaker": "Théo", "text": "At least he thinks I'm pretty." }]
+      ],
+      "compat": { "Eric": -1, "Claire": -3, "Faith": -2, "Jonah": -3, "Kaleigh": -2 }
+    }
+  ]
+}

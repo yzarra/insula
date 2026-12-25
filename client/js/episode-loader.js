@@ -13,8 +13,29 @@ const EpisodeLoader = (() => {
         if (scene.id !== item.id || !Array.isArray(scene.beats)) {
           throw new Error(`Scene "${item.id}" must have a matching ID and a beats array.`);
         }
-        return scene.beats.map(beat => normalizeSceneBeat(beat, item.id));
+        // Expand each beat in the scene
+        const beats = await Promise.all(scene.beats.map(async beat => {
+          if (beat.type === "intro") {
+            if (typeof beat.intro !== "string") {
+              throw new Error(`Scene "${item.id}" beat "${beat.id}" needs an intro ID.`);
+            }
+            // Load the intro file for this beat
+            const intro = await loadEpisodeFile(episodeId, "intros", beat.intro);
+            const { id, dialogues, ...presentation } = intro;
+            if (!id || !presentation.name || !Array.isArray(dialogues) || !dialogues.length ||
+                dialogues.some(group => !Array.isArray(group) || !group.length || group.some(line => typeof line !== "string"))) {
+              throw new Error(`Intro "${beat.intro}" must have an ID, name, and dialogue groups.`);
+            }
+            return [{
+              ...presentation, id: beat.id, type: "speaker", lines: dialogues,
+              sceneId: `intro:${beat.intro}`
+            }];
+          }
+          return [normalizeSceneBeat(beat, item.id)];
+        }));
+        return beats.flat();
       }
+      // Handle intro files separately
       if (item.type === "intro-file") {
         const intro = await loadEpisodeFile(episodeId, "intros", item.introId);
         const { id, dialogues, ...presentation } = intro;
