@@ -101,6 +101,23 @@ async function test() {
   const choices = option => ({ choices: { s1e1: { choice_08: option } } });
   const texts = (reaction, state, profile) =>
     resolveReactionGroups(reaction, state, profile).flat().map(line => line.text);
+  const hugReaction = (await EpisodeLoader.loadChoice("s1e1", "choice_05")).options[1].reaction;
+  for (const priorChoices of [
+    { choice_03: "3", choice_04: "2" },
+    { choice_03: "2", choice_04: "3" },
+    { choice_03: "3", choice_04: "3" }
+  ]) {
+    for (const clairehugged of [false, true]) {
+      const response = texts(hugReaction, { clairehugged, choices: { s1e1: priorChoices } });
+      assert(response.filter(text => text === "Oh, wait, you like hugs? Um—Okay!").length === 1 &&
+        response.includes("Faith hugs you too, giggling."),
+        "either earlier dodge response leads to Claire's surprised reply once");
+    }
+  }
+  assert(texts(hugReaction, { clairehugged: true }).includes("Oh? What? Okay!"),
+    "hugging Claire earlier keeps her existing reply");
+  assert(texts(hugReaction, {}).includes("Awww yay! Group Hug!"),
+    "the hug has a response when neither earlier dodge was chosen");
   const rafReaction = byId("247").reaction;
   assert(texts(rafReaction, choices("2"), dev).some(text => text.includes("you can't have all of them")),
     "a developer who hit on Théo gets Eric's response");

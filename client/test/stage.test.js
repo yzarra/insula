@@ -171,12 +171,16 @@ async function test() {
   loadScript("beats/choice-beat.js");
   resetDialogueScene(container);
   const options = makeElement();
+  options.querySelectorAll = () => options.children;
   extra.querySelector = () => options;
   const portraitRoot = { parentElement: container };
   container.dialoguePortrait = { root: portraitRoot, characterId: "a" };
   const choiceCtx = {
     ...ctx,
-    async loadChoice() { return { id: "choice", options: [{ id: "1", label: "Continue" }] }; },
+    async loadChoice() {
+      return { id: "choice", options: [{ id: "1", label: "Continue", reaction: [[{ speaker: "a", text: "First line" }]] }] };
+    },
+    async recordChoice() {},
     getRecordedChoice() { return null; }
   };
 
@@ -187,6 +191,11 @@ async function test() {
   portraitRoot.parentElement = null;
   await renderers.choice(container, { choiceId: "choice" }, choiceCtx);
   equal(container.dialogueScene.stage.slots, [null, "a", null], "following choices preserve the existing stage");
+  let stopped = false;
+  options.children[0].click({ stopPropagation() { stopped = true; } });
+  for (let i = 0; i < 10; i++) await Promise.resolve();
+  assert(stopped && scene.text.textContent === "First line",
+    "selecting a choice stops the click and displays its first reaction line");
 
   // Validate that the episode validator correctly identifies unknown scene speakers
   loadScript("episode-validator.js");

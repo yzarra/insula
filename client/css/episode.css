@@ -16,6 +16,29 @@ body {
   justify-content: center;
 }
 
+.episode-home-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;
+  padding: 8px 12px;
+  border: 1px solid #f7ad59;
+  border-radius: 8px;
+  background: rgba(14, 43, 34, 0.9);
+  color: white;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.episode-home-btn:hover {
+  background: #1f5742;
+}
+
+.episode-home-btn:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
 .dialogue-box {
   width: 80%;
   max-width: 800px;

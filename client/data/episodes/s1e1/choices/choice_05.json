@@ -19,27 +19,33 @@
       "reaction": [
         [{ "speaker": "MC", "text": "I want a hug too! I'm feeling left out!", "expression": "happy" }],
         {
-          "if": "clairepriornone",
-          "then": [
-            [{ "speaker": "Claire", "text": "Awww yay! Group Hug!", "expression": "happy" }],
-            [{ "speaker": "Sasha", "text": "Yuck. Count me out.", "expression": "annoyed" }],
-            [{ "speaker": null, "text": "The three girls all hug and giggle." }]
-          ],
-          "compat": { "Faith": 1, "Claire": 1, "Sasha": -1 }
-        },
-        {
-          "if": "clairehugged",
-          "then": [
-            [{ "speaker": "Claire", "text": "Oh? What? Okay!", "expression": "shocked" }],
-            [{ "speaker": null, "text": "Faith hugs you too, giggling." }]
-          ],
-          "compat": { "Faith": 1, "Claire": -1, "Sasha": -1 }
-        },
-        {
-          "if": "clairedodge",
+          "if": { "choice": { "episode": "s1e1", "id": "choice_03", "option": "3" } },
           "then": [
             [{ "speaker": "Claire", "text": "Oh, wait, you like hugs? Um—Okay!", "expression": "shocked" }],
             [{ "speaker": null, "text": "Faith hugs you too, giggling." }]
+          ],
+          "else": [
+            {
+              "if": { "choice": { "episode": "s1e1", "id": "choice_04", "option": "3" } },
+              "then": [
+                [{ "speaker": "Claire", "text": "Oh, wait, you like hugs? Um—Okay!", "expression": "shocked" }],
+                [{ "speaker": null, "text": "Faith hugs you too, giggling." }]
+              ],
+              "else": [
+                {
+                  "if": "clairehugged",
+                  "then": [
+                    [{ "speaker": "Claire", "text": "Oh? What? Okay!", "expression": "shocked" }],
+                    [{ "speaker": null, "text": "Faith hugs you too, giggling." }]
+                  ],
+                  "else": [
+                    [{ "speaker": "Claire", "text": "Awww yay! Group Hug!", "expression": "happy" }],
+                    [{ "speaker": "Sasha", "text": "Yuck. Count me out.", "expression": "annoyed" }],
+                    [{ "speaker": null, "text": "The three girls all hug and giggle." }]
+                  ]
+                }
+              ]
+            }
           ],
           "compat": { "Faith": 1, "Claire": -1, "Sasha": -1 }
         }

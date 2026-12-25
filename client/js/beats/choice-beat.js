@@ -57,7 +57,10 @@ async function renderChoiceBeat(container, beat, ctx) {
     const btn = document.createElement("button");
     btn.className = "option-btn";
     btn.textContent = sub(opt.label);
-    btn.addEventListener("click", () => selectOption(opt));
+    btn.addEventListener("click", event => {
+      event.stopPropagation();
+      selectOption(opt);
+    });
     optionsEl.appendChild(btn);
   });
 
