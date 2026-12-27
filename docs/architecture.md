@@ -98,3 +98,13 @@ Each character can grow into its own definition and assets as artwork becomes av
 ## Save Model
 
 Saves persist stable beat IDs and stable appearance catalog IDs. Story flags, narrative choices, and affinity are stored in the save state JSON object; character appearance, outfit selections, and quiz profiles have dedicated tables. The database module declares the complete current schema and does not migrate older database layouts.
+
+## Testing Dashboard
+
+`client/dashboard/` is a developer tool, served from `/insula-game/dashboard/` on GitHub Pages with the game. It reads only the published episode files and never touches save data. Run it locally with `python3 -m http.server 8000 --directory client`, then open `http://localhost:8000/dashboard/`.
+
+The dashboard reuses the shared runtime modules rather than copying their logic. `episode-rules.js` holds branching and compatibility rules used by both the game and the dashboard. `EpisodeLoader` validates episodes, `EpisodeAnalysis` checks references and conditions, and `EpisodeLength` estimates reading time. `EpisodeSeason` walks every branch of one episode or a whole season. States that behave the same from that point on are merged, so each minimum and maximum is exact.
+
+Each run reports validation problems, length per scene and episode, and compatibility ranges per character with the choice path behind each min and max. The season option runs every episode in order and carries state between them, so a choice in episode one can affect episode fifteen. Episodes appear in the dashboard's `EPISODE_IDS` list, so add a new episode there when it is published.
+
+Client tests live in `client/test/` and run with `node client/test/<file>.js`. They are plain scripts and need no dependencies.

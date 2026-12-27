@@ -2,6 +2,8 @@
 (() => {
   // Add a new episode ID here when it is published
   const EPISODE_IDS = ["s1e1"];
+  // Dropdown value that runs every episode in EPISODE_IDS, in order, as one season
+  const SEASON = "season";
   const QUIZ_PATH = "data/quiz/s1-profile.json";
 
   const select = document.getElementById("episode-select");
@@ -66,8 +68,9 @@
     }
   }
 
-  function renderLength(length) {
-    lengthEl.replaceChildren();
+  // Appends one episode's length tables. A label is shown when the report covers several episodes.
+  function renderLength(length, label) {
+    if (label) el(lengthEl, "h2", label);
     if (length.loopDetected) {
       el(lengthEl, "p", "A branch loops back to an earlier beat, so its length is counted once.").className = "bad";
     }
@@ -90,58 +93,80 @@
     return steps.map(step => `${step.label} ${step.change >= 0 ? "+" : ""}${step.change}`).join(", ");
   }
 
-  // Shows each character's min and max after the episode, and after each scene
+  // Shows each character's min and max after each episode, after each scene, and for the whole season when it has several episodes
   function renderCompat(season) {
     compatEl.replaceChildren();
-    el(compatEl, "p", "Exhaustive: every branch of the episode is walked, so these are true minimum and maximum values.").className = "muted";
-    el(compatEl, "h3", "Episode end");
+    el(compatEl, "p", "Exhaustive: every branch is walked, so these are true minimum and maximum values.").className = "muted";
     const names = Object.keys(season.episodes[0].end);
-    table(compatEl, ["Character", "Min", "Max", "Path to min", "Path to max"],
-      names.map(name => {
-        const range = season.episodes[0].end[name];
-        return [name, range.min, range.max, describeSteps(range.minSteps), describeSteps(range.maxSteps)];
-      }));
-    const episode = season.episodes[0];
-    for (const scene of episode.afterScenes) {
-      el(compatEl, "h3", `After ${scene.id}`);
-      table(compatEl, ["Character", "Min", "Max"],
-        names.map(name => [name, scene.compat[name].min, scene.compat[name].max]));
+    for (const episode of season.episodes) {
+      el(compatEl, "h3", `${episode.id}: episode end`);
+      table(compatEl, ["Character", "Min", "Max", "Path to min", "Path to max"],
+        names.map(name => {
+          const range = episode.end[name];
+          return [name, range.min, range.max, describeSteps(range.minSteps), describeSteps(range.maxSteps)];
+        }));
+      for (const scene of episode.afterScenes) {
+        el(compatEl, "h3", `${episode.id}: after ${scene.id}`);
+        table(compatEl, ["Character", "Min", "Max"],
+          names.map(name => [name, scene.compat[name].min, scene.compat[name].max]));
+      }
+      if (episode.unreachableBeats.length > 0) {
+        el(compatEl, "p", `Unreachable beats skipped: ${episode.unreachableBeats.join(", ")}`).className = "bad";
+      }
     }
-    if (episode.unreachableBeats.length > 0) {
-      el(compatEl, "p", `Unreachable beats skipped: ${episode.unreachableBeats.join(", ")}`).className = "bad";
+    if (season.episodes.length > 1) {
+      el(compatEl, "h3", "Whole season: end of last episode");
+      table(compatEl, ["Character", "Min", "Max", "Path to min", "Path to max"],
+        names.map(name => {
+          const range = season.season[name];
+          return [name, range.min, range.max, describeSteps(range.minSteps), describeSteps(range.maxSteps)];
+        }));
     }
   }
 
+  // Validates one episode and returns its problems, plus the expanded data the other checks need
+  async function analyseEpisode(id) {
+    await ensureEpisodeScript(id);
+    const expanded = await EpisodeLoader.expand(id);
+    const deps = loaders(id);
+
+    // Validator errors arrive as one combined error, so show the whole message
+    const problems = [];
+    try {
+      await EpisodeLoader.load(id);
+    } catch (error) {
+      problems.push({ episode: id, scene: "", beat: "", message: `Validator: ${error.message}` });
+    }
+    problems.push(...await EpisodeAnalysis.check(expanded, { episodeId: id, castNames: CAST_LIST, knownFlags: [], ...deps }));
+    return { id, expanded, deps, problems };
+  }
+
   async function runReport() {
-    const id = select.value;
+    const selected = select.value;
+    const ids = selected === SEASON ? EPISODE_IDS : [selected];
     runButton.disabled = true;
     statusLine.textContent = "Running...";
     try {
-      await ensureEpisodeScript(id);
-      const expanded = await EpisodeLoader.expand(id);
-      const deps = loaders(id);
+      const analyses = [];
+      for (const id of ids) analyses.push(await analyseEpisode(id));
+      renderValidation(analyses.flatMap(analysis => analysis.problems));
 
-      // Validator errors arrive as one combined error, so show the whole message
-      const problems = [];
-      try {
-        await EpisodeLoader.load(id);
-      } catch (error) {
-        problems.push({ episode: id, scene: "", beat: "", message: `Validator: ${error.message}` });
+      lengthEl.replaceChildren();
+      for (const analysis of analyses) {
+        renderLength(await EpisodeLength.measure(analysis.expanded, analysis.deps), ids.length > 1 ? analysis.id : "");
       }
-      problems.push(...await EpisodeAnalysis.check(expanded, { episodeId: id, castNames: CAST_LIST, knownFlags: [], ...deps }));
-      renderValidation(problems);
 
-      const length = await EpisodeLength.measure(expanded, deps);
-      renderLength(length);
-
-      // Compatibility changes come from the zodiac table in compatibility.js
+      // Compatibility changes come from the zodiac table in compatibility.js.
+      // A season carries each state from one episode into the next.
       const zodiacChange = sign => Object.fromEntries(
         CAST_LIST.map(name => [name, zodiacCompatScore(sign, CHARACTER_ZODIAC[name])])
       );
-      const season = await EpisodeSeason.simulate([{ id, expanded, ...deps }],
-        { castNames: CAST_LIST, zodiacChange, loadQuiz: deps.loadQuiz });
+      const season = await EpisodeSeason.simulate(
+        analyses.map(analysis => ({ id: analysis.id, expanded: analysis.expanded, ...analysis.deps })),
+        { castNames: CAST_LIST, zodiacChange, loadQuiz: analyses[0].deps.loadQuiz }
+      );
       renderCompat(season);
-      statusLine.textContent = `Report for ${id} ran at ${new Date().toLocaleTimeString()}.`;
+      statusLine.textContent = `Report for ${selected} ran at ${new Date().toLocaleTimeString()}.`;
     } catch (error) {
       statusLine.textContent = `Report failed: ${error.message}`;
     } finally {
@@ -153,5 +178,7 @@
     const option = el(select, "option", id);
     option.value = id;
   }
+  const seasonOption = el(select, "option", "Whole season");
+  seasonOption.value = SEASON;
   runButton.addEventListener("click", runReport);
 })();

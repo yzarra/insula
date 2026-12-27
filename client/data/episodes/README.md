@@ -51,3 +51,7 @@ The MC uses the appearance and outfit saved for the active game save and outfit 
 Store choices in `episodes/<episode-id>/choices/choice_<nn>.json` and reference them with `choose("8", "choice_01")`. Type branches use `episodes/<episode-id>/branches/branch_<nn>.json` and `branch("21", "branch_01")`. Reaction and branch groups may contain strings or objects such as `{ "speaker": "claire", "text": "Hi!", "expression": "happy", "outfitCategory": "swimwear" }`. Use `expressions` or `outfits` to update characters currently on stage.
 
 Episodes are validated when loaded. Validation checks beat and choice IDs, destinations, character references, supported expressions, and referenced backgrounds and images. Errors are shown before the episode starts.
+
+## Checking an episode
+
+The testing dashboard at `/insula-game/dashboard/` (or `http://localhost:8000/dashboard/` locally) reports validation problems, scene and episode length, and each character's compatibility range with the choice path behind each min and max. Choose "Whole season" to walk every episode in order, so choices in earlier episodes are carried into later ones. A new episode must be added to `EPISODE_IDS` in `client/dashboard/dashboard.js` before the dashboard can check it.
