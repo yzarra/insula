@@ -184,6 +184,11 @@ async function test() {
   assert(save.current_beat_id === "74" && rendered.at(-1) === "74", "a saved pond entrance resumes at the pond entrance");
   await currentContext.advance();
   assert(rendered.at(-1) === "75", "entering the pond introduction advances dialogue");
+  // Saves made on the score recap (34) resume at the start of meet-boys (74)
+  save = { id: 1, current_beat_id: "34", state: {} };
+  rendered.length = 0;
+  await EpisodeEngine.init("s1e1");
+  assert(rendered.at(-1) === "74", "a save on the score recap resumes at the start of meet-boys");
 
   // Reset to a specific beat and clear rendered and resets arrays for testing stage reset behavior
   save = { id: 1, current_beat_id: "25", state: {} };

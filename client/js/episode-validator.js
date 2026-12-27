@@ -38,9 +38,10 @@ const EpisodeValidator = (() => {
       }
     });
 
-    // Validate resume aliases to ensure they reference existing beats and do not conflict with beat IDs
+    // Validate resume aliases: the source must be a beat-ID-shaped number and the target must exist.
+    // A source may match a live beat ID, which redirects older saves that were made on that beat.
     for (const [source, target] of Object.entries(episode.resumeAliases || {})) {
-      if (!BEAT_ID_PATTERN.test(source) || beatIds.has(source) || !beatIds.has(target)) {
+      if (!BEAT_ID_PATTERN.test(source) || !beatIds.has(target)) {
         errors.push(`Invalid resume alias "${source}" → "${target}".`);
       }
     }

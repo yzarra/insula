@@ -32,5 +32,5 @@ EpisodeAuthoring.register("s1e1", [
   // #8 - Score Recap
   scene("score-recap")
 // End of Episode 1
-]);
+], { resumeAliases: { "34": "74" } }); // TEMPORARY - so that old saves can play new scenes
 }

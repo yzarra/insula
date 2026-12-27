@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Base is the game root, so the dashboard loads the same js/ and data/ paths as the game -->
+  <base href="../" />
+  <title>Insula Testing Dashboard</title>
+  <link rel="stylesheet" href="dashboard/dashboard.css" />
+</head>
+<body>
+  <header>
+    <h1>Insula testing dashboard</h1>
+    <p class="note">Reads the episode files last published to this site. Lengths are estimates.</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <label>Episode
+        <select id="episode-select"></select>
+      </label>
+      <button id="run-report" type="button">Run report</button>
+      <span id="status" role="status"></span>
+    </section>
+
+    <section>
+      <h2>Validation</h2>
+      <div id="validation"><p class="muted">Press Run report.</p></div>
+    </section>
+
+    <section>
+      <h2>Length</h2>
+      <div id="length"><p class="muted">Press Run report.</p></div>
+    </section>
+
+    <section>
+      <h2>Compatibility</h2>
+      <div id="compat"><p class="muted">Press Run report.</p></div>
+    </section>
+  </main>
+
+  <script src="js/cast-meta.js"></script>
+  <script src="js/character-definitions.js"></script>
+  <script src="js/assets/asset-catalog.js?v=1"></script>
+  <script src="js/compatibility.js"></script>
+  <script src="js/episode-rules.js?v=1"></script>
+  <script src="js/episode-season.js"></script>
+  <script src="js/episode-authoring.js?v=2"></script>
+  <script src="js/episode-validator.js?v=2"></script>
+  <script src="js/episode-loader.js?v=4"></script>
+  <script src="js/episode-analysis.js"></script>
+  <script src="js/episode-length.js"></script>
+  <script src="dashboard/dashboard.js"></script>
+</body>
+</html>
