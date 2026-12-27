@@ -9,7 +9,11 @@ const EpisodeNavigation = (() => {
       if (beatId !== null && !beats.some(beat => beat.id === beatId)) {
         throw new Error(`Unknown beat ID: "${beatId}"`);
       }
-      await persistence.saveBeatPosition(beatId);
+      // TEMPORARY: skip saving the score recap so new scenes added before it still play for existing saves. Remove when episode 1 is done.
+      const beat = beats.find(item => item.id === beatId);
+      if (beat?.type !== "score-recap") {
+        await persistence.saveBeatPosition(beatId);
+      }
       currentBeatId = beatId;
       onChange();
     }

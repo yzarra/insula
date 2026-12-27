@@ -3,8 +3,18 @@ const EpisodeLoader = (() => {
   const choiceCache = new Map();
   const branchCache = new Map();
 
-  // Load and validate an authored episode
+  // Load and validate an authored episode 
   async function load(episodeId) {
+    const episode = await expand(episodeId);
+    return EpisodeValidator.validate(episode, {
+      episodeId,
+      loadChoice: choiceId => loadChoice(episodeId, choiceId),
+      loadBranch: branchId => loadBranch(episodeId, branchId)
+    });
+  }
+
+  // Expand an authored episode into its beats without validating them, so tools can inspect broken episodes
+  async function expand(episodeId) {
     const authoredBeats = window.EpisodeAuthoring?.getBeats(episodeId);
     if (!authoredBeats) throw new Error(`Episode "${episodeId}" is not registered.`);
     const expanded = await Promise.all(authoredBeats.map(async item => {
@@ -50,17 +60,11 @@ const EpisodeLoader = (() => {
       }
       return [item];
     }));
-    const episode = {
+    return {
       episode: episodeId,
       beats: expanded.flat(),
       resumeAliases: window.EpisodeAuthoring.getResumeAliases(episodeId)
     };
-
-    return EpisodeValidator.validate(episode, {
-      episodeId,
-      loadChoice: choiceId => loadChoice(episodeId, choiceId),
-      loadBranch: branchId => loadBranch(episodeId, branchId)
-    });
   }
 
   // Load a JSON file for the episode, given its directory and ID
@@ -138,5 +142,5 @@ const EpisodeLoader = (() => {
   }
 
   // Expose the public API of the EpisodeLoader module
-  return { load, loadChoice, loadBranch };
+  return { load, expand, loadChoice, loadBranch };
 })();

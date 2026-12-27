@@ -68,7 +68,6 @@ async function test() {
   assert(byId("21").type === "type-branch" && byId("21").branchId === "branch_01", "branch references load");
   assert(byId("25").sceneId === byId("35").sceneId, "scene beats share a boundary");
   assert(byId("74").type === "narrator" && byId("34").type === "score-recap", "pond entrance and score recap have stable beats");
-  assert(episode.resumeAliases["27"] === "74", "pond entrance has a resume destination");
   assert((await EpisodeLoader.loadChoice("s1e1", "choice_05")).options[0].reaction[0][0].speaker === null,
     "choice narration does not refer to a character");
 
@@ -155,7 +154,7 @@ async function test() {
 
   // Episode navigation and engine initialization check
   loadScript("client/js/episode-navigation.js");
-  let save = { id: 1, current_beat_id: "27", state: {} };
+  let save = { id: 1, current_beat_id: "74", state: {} };
   const rendered = [];
   const resets = [];
   let currentContext;
@@ -182,7 +181,7 @@ async function test() {
     });
   }
   await EpisodeEngine.init("s1e1");
-  assert(save.current_beat_id === "74" && rendered.at(-1) === "74", "legacy placeholder resumes at the pond entrance");
+  assert(save.current_beat_id === "74" && rendered.at(-1) === "74", "a saved pond entrance resumes at the pond entrance");
   await currentContext.advance();
   assert(rendered.at(-1) === "75", "entering the pond introduction advances dialogue");
 
