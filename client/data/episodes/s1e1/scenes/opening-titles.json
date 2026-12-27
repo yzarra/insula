@@ -4,6 +4,7 @@
     {
       "type": "dialogue",
       "id": "1",
+      "background": "images/backgrounds/ThePond_Night.png",
       "text": [
         [
           "Ten hot singles.",
