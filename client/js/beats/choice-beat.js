@@ -33,7 +33,7 @@ async function renderChoiceBeat(container, beat, ctx) {
       : `<div id="choice-options" class="quiz-options"></div>`;
     optionsEl = scene.extra.querySelector("#choice-options");
   } else {
-    applyBackground(beat.background);
+    await applyBackground(beat.background);
     container.innerHTML = `
       <div id="beat-content">
         <div class="dialogue-box" id="choice-box">
@@ -80,7 +80,7 @@ async function renderChoiceBeat(container, beat, ctx) {
     const buttons = optionsEl.querySelectorAll("button");
     buttons.forEach(button => { button.disabled = true; });
     try {
-      await ctx.recordChoice(beat.id, opt);
+      await withSceneLoading(() => ctx.recordChoice(beat.id, opt));
     } catch (error) {
       buttons.forEach(button => { button.disabled = false; });
       alert("Couldn't save choice: " + error.message);
@@ -91,8 +91,7 @@ async function renderChoiceBeat(container, beat, ctx) {
 
   // Show the reaction for the selected choice option
   function showReaction(opt) {
-    if (scene) scene.extra.innerHTML = "";
-    else optionsEl.innerHTML = "";
+    if (!scene) optionsEl.innerHTML = "";
 
     const proceed = () => {
       if (typeof opt.next === "string") ctx.jumpTo(opt.next);
@@ -110,8 +109,6 @@ async function renderChoiceBeat(container, beat, ctx) {
 
     // If there are no dialogue groups to display, proceed immediately
     if (scene) {
-      scene.speaker.textContent = "";
-      scene.text.textContent = "";
       playSceneDialogueGroups(scene, groups, proceed, profile?.name);
     } else {
       textEl.innerHTML = "";

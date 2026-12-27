@@ -20,17 +20,20 @@ async function renderSceneBeat(container, beat, ctx) {
 
     busy = true;
     try {
-      await scene.showSpeaker(line.speaker ?? null);
-      // Apply each expression only when the corresponding character declares support for it.
-      const expressions = { ...(line.expressions || {}) };
-      if (line.speaker && line.expression) expressions[line.speaker] = line.expression;
-      Object.entries(expressions).forEach(([actorId, expression]) => {
-        sceneActors.get(CharacterDefinitions.get(actorId)?.id)?.setExpression(expression);
-      });
+      await withSceneLoading(async () => {
+        await scene.showSpeaker(line.speaker ?? null);
+        // Apply each expression only when the corresponding character declares support for it.
+        const expressions = { ...(line.expressions || {}) };
+        if (line.speaker && line.expression) expressions[line.speaker] = line.expression;
+        Object.entries(expressions).forEach(([actorId, expression]) => {
+          sceneActors.get(CharacterDefinitions.get(actorId)?.id)?.setExpression(expression);
+        });
+        await waitForSceneImages(container);
 
-      // Update the speaker and text content for the current line
-      speaker.textContent = resolveDialogueSpeakerName(line.speaker, playerName);
-      text.textContent = (line.text || "").replaceAll("{name}", playerName || "you");
+        // Update the speaker and text content for the current line
+        speaker.textContent = resolveDialogueSpeakerName(line.speaker, playerName);
+        text.textContent = (line.text || "").replaceAll("{name}", playerName || "you");
+      });
     } catch (error) {
       text.textContent = error.message;
     } finally {

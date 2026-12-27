@@ -1,6 +1,135 @@
-// Apply a beat background to the page
-function applyBackground(imagePath) {
+// Helper functions for managing scene loading, image preloading, and rendering transitions in the episode engine.
+const sceneImageCache = new Map();
+const decodedSceneImages = new WeakMap();
+let sceneLoadingCount = 0;
+let sceneLoadingOverlay = null;
+let sceneLoadingTimer = null;
+let sceneLoadingKeyHandler = null;
+let sceneSnapshotStyles = null;
+
+// Keep the previous presentation visible until all overlapping scene updates are ready.
+async function withSceneLoading(action) {
+  // if scene loading is not already in progress, set up the overlay and transition elements
+  if (sceneLoadingCount === 0) {
+    const container = document.getElementById("episode-container");
+    sceneLoadingOverlay = document.createElement("div");
+    if (!container?.firstElementChild || container.querySelector(".scene-loading")) {
+      sceneLoadingOverlay.className = "scene-loading";
+      sceneLoadingOverlay.setAttribute("role", "status");
+      sceneLoadingOverlay.innerHTML = '<span class="scene-loading-spinner" aria-hidden="true"></span><span>Loading scene…</span>';
+    } else {
+      sceneLoadingOverlay.className = "scene-transition";
+      const bodyStyle = getComputedStyle(document.body);
+      sceneLoadingOverlay.style.background = bodyStyle.background;
+      const shadow = sceneLoadingOverlay.attachShadow({ mode: "open" });
+      if (sceneSnapshotStyles === null) {
+        sceneSnapshotStyles = Array.from(document.styleSheets, sheet => {
+          const base = sheet.href || document.baseURI;
+          return Array.from(sheet.cssRules, rule => rule.cssText).join("\n").replace(
+            /url\(\s*(['"]?)([^'")]+)\1\s*\)/g,
+            (match, quote, url) => `url("${new URL(url, base).href}")`
+          );
+        }).join("\n");
+      }
+      // Apply cached scene snapshot styles to the shadow DOM of the overlay.
+      const styles = document.createElement("style");
+      styles.textContent = sceneSnapshotStyles;
+      const snapshot = container.cloneNode(true);
+      snapshot.setAttribute("aria-hidden", "true");
+      snapshot.inert = true;
+      const indicator = document.createElement("div");
+      indicator.className = "scene-wait-indicator";
+      indicator.setAttribute("role", "status");
+      indicator.hidden = true;
+      shadow.append(styles, snapshot, indicator);
+      sceneLoadingTimer = setTimeout(() => {
+        indicator.textContent = "Loading…";
+        indicator.hidden = false;
+      }, 400);
+      sceneLoadingKeyHandler = event => {
+        if (container.contains(event.target) && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      };
+      document.addEventListener("keydown", sceneLoadingKeyHandler, true);
+    }
+    document.body.appendChild(sceneLoadingOverlay);
+  }
+  // Increment the scene loading count to track active scene transitions.
+  sceneLoadingCount++;
+  try {
+    return await action();
+  } finally {
+    if (--sceneLoadingCount === 0) {
+      clearTimeout(sceneLoadingTimer);
+      sceneLoadingTimer = null;
+      if (sceneLoadingKeyHandler) document.removeEventListener("keydown", sceneLoadingKeyHandler, true);
+      sceneLoadingKeyHandler = null;
+      sceneLoadingOverlay.remove();
+      sceneLoadingOverlay = null;
+    }
+  }
+}
+
+// Wait for a single scene image to be fully loaded and decoded.
+function waitForSceneImage(image) {
+  const source = image.src;
+  const cached = decodedSceneImages.get(image);
+  if (cached?.source === source) return cached.loading;
+  const loading = decodeSceneImage(image).catch(error => {
+    if (decodedSceneImages.get(image)?.loading === loading) decodedSceneImages.delete(image);
+    throw error;
+  });
+  decodedSceneImages.set(image, { source, loading });
+  return loading;
+}
+
+// Decode and cache scene images to ensure they are ready for display.
+async function decodeSceneImage(image) {
+  if (typeof image.decode === "function") {
+    try {
+      await image.decode();
+    } catch (error) {
+      throw new Error(`Couldn't load image "${image.currentSrc || image.src}".`, { cause: error });
+    }
+    return;
+  }
+  if (image.complete) {
+    if (!image.naturalWidth) throw new Error(`Couldn't load image "${image.src}".`);
+    return;
+  }
+  await new Promise((resolve, reject) => {
+    image.addEventListener("load", resolve, { once: true });
+    image.addEventListener("error", () => reject(new Error(`Couldn't load image "${image.src}".`)), { once: true });
+  });
+}
+
+// Preload a scene image and cache it to ensure it's ready for display.
+function preloadSceneImage(imagePath) {
+  const source = resolveAsset(imagePath);
+  if (!source) return Promise.resolve();
+  if (!sceneImageCache.has(source)) {
+    const image = new Image();
+    image.src = source;
+    const loading = waitForSceneImage(image).catch(error => {
+      sceneImageCache.delete(source);
+      throw error;
+    });
+    sceneImageCache.set(source, loading);
+  }
+  return sceneImageCache.get(source);
+}
+
+// Wait for all scene images within a root element to be fully loaded and decoded.
+function waitForSceneImages(root) {
+  return Promise.all(Array.from(root.querySelectorAll("img[src]"), waitForSceneImage));
+}
+
+// Apply a beat background to the page after the image is ready
+async function applyBackground(imagePath) {
   if (imagePath) {
+    await preloadSceneImage(imagePath);
     document.body.style.backgroundImage = `url(${resolveAsset(imagePath)})`;
     document.body.style.backgroundSize = "cover";
     document.body.style.backgroundPosition = "center";
@@ -19,24 +148,35 @@ function resolveDialogueSpeakerName(speaker, playerName, fallback = "") {
 }
 
 // Play click-through groups for the text element
-function playClickThroughGroups(textEl, clickTarget, groups, onComplete, onGroupChange) {
+async function playClickThroughGroups(textEl, clickTarget, groups, onComplete, onGroupChange) {
   let groupIndex = 0;
   let lineIndex = 0;
+  let busy = false;
 
+  // Initialize the text element with the first line of the first group.
   function appendLine(text) {
     const p = document.createElement("p");
     p.textContent = text;
     textEl.appendChild(p);
   }
 
-  function showCurrentLine() {
-    onGroupChange?.(groupIndex);
-    appendLine(groups[groupIndex][lineIndex]);
+  // Display the current line of the current group, optionally clearing the text element first.
+  async function showCurrentLine(clearText = false) {
+    busy = true;
+    try {
+      if (onGroupChange) await onGroupChange(groupIndex);
+      if (clearText) textEl.innerHTML = "";
+      appendLine(groups[groupIndex][lineIndex]);
+    } catch (error) {
+      textEl.textContent = error.message;
+    } finally {
+      busy = false;
+    }
   }
 
-  showCurrentLine();
-
+  // Handle click events to advance through lines and groups of dialogue.
   clickTarget.onclick = () => {
+    if (busy) return;
     const currentGroup = groups[groupIndex];
 
     if (lineIndex < currentGroup.length - 1) {
@@ -50,11 +190,11 @@ function playClickThroughGroups(textEl, clickTarget, groups, onComplete, onGroup
         clickTarget.onclick = null;
         onComplete();
       } else {
-        textEl.innerHTML = "";
-        showCurrentLine();
+        showCurrentLine(true);
       }
     }
   };
+  await showCurrentLine();
 }
 
 // Reset the cached stage and its rendered actors when a new scene starts
@@ -69,7 +209,7 @@ function resetDialogueScene(container) {
 
 // Create or reuse a scene presentation for dialogue, choices, or branches
 async function createDialogueScene(container, presentation, ctx, newScene = false) {
-  applyBackground(presentation.background);
+  await applyBackground(presentation.background);
   const previous = container.dialogueScene;
   if (!previous || previous.root.parentElement !== container) {
     container.innerHTML = `
@@ -145,19 +285,24 @@ async function playStageDialogueGroups(scene, beat, ctx, displayName) {
   let busy = false;
   const speaker = beat.type === "narrator" ? null : (beat.characterId || beat.name || null);
 
-  async function showLine() {
+  // Show the current line of dialogue, updating the speaker and expression as needed.
+  async function showLine(clearText = false) {
     busy = true;
     try {
-      await scene.showSpeaker(speaker);
-      scene.speaker.textContent = speaker == null ? "" : displayName;
-      const expressions = beat.expressions ?? beat.expression;
-      const expression = Array.isArray(expressions) ? expressions[groupIndex] : expressions;
-      const actor = scene.actors.get(CharacterDefinitions.get(speaker)?.id);
-      await actor?.setOutfit(beat.outfitCategory);
-      actor?.setExpression(expression);
-      const p = document.createElement("p");
-      p.textContent = beat.lines[groupIndex][lineIndex];
-      scene.text.appendChild(p);
+      await withSceneLoading(async () => {
+        await scene.showSpeaker(speaker);
+        const expressions = beat.expressions ?? beat.expression;
+        const expression = Array.isArray(expressions) ? expressions[groupIndex] : expressions;
+        const actor = scene.actors.get(CharacterDefinitions.get(speaker)?.id);
+        await actor?.setOutfit(beat.outfitCategory);
+        actor?.setExpression(expression);
+        await waitForSceneImages(scene.box.closest(".scene"));
+        scene.speaker.textContent = speaker == null ? "" : displayName;
+        if (clearText) scene.text.replaceChildren();
+        const p = document.createElement("p");
+        p.textContent = beat.lines[groupIndex][lineIndex];
+        scene.text.appendChild(p);
+      });
     } catch (error) {
       scene.text.textContent = error.message;
     } finally {
@@ -167,6 +312,7 @@ async function playStageDialogueGroups(scene, beat, ctx, displayName) {
 
   scene.box.onclick = () => {
     if (busy) return;
+    let clearText = false;
     if (lineIndex < beat.lines[groupIndex].length - 1) {
       lineIndex++;
     } else {
@@ -177,9 +323,9 @@ async function playStageDialogueGroups(scene, beat, ctx, displayName) {
         ctx.advance();
         return;
       }
-      scene.text.replaceChildren();
+      clearText = true;
     }
-    showLine();
+    showLine(clearText);
   };
   await showLine();
 }
@@ -203,7 +349,6 @@ function playSceneDialogueGroups(scene, groups, onComplete, playerName = "") {
 
   let busy = false;
   const showLine = async () => {
-    scene.extra.innerHTML = "";
     const group = groups[groupIndex] || [];
     const line = group[lineIndex];
     if (line == null) {
@@ -218,6 +363,7 @@ function playSceneDialogueGroups(scene, groups, onComplete, playerName = "") {
     let outfitCategory = null;
     let outfits = null;
 
+    // Parse the line to extract speaker, text, expression, and outfit information.
     if (typeof line === "string") {
       const match = /^([^:]+):\s*(.*)$/.exec(line);
       if (match && CharacterDefinitions.get(match[1].trim())) {
@@ -235,30 +381,32 @@ function playSceneDialogueGroups(scene, groups, onComplete, playerName = "") {
       outfits = line.outfits || null;
     }
 
-    await scene.showSpeaker(speaker || null);
-    scene.speaker.textContent = resolveDialogueSpeakerName(speaker, playerName);
-    scene.text.textContent = text.replaceAll("{name}", playerName || "you");
+    // Render the line in the scene, updating the speaker, expressions, and outfits as needed.
+    await withSceneLoading(async () => {
+      scene.extra.innerHTML = "";
+      await scene.showSpeaker(speaker || null);
+      if (speaker) {
+        const actor = scene.actors.get(CharacterDefinitions.get(speaker)?.id);
+        if (expression) actor?.setExpression(expression);
+        if (outfitCategory) await actor?.setOutfit(outfitCategory);
+      }
 
-    if (speaker) {
-      const actor = scene.actors.get(CharacterDefinitions.get(speaker)?.id);
-      if (expression) actor?.setExpression(expression);
-      if (outfitCategory) await actor?.setOutfit(outfitCategory);
-    }
-
-    if (expressions) {
-      Object.entries(expressions).forEach(([actorId, actorExpression]) => {
-        scene.actors.get(CharacterDefinitions.get(actorId)?.id)?.setExpression(actorExpression);
-      });
-    }
-    if (outfits) {
-      await Promise.all(Object.entries(outfits).map(([actorId, actorOutfit]) =>
-        scene.actors.get(CharacterDefinitions.get(actorId)?.id)?.setOutfit(actorOutfit)
-      ));
-    }
+      if (expressions) {
+        Object.entries(expressions).forEach(([actorId, actorExpression]) => {
+          scene.actors.get(CharacterDefinitions.get(actorId)?.id)?.setExpression(actorExpression);
+        });
+      }
+      if (outfits) {
+        await Promise.all(Object.entries(outfits).map(([actorId, actorOutfit]) =>
+          scene.actors.get(CharacterDefinitions.get(actorId)?.id)?.setOutfit(actorOutfit)
+        ));
+      }
+      await waitForSceneImages(scene.box.closest(".scene"));
+      scene.speaker.textContent = resolveDialogueSpeakerName(speaker, playerName);
+      scene.text.textContent = text.replaceAll("{name}", playerName || "you");
+    });
   };
 
-  scene.text.textContent = "";
-  scene.speaker.textContent = "";
   async function renderLine() {
     busy = true;
     try {
@@ -269,6 +417,7 @@ function playSceneDialogueGroups(scene, groups, onComplete, playerName = "") {
   }
   renderLine().catch(error => { scene.text.textContent = error.message; });
 
+  // Advance to the next line or group of dialogue when the scene box is clicked.
   function advance() {
     if (busy) return;
     const group = groups[groupIndex] || [];
@@ -284,8 +433,6 @@ function playSceneDialogueGroups(scene, groups, onComplete, playerName = "") {
       onComplete();
       return;
     }
-    scene.text.textContent = "";
-    scene.speaker.textContent = "";
     renderLine().catch(error => { scene.text.textContent = error.message; });
   }
 

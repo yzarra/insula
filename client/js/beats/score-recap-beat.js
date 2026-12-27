@@ -1,7 +1,7 @@
 // Score Recap Beat Renderer
 // This beat type displays a recap of the user's score and compatibility with other characters.
-function renderScoreRecapBeat(container, beat, ctx) {
-  applyBackground(beat.background);
+async function renderScoreRecapBeat(container, beat, ctx) {
+  await applyBackground(beat.background);
 
   container.innerHTML = `
     <div id="beat-content">

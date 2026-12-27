@@ -10,6 +10,8 @@ The current application is intentionally kept on its existing browser JavaScript
 
 The episode page loads shared browser scripts and beat renderers in dependency order. `EpisodeEngine` coordinates the runtime: `EpisodeLoader` validates registered authored beats and loads choice data, `EpisodeNavigation` moves between stable beat IDs, `EpisodeState` exposes story state and profile access, and `EpisodePersistence` owns authenticated save, character, outfit, and profile API calls. The engine selects the presenter registered for a beat type and gives it rendering data plus domain actions.
 
+The episode starts with a loading screen. During later transitions, the previous presentation stays visible until the background and character layers are decoded, with a small indicator for longer waits. Dialogue also waits for new speakers, expressions, and outfits; the next known background and predictable speaker are preloaded opportunistically. Image failures are reported rather than leaving the transition open.
+
 Episodes register an ordered JavaScript-authored `beats` array. Saves store the current beat ID, profile and character data, and a JSON object for flags and affinity.
 
 ## Target Layout

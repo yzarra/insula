@@ -8,6 +8,7 @@ const EpisodeEngine = (() => {
   let state = null;
   let navigation = null;
   let currentSceneId = null;
+  let prefetchedActorBeatId = null;
 
   // Register a renderer for one beat type
   function registerBeat(type, renderFn) {
@@ -50,6 +51,7 @@ const EpisodeEngine = (() => {
     const savedBeatId = save.current_beat_id;
     const initialBeatId = episode.resumeAliases?.[savedBeatId] ?? savedBeatId ?? episode.beats[0]?.id ?? null;
     currentSceneId = null;
+    prefetchedActorBeatId = null;
     navigation = EpisodeNavigation.create(episode.beats, initialBeatId, persistence, renderCurrentBeat);
     if (initialBeatId != null && initialBeatId !== savedBeatId) {
       try {
@@ -86,9 +88,36 @@ const EpisodeEngine = (() => {
   }
 
   function navigate(action) {
-    return action().catch(error => {
+    return withSceneLoading(action).catch(error => {
       container.innerHTML = `<p>${error.message}</p>`;
     });
+  }
+
+  // Warm the next predictable speaker's image layers while the current beat is displayed.
+  function prefetchNextActor(index, ctx) {
+    for (const next of episode.beats.slice(index + 1)) {
+      if (["choice", "type-branch", "conditional-dialogue", "customizer", "outfit"].includes(next.type)) return;
+      if (!["scene", "dialogue", "speaker"].includes(next.type)) continue;
+      const line = next.type === "scene" ? next.lines?.find(item => item?.speaker) : null;
+      const definition = CharacterDefinitions.get(line?.speaker || next.characterId || next.name);
+      if (!definition) continue;
+      if (prefetchedActorBeatId === next.id) return;
+      prefetchedActorBeatId = next.id;
+      const expressions = next.expressions ?? next.expression;
+      Promise.resolve().then(async () => {
+        const actor = CharacterRenderer.createActor({
+          id: definition.id,
+          characterId: definition.id,
+          outfitCategory: next.outfitCategory,
+          expression: line?.expression || (Array.isArray(expressions) ? expressions[0] : expressions)
+        });
+        await actor.render(ctx);
+        await waitForSceneImages(actor.element);
+      }).catch(error => {
+        console.error(`Couldn't preload ${definition.name}'s artwork:`, error);
+      });
+      return;
+    }
   }
 
   // Render the save's current beat or show episode completion
@@ -115,11 +144,6 @@ const EpisodeEngine = (() => {
       return;
     }
 
-    if ((beat.sceneId ?? null) !== currentSceneId) {
-      if (beat.sceneId != null && beat.type !== "choice") resetDialogueScene(container);
-      currentSceneId = beat.sceneId ?? null;
-    }
-
     // Find the renderer for this beat type and call it
     const renderFn = renderers[beat.type];
     if (!renderFn) {
@@ -127,13 +151,25 @@ const EpisodeEngine = (() => {
       return;
     }
     // Render the beat with the renderer function and a context object
-    try {
-      Promise.resolve(renderFn(container, beat, makeCtx())).catch(error => {
-        container.textContent = `Error rendering beat "${beat.id}": ${error.message}`;
-      });
-    } catch (error) {
+    const ctx = makeCtx();
+    withSceneLoading(async () => {
+      if ((beat.sceneId ?? null) !== currentSceneId) {
+        if (beat.sceneId != null && beat.type !== "choice") resetDialogueScene(container);
+        currentSceneId = beat.sceneId ?? null;
+      }
+      await renderFn(container, beat, ctx);
+      if (["scene", "dialogue", "narrator", "speaker", "conditional-dialogue", "choice", "type-branch"].includes(beat.type)) {
+        await waitForSceneImages(container);
+      }
+    }).then(() => {
+      if (navigation.currentBeatId !== beat.id) return;
+      const index = episode.beats.indexOf(beat);
+      const next = episode.beats.slice(index + 1).find(item => item.background && item.background !== beat.background);
+      if (next) preloadSceneImage(next.background).catch(error => console.error("Couldn't preload the next background:", error));
+      if (["scene", "dialogue", "narrator", "speaker"].includes(beat.type)) prefetchNextActor(index, ctx);
+    }).catch(error => {
       container.textContent = `Error rendering beat "${beat.id}": ${error.message}`;
-    }
+    });
   }
 
   return { registerBeat, init };

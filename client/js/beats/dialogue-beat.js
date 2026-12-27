@@ -1,6 +1,6 @@
 // Render dialogue, narrator, and speaker beats
 async function renderDialogueBeat(container, beat, ctx) {
-  applyBackground(beat.background);
+  await applyBackground(beat.background);
 
   // variables
   const hasPortrait = !!beat.name;
@@ -99,8 +99,11 @@ async function renderDialogueBeat(container, beat, ctx) {
   const box = container.querySelector("#dialogue-box");
   const textEl = container.querySelector("#dialogue-text");
   // Play through the dialogue lines, then advance to the next beat
-  playClickThroughGroups(textEl, box, beat.lines, () => ctx.advance(), groupIndex => {
-    setSpeakerExpression(renderedCharacter, groupIndex);
+  await playClickThroughGroups(textEl, box, beat.lines, () => ctx.advance(), groupIndex => {
+    return withSceneLoading(async () => {
+      setSpeakerExpression(renderedCharacter, groupIndex);
+      await waitForSceneImages(container);
+    });
   });
 }
 

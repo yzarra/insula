@@ -158,8 +158,20 @@ async function test() {
   const rendered = [];
   const resets = [];
   let currentContext;
-  const container = { textContent: "" };
-  globalThis.document = { getElementById() { return container; } };
+  const container = { textContent: "", querySelectorAll() { return []; } };
+  globalThis.document = {
+    getElementById() { return container; },
+    createElement() { return { setAttribute() {}, remove() {} }; },
+    body: { appendChild() {} }
+  };
+  globalThis.Image = class { async decode() {} };
+  const prefetchedActors = [];
+  globalThis.CharacterRenderer = {
+    createActor(spec) {
+      prefetchedActors.push(spec);
+      return { element: { querySelectorAll: () => [] }, async render() {} };
+    }
+  };
   globalThis.requireSession = () => ({ token: "test" });
   globalThis.resetDialogueScene = () => resets.push("reset");
   globalThis.EpisodePersistence = {
@@ -182,6 +194,9 @@ async function test() {
   }
   await EpisodeEngine.init("s1e1");
   assert(save.current_beat_id === "74" && rendered.at(-1) === "74", "a saved pond entrance resumes at the pond entrance");
+  for (let i = 0; i < 20; i++) await Promise.resolve();
+  assert(prefetchedActors.some(actor => actor.characterId === "eric"),
+    "the next predictable speaker is preloaded while narration is displayed");
   await currentContext.advance();
   assert(rendered.at(-1) === "75", "entering the pond introduction advances dialogue");
   // Saves made on the score recap (34) resume at the start of meet-boys (74)

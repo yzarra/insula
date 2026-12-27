@@ -36,7 +36,7 @@ async function renderTypeBranchBeat(container, beat, ctx) {
     const scene = await createDialogueScene(container, beat, ctx);
     playSceneDialogueGroups(scene, groups, complete, profile?.name);
   } else {
-    applyBackground(beat.background);
+    await applyBackground(beat.background);
     container.innerHTML = `
       <div id="beat-content">
         <div class="dialogue-box" id="branch-box">

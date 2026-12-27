@@ -30,6 +30,7 @@ function makeElement() {
     children: [],
     textContent: "",
     classList: { add: name => classes.add(name), contains: name => classes.has(name) },
+    setAttribute() {},
     appendChild(child) { this.children.push(child); child.parentElement = this; },
     replaceChildren() { this.children = []; this.textContent = ""; },
     addEventListener(type, handler) { this[type] = handler; },
@@ -65,7 +66,12 @@ async function test() {
   }]));
   // Mock the document and character renderer to simulate the environment for dialogue scenes
   globalThis.CharacterDefinitions = { get: id => definitions[String(id || "").toLowerCase()] };
-  globalThis.document = { body: { style: {} }, createElement: makeElement };
+  const overlays = [];
+  globalThis.document = {
+    body: { style: {}, appendChild(element) { overlays.push(element); } },
+    createElement: makeElement,
+    getElementById() { return null; }
+  };
   globalThis.CharacterRenderer = {
     createActor(spec) {
       return {
@@ -83,8 +89,9 @@ async function test() {
   const speaker = makeElement();
   const text = makeElement();
   const extra = makeElement();
-  const container = {};
-  const root = { parentElement: container, querySelector: () => stageElement };
+  const container = { querySelectorAll: () => [] };
+  const root = { parentElement: container, querySelector: () => stageElement, querySelectorAll: () => [] };
+  box.closest = () => root;
   const scene = { box, speaker, text, extra, actors: new Map() };
   container.dialogueScene = { root, scene, stage: createStage(), entries: Array(3).fill(null) };
   const ctx = { async getProfile() { return { name: "Player" }; }, advance() {} };
@@ -130,10 +137,10 @@ async function test() {
   equal(container.dialogueScene.stage.slots, [null, "a", null], "scene first line");
   assert(scene.actors.get("a").expression === "happy", "scene applies speaker expression");
   box.onclick();
-  for (let i = 0; i < 5; i++) await Promise.resolve();
+  for (let i = 0; i < 30; i++) await Promise.resolve();
   equal(container.dialogueScene.stage.slots, [null, "a", null], "scene narration keeps speaker");
   box.onclick();
-  for (let i = 0; i < 5; i++) await Promise.resolve();
+  for (let i = 0; i < 30; i++) await Promise.resolve();
   equal(container.dialogueScene.stage.slots, ["b", "a", null], "scene adds next speaker");
 
   // Test rendering of narrator and speaker beats and their impact on the stage
@@ -144,7 +151,7 @@ async function test() {
   await renderers.speaker(container, { type: "speaker", name: "c", lines: [["Hello {name}"]] }, ctx);
   assert(text.children[text.children.length - 1].textContent === "Hello Player", "dialogue substitutes the player's name");
   playSceneDialogueGroups(scene, [[{ speaker: "d", text: "Hi" }]], () => {});
-  for (let i = 0; i < 5; i++) await Promise.resolve();
+  for (let i = 0; i < 30; i++) await Promise.resolve();
   equal(container.dialogueScene.stage.slots, ["b", "d", "c"], "choice dialogue evicts least recent speaker");
 
   // Conditional dialogue plays on the stage or advances when the condition is false.
@@ -159,7 +166,7 @@ async function test() {
     then: [[{ speaker: "a", text: "Hi {name}" }]]
   }] };
   await renderers["conditional-dialogue"](container, conditionalBeat, conditionalCtx);
-  for (let i = 0; i < 5; i++) await Promise.resolve();
+  for (let i = 0; i < 30; i++) await Promise.resolve();
   assert(scene.text.textContent === "Hi Player", "conditional dialogue renders and substitutes the player's name");
   box.onclick();
   assert(conditionalAdvances === 1, "conditional dialogue advances when finished");
@@ -194,9 +201,82 @@ async function test() {
   equal(container.dialogueScene.stage.slots, [null, "a", null], "following choices preserve the existing stage");
   let stopped = false;
   options.children[0].click({ stopPropagation() { stopped = true; } });
-  for (let i = 0; i < 10; i++) await Promise.resolve();
+  for (let i = 0; i < 30; i++) await Promise.resolve();
   assert(stopped && scene.text.textContent === "First line",
     "selecting a choice stops the click and displays its first reaction line");
+
+  // Keep the scene hidden until each line's character images are ready.
+  let resolveImage;
+  let rejectImage;
+  let decodeCount = 0;
+  const image = {
+    src: "character.png",
+    decode() {
+      decodeCount++;
+      return new Promise((resolve, reject) => { resolveImage = resolve; rejectImage = reject; });
+    }
+  };
+  container.querySelectorAll = () => [image];
+  const loadingScene = renderers.scene(container, {
+    lines: [
+      { speaker: "a", text: "First", expression: "happy" },
+      { speaker: "a", text: "Second", expression: "happy" },
+      { speaker: "b", text: "Third" }
+    ]
+  }, ctx);
+  for (let i = 0; i < 30 && decodeCount < 1; i++) await Promise.resolve();
+  assert(decodeCount === 1 && scene.text.textContent === "" && !overlays.at(-1).removed,
+    "the first line remains hidden behind the loading screen until its image is decoded");
+  resolveImage();
+  await loadingScene;
+  assert(scene.text.textContent === "First" && overlays.at(-1).removed,
+    "the first line appears and the loading screen closes when the image is ready");
+  image.src = "character-happy.png";
+  box.onclick();
+  for (let i = 0; i < 30 && decodeCount < 2; i++) await Promise.resolve();
+  box.onclick();
+  assert(decodeCount === 2 && scene.text.textContent === "First" && !overlays.at(-1).removed,
+    "the next line waits for its image and ignores extra clicks while loading");
+  resolveImage();
+  for (let i = 0; i < 30; i++) await Promise.resolve();
+  assert(scene.text.textContent === "Second" && overlays.at(-1).removed,
+    "the next line appears once the image is ready");
+  image.src = "another-character.png";
+  box.onclick();
+  for (let i = 0; i < 30 && decodeCount < 3; i++) await Promise.resolve();
+  rejectImage(new Error("network error"));
+  for (let i = 0; i < 30; i++) await Promise.resolve();
+  assert(scene.text.textContent.includes("Couldn't load image") && overlays.at(-1).removed,
+    "image errors are shown and do not leave the loading screen stuck");
+  container.querySelectorAll = () => [];
+
+  let backgroundCount = 0;
+  globalThis.Image = class {
+    constructor() { backgroundCount++; }
+    decode() {
+      return new Promise((resolve, reject) => { resolveImage = resolve; rejectImage = reject; });
+    }
+  };
+  const background = applyBackground("pond.png");
+  assert(!document.body.style.backgroundImage, "the background is not applied before it is decoded");
+  resolveImage();
+  await background;
+  await applyBackground("pond.png");
+  assert(document.body.style.backgroundImage === "url(pond.png)" && backgroundCount === 1,
+    "the decoded background is applied and reused");
+  const failedBackground = preloadSceneImage("missing.png");
+  rejectImage(new Error("network error"));
+  let backgroundError;
+  try {
+    await failedBackground;
+  } catch (error) {
+    backgroundError = error;
+  }
+  assert(backgroundError?.message.includes("missing.png"), "background loading errors identify the image");
+  const retriedBackground = preloadSceneImage("missing.png");
+  resolveImage();
+  await retriedBackground;
+  assert(backgroundCount === 3, "a failed background can be retried");
 
   // Validate that the episode validator correctly identifies unknown scene speakers
   loadScript("episode-validator.js");
